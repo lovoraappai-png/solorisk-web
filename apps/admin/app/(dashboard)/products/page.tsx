@@ -2,30 +2,10 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { ShoppingBag, Plus, Search, Edit2, Trash2, Eye } from "lucide-react";
-import { formatCurrency } from "@/lib/utils";
-
-const PRODUCTS = [
-  { id: 1, name: "AI Content Pack", category: "Digital", price: 49, stock: "∞", status: "Active", sales: 412 },
-  { id: 2, name: "React Dashboard Kit", category: "Template", price: 129, stock: "∞", status: "Active", sales: 198 },
-  { id: 3, name: "Brand Identity Pack", category: "Design", price: 89, stock: "∞", status: "Active", sales: 87 },
-  { id: 4, name: "UI Components Bundle", category: "Template", price: 59, stock: "∞", status: "Active", sales: 321 },
-  { id: 5, name: "E-Commerce Starter", category: "Template", price: 199, stock: "∞", status: "Draft", sales: 0 },
-  { id: 6, name: "Motion Graphics Pack", category: "Digital", price: 39, stock: "∞", status: "Active", sales: 156 },
-  { id: 7, name: "SEO Audit Toolkit", category: "Tool", price: 29, stock: "∞", status: "Active", sales: 204 },
-];
-
-const STATUS_STYLE: Record<string, string> = {
-  Active: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  Draft: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
-  Archived: "bg-secondary text-muted-foreground",
-};
+import { ShoppingBag, Plus, Search } from "lucide-react";
 
 export default function ProductsPage() {
   const [search, setSearch] = useState("");
-  const filtered = PRODUCTS.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase())
-  );
 
   return (
     <div className="p-6 md:p-8 max-w-7xl mx-auto">
@@ -37,7 +17,7 @@ export default function ProductsPage() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl font-black tracking-tighter uppercase">Products</h1>
-            <p className="text-muted-foreground font-medium text-sm mt-1">{PRODUCTS.length} products in your catalogue</p>
+            <p className="text-muted-foreground font-medium text-sm mt-1">0 products in your catalogue</p>
           </div>
           <button className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100">
             <Plus className="size-4" /> Add Product
@@ -56,7 +36,7 @@ export default function ProductsPage() {
         />
       </div>
 
-      {/* Table */}
+      {/* Empty State */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -75,38 +55,17 @@ export default function ProductsPage() {
               </tr>
             </thead>
             <tbody>
-              {filtered.map((product, idx) => (
-                <motion.tr
-                  key={product.id}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: idx * 0.04 }}
-                  className="border-b border-border/10 hover:bg-secondary/10 transition-colors group"
-                >
-                  <td className="px-6 py-4 font-bold">{product.name}</td>
-                  <td className="px-6 py-4 text-muted-foreground text-xs font-semibold uppercase tracking-wide">{product.category}</td>
-                  <td className="px-6 py-4 font-bold">{formatCurrency(product.price)}</td>
-                  <td className="px-6 py-4 font-semibold">{product.sales.toLocaleString()}</td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[product.status]}`}>
-                      {product.status}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button className="p-1.5 rounded-lg hover:bg-secondary/50 text-muted-foreground hover:text-foreground transition-colors">
-                        <Eye className="size-3.5" />
-                      </button>
-                      <button className="p-1.5 rounded-lg hover:bg-secondary/50 text-muted-foreground hover:text-primary transition-colors">
-                        <Edit2 className="size-3.5" />
-                      </button>
-                      <button className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors">
-                        <Trash2 className="size-3.5" />
-                      </button>
+              <tr>
+                <td colSpan={6}>
+                  <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+                    <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
+                      <ShoppingBag className="size-6 text-muted-foreground" />
                     </div>
-                  </td>
-                </motion.tr>
-              ))}
+                    <p className="text-sm font-bold text-muted-foreground">No products yet</p>
+                    <p className="text-xs text-muted-foreground/60 mt-1">Click &quot;Add Product&quot; to add your first product.</p>
+                  </div>
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
