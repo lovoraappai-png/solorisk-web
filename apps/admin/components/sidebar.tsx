@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV_ITEMS = [
   { label: "Overview", href: "/", icon: LayoutDashboard },
@@ -63,17 +64,13 @@ export function AdminSidebar() {
               className={cn(
                 "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 group relative",
                 isActive
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/10"
                   : "text-sidebar-foreground hover:bg-secondary/50 hover:text-foreground"
               )}
             >
               <item.icon className={cn("size-4 shrink-0", collapsed && "size-5")} />
-              {!collapsed && (
-                <span className="flex-1">{item.label}</span>
-              )}
-              {!collapsed && isActive && (
-                <ChevronRight className="size-3 opacity-70" />
-              )}
+              {!collapsed && <span className="flex-1">{item.label}</span>}
+              {!collapsed && isActive && <ChevronRight className="size-3 opacity-70" />}
               {collapsed && (
                 <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
                   {item.label}
@@ -85,14 +82,24 @@ export function AdminSidebar() {
       </nav>
 
       {/* Bottom */}
-      <div className={cn("px-3 pb-6 space-y-1 border-t border-sidebar-border pt-4", collapsed && "px-3")}>
+      <div className={cn("px-3 pb-6 space-y-1 border-t border-sidebar-border pt-4")}>
+        {/* Theme Toggle */}
+        <ThemeToggle collapsed={collapsed} />
+
+        {/* Collapse toggle (desktop only) */}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full"
+          className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full relative group"
         >
           <Menu className="size-4 shrink-0" />
           {!collapsed && <span>Collapse</span>}
+          {collapsed && (
+            <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+              Expand
+            </div>
+          )}
         </button>
+
         <button className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all w-full">
           <LogOut className="size-4 shrink-0" />
           {!collapsed && <span>Sign Out</span>}
