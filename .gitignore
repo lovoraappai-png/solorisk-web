@@ -1,33 +1,50 @@
-# dependencies
-/node_modules
-/.pnp
+# Dependencies - all nested node_modules
+node_modules
+**/node_modules
+.pnp
 .pnp.js
 
-# testing
-/coverage
+# Testing
+coverage
 
-# next.js
-/.next/
-/out/
+# Next.js
+.next/
+**/next-env.d.ts
+out/
 
-# production
-/build
+# Turbo
+.turbo
+**/.turbo
 
-# misc
+# Production builds
+build
+dist
+
+# Misc
 .DS_Store
 *.pem
 
-# debug
+# Debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
 
-# local env files
+# Local env files
 .env*.local
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# vercel
+# Vercel
 .vercel
 
-# typescript
+# TypeScript build info
 *.tsbuildinfo
-next-env.d.ts
+
+# pnpm lock (keep pnpm-lock.yaml if using pnpm, remove if not)
+# pnpm-lock.yaml
+
+# Dotenv files (keep .env.example, exclude .env)
+.env

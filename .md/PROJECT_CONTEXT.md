@@ -1,11 +1,11 @@
 # Full Project Context
 
-> Generated: 2026-05-09T11:08:34.736Z
+> Generated: 2026-05-09T11:31:50.409Z
 > Mode: Full Project
-> Files: 53
-> Total Lines: 4,759
-> Total Size: 196.4 KB
-> Directories: 17
+> Files: 80
+> Total Lines: 5,952
+> Total Size: 238.2 KB
+> Directories: 35
 
 ---
 
@@ -13,98 +13,1171 @@
 
 ```
 solorisk/
-├── app/
-│   ├── about/
-│   │   └── page.tsx
-│   ├── ai-content/
-│   │   └── page.tsx
-│   ├── cart/
-│   │   └── page.tsx
-│   ├── login/
-│   │   └── page.tsx
-│   ├── order/
-│   │   └── confirmation/
-│   │       └── page.tsx
-│   ├── product/
-│   │   ├── [id]/
-│   │   │   └── page.tsx
-│   │   └── page.tsx
-│   ├── profile/
-│   │   └── page.tsx
-│   ├── solution/
-│   │   └── page.tsx
-│   ├── wishlist/
-│   │   └── page.tsx
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-├── components/
+├── apps/
+│   ├── admin/
+│   │   ├── app/
+│   │   │   ├── (dashboard)/
+│   │   │   │   ├── orders/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── products/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── users/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   ├── layout.tsx
+│   │   │   │   └── page.tsx
+│   │   │   ├── globals.css
+│   │   │   └── layout.tsx
+│   │   ├── components/
+│   │   │   └── sidebar.tsx
+│   │   ├── lib/
+│   │   │   └── utils.ts
+│   │   ├── next-env.d.ts
+│   │   ├── next.config.ts
+│   │   ├── package.json
+│   │   └── tsconfig.json
+│   └── web/
+│       ├── app/
+│       │   ├── about/
+│       │   │   └── page.tsx
+│       │   ├── ai-content/
+│       │   │   └── page.tsx
+│       │   ├── cart/
+│       │   │   └── page.tsx
+│       │   ├── login/
+│       │   │   └── page.tsx
+│       │   ├── order/
+│       │   │   └── confirmation/
+│       │   │       └── page.tsx
+│       │   ├── product/
+│       │   │   ├── [id]/
+│       │   │   │   └── page.tsx
+│       │   │   └── page.tsx
+│       │   ├── profile/
+│       │   │   └── page.tsx
+│       │   ├── solution/
+│       │   │   └── page.tsx
+│       │   ├── wishlist/
+│       │   │   └── page.tsx
+│       │   ├── globals.css
+│       │   ├── layout.tsx
+│       │   └── page.tsx
+│       ├── components/
+│       │   ├── ui/
+│       │   │   ├── button.tsx
+│       │   │   ├── card.tsx
+│       │   │   ├── dialog.tsx
+│       │   │   ├── input.tsx
+│       │   │   ├── label.tsx
+│       │   │   ├── separator.tsx
+│       │   │   ├── tabs.tsx
+│       │   │   ├── textarea.tsx
+│       │   │   └── tooltip.tsx
+│       │   ├── about-hero.tsx
+│       │   ├── cookie-consent.tsx
+│       │   ├── expertise-card.tsx
+│       │   ├── feature-grid.tsx
+│       │   ├── footer.tsx
+│       │   ├── home-hero.tsx
+│       │   ├── inquiry-form.tsx
+│       │   ├── navbar.tsx
+│       │   ├── product-actions.tsx
+│       │   ├── product-card.tsx
+│       │   ├── product-filter-sidebar.tsx
+│       │   ├── product-list.tsx
+│       │   ├── product-search-sort.tsx
+│       │   ├── recently-viewed-list.tsx
+│       │   ├── recently-viewed-tracker.tsx
+│       │   ├── review-section.tsx
+│       │   ├── skeleton-card.tsx
+│       │   └── theme-provider.tsx
+│       ├── hooks/
+│       │   └── use-mobile.ts
+│       ├── lib/
+│       │   ├── cart-context.tsx
+│       │   ├── data.ts
+│       │   ├── user-context.tsx
+│       │   ├── utils.ts
+│       │   └── wishlist-context.tsx
+│       ├── .eslintrc.json
+│       ├── next.config.ts
+│       ├── package.json
+│       └── tsconfig.json
+├── packages/
+│   ├── config-eslint/
+│   │   └── package.json
+│   ├── config-tailwind/
+│   │   └── package.json
+│   ├── config-typescript/
+│   │   ├── base.json
+│   │   ├── nextjs.json
+│   │   └── package.json
 │   ├── ui/
-│   │   ├── button.tsx
-│   │   ├── card.tsx
-│   │   ├── dialog.tsx
-│   │   ├── input.tsx
-│   │   ├── label.tsx
-│   │   ├── separator.tsx
-│   │   ├── tabs.tsx
-│   │   ├── textarea.tsx
-│   │   └── tooltip.tsx
-│   ├── about-hero.tsx
-│   ├── cookie-consent.tsx
-│   ├── expertise-card.tsx
-│   ├── feature-grid.tsx
-│   ├── footer.tsx
-│   ├── home-hero.tsx
-│   ├── inquiry-form.tsx
-│   ├── navbar.tsx
-│   ├── product-actions.tsx
-│   ├── product-card.tsx
-│   ├── product-filter-sidebar.tsx
-│   ├── product-list.tsx
-│   ├── product-search-sort.tsx
-│   ├── recently-viewed-list.tsx
-│   ├── recently-viewed-tracker.tsx
-│   ├── review-section.tsx
-│   ├── skeleton-card.tsx
-│   └── theme-provider.tsx
-├── hooks/
-│   └── use-mobile.ts
-├── lib/
-│   ├── cart-context.tsx
-│   ├── data.ts
-│   ├── user-context.tsx
-│   ├── utils.ts
-│   └── wishlist-context.tsx
-├── .eslintrc.json
+│   │   ├── src/
+│   │   │   └── index.ts
+│   │   └── package.json
+│   └── utils/
+│       ├── src/
+│       │   └── index.ts
+│       └── package.json
 ├── .gitignore
 ├── metadata.json
 ├── next-env.d.ts
-├── next.config.ts
 ├── package.json
+├── pnpm-workspace.yaml
 ├── README.md
-└── tsconfig.json
+├── skills-lock.json
+├── tsconfig.json
+└── turbo.json
 ```
 
 ---
 
 ## 📦 Project Info
 
-- **Name:** ai-studio-applet
+- **Name:** solorisk-monorepo
 - **Version:** 0.1.0
-- **Dependencies:** @base-ui/react, @google/genai, @hookform/resolvers, autoprefixer, class-variance-authority, clsx, framer-motion, lucide-react, motion, next, next-themes, postcss, react, react-dom, react-hook-form, react-icons, tailwind-merge, zod
-- **Dev Dependencies:** @tailwindcss/postcss, @tailwindcss/typography, @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, firebase-tools, tailwindcss, tw-animate-css, typescript
+- **Dev Dependencies:** turbo
 - **Scripts:**
-  - `dev`: `next dev  --turbopack`
-  - `build`: `next build`
-  - `start`: `next start`
-  - `lint`: `eslint .`
-  - `clean`: `next clean`
+  - `dev`: `turbo run dev`
+  - `build`: `turbo run build`
+  - `lint`: `turbo run lint`
+  - `clean`: `turbo run clean`
+  - `dev:web`: `turbo run dev --filter=web`
+  - `dev:admin`: `turbo run dev --filter=admin`
+  - `build:web`: `turbo run build --filter=web`
+  - `build:admin`: `turbo run build --filter=admin`
 
 ---
 
 ## 📄 Source Files
 
-### File: `app/about/page.tsx`
+### File: `apps/admin/app/(dashboard)/orders/page.tsx`
+
+> 125 lines | 5.9 KB
+
+```tsx
+  1 | "use client";
+  2 | 
+  3 | import React, { useState } from "react";
+  4 | import { motion } from "framer-motion";
+  5 | import { ShoppingCart, Search } from "lucide-react";
+  6 | import { formatCurrency, formatDate } from "@/lib/utils";
+  7 | 
+  8 | const ORDERS = [
+  9 |   { id: "#SR-1024", customer: "Arjun M.", email: "arjun@example.com", product: "AI Content Pack", amount: 49, status: "Completed", date: "2026-05-09" },
+ 10 |   { id: "#SR-1023", customer: "Priya S.", email: "priya@example.com", product: "React Dashboard Kit", amount: 129, status: "Processing", date: "2026-05-09" },
+ 11 |   { id: "#SR-1022", customer: "Liam T.", email: "liam@example.com", product: "Custom Dev – MVP", amount: 2500, status: "Completed", date: "2026-05-08" },
+ 12 |   { id: "#SR-1021", customer: "Sara K.", email: "sara@example.com", product: "Brand Identity Pack", amount: 89, status: "Refunded", date: "2026-05-08" },
+ 13 |   { id: "#SR-1020", customer: "Noah R.", email: "noah@example.com", product: "UI Components Bundle", amount: 59, status: "Completed", date: "2026-05-07" },
+ 14 |   { id: "#SR-1019", customer: "Mia L.", email: "mia@example.com", product: "Motion Graphics Pack", amount: 39, status: "Completed", date: "2026-05-07" },
+ 15 |   { id: "#SR-1018", customer: "Raj P.", email: "raj@example.com", product: "SEO Audit Toolkit", amount: 29, status: "Processing", date: "2026-05-06" },
+ 16 | ];
+ 17 | 
+ 18 | const STATUS_STYLE: Record<string, string> = {
+ 19 |   Completed: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+ 20 |   Processing: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+ 21 |   Refunded: "bg-red-500/10 text-red-600 dark:text-red-400",
+ 22 | };
+ 23 | 
+ 24 | const ALL_STATUSES = ["All", "Completed", "Processing", "Refunded"];
+ 25 | 
+ 26 | export default function OrdersPage() {
+ 27 |   const [search, setSearch] = useState("");
+ 28 |   const [statusFilter, setStatusFilter] = useState("All");
+ 29 | 
+ 30 |   const filtered = ORDERS.filter((o) => {
+ 31 |     const matchesSearch =
+ 32 |       o.id.toLowerCase().includes(search.toLowerCase()) ||
+ 33 |       o.customer.toLowerCase().includes(search.toLowerCase());
+ 34 |     const matchesStatus = statusFilter === "All" || o.status === statusFilter;
+ 35 |     return matchesSearch && matchesStatus;
+ 36 |   });
+ 37 | 
+ 38 |   return (
+ 39 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 40 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 41 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 42 |           <ShoppingCart className="size-4" />
+ 43 |           <span>Management</span>
+ 44 |         </div>
+ 45 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Orders</h1>
+ 46 |         <p className="text-muted-foreground font-medium text-sm mt-1">{ORDERS.length} total orders</p>
+ 47 |       </motion.div>
+ 48 | 
+ 49 |       {/* Filters */}
+ 50 |       <div className="flex flex-col sm:flex-row gap-3 mb-6">
+ 51 |         <div className="relative flex-1">
+ 52 |           <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+ 53 |           <input
+ 54 |             value={search}
+ 55 |             onChange={(e) => setSearch(e.target.value)}
+ 56 |             placeholder="Search by order ID or customer..."
+ 57 |             className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+ 58 |           />
+ 59 |         </div>
+ 60 |         <div className="flex gap-2">
+ 61 |           {ALL_STATUSES.map((s) => (
+ 62 |             <button
+ 63 |               key={s}
+ 64 |               onClick={() => setStatusFilter(s)}
+ 65 |               className={`px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide transition-all ${
+ 66 |                 statusFilter === s
+ 67 |                   ? "bg-primary text-primary-foreground"
+ 68 |                   : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
+ 69 |               }`}
+ 70 |             >
+ 71 |               {s}
+ 72 |             </button>
+ 73 |           ))}
+ 74 |         </div>
+ 75 |       </div>
+ 76 | 
+ 77 |       <motion.div
+ 78 |         initial={{ opacity: 0, y: 20 }}
+ 79 |         animate={{ opacity: 1, y: 0 }}
+ 80 |         transition={{ delay: 0.1 }}
+ 81 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+ 82 |       >
+ 83 |         <div className="overflow-x-auto">
+ 84 |           <table className="w-full text-sm">
+ 85 |             <thead>
+ 86 |               <tr className="border-b border-border/40 bg-secondary/20">
+ 87 |                 {["Order", "Customer", "Product", "Amount", "Status", "Date"].map((h) => (
+ 88 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+ 89 |                     {h}
+ 90 |                   </th>
+ 91 |                 ))}
+ 92 |               </tr>
+ 93 |             </thead>
+ 94 |             <tbody>
+ 95 |               {filtered.map((order, idx) => (
+ 96 |                 <motion.tr
+ 97 |                   key={order.id}
+ 98 |                   initial={{ opacity: 0 }}
+ 99 |                   animate={{ opacity: 1 }}
+100 |                   transition={{ delay: idx * 0.04 }}
+101 |                   className="border-b border-border/10 hover:bg-secondary/10 transition-colors"
+102 |                 >
+103 |                   <td className="px-6 py-4 font-mono text-xs font-bold text-primary">{order.id}</td>
+104 |                   <td className="px-6 py-4">
+105 |                     <div className="font-bold">{order.customer}</div>
+106 |                     <div className="text-xs text-muted-foreground">{order.email}</div>
+107 |                   </td>
+108 |                   <td className="px-6 py-4 text-muted-foreground">{order.product}</td>
+109 |                   <td className="px-6 py-4 font-bold">{formatCurrency(order.amount)}</td>
+110 |                   <td className="px-6 py-4">
+111 |                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[order.status]}`}>
+112 |                       {order.status}
+113 |                     </span>
+114 |                   </td>
+115 |                   <td className="px-6 py-4 text-muted-foreground text-xs">{formatDate(order.date)}</td>
+116 |                 </motion.tr>
+117 |               ))}
+118 |             </tbody>
+119 |           </table>
+120 |         </div>
+121 |       </motion.div>
+122 |     </div>
+123 |   );
+124 | }
+125 |
+```
+
+### File: `apps/admin/app/(dashboard)/products/page.tsx`
+
+> 117 lines | 5.8 KB
+
+```tsx
+  1 | "use client";
+  2 | 
+  3 | import React, { useState } from "react";
+  4 | import { motion } from "framer-motion";
+  5 | import { ShoppingBag, Plus, Search, Edit2, Trash2, Eye } from "lucide-react";
+  6 | import { formatCurrency } from "@/lib/utils";
+  7 | 
+  8 | const PRODUCTS = [
+  9 |   { id: 1, name: "AI Content Pack", category: "Digital", price: 49, stock: "∞", status: "Active", sales: 412 },
+ 10 |   { id: 2, name: "React Dashboard Kit", category: "Template", price: 129, stock: "∞", status: "Active", sales: 198 },
+ 11 |   { id: 3, name: "Brand Identity Pack", category: "Design", price: 89, stock: "∞", status: "Active", sales: 87 },
+ 12 |   { id: 4, name: "UI Components Bundle", category: "Template", price: 59, stock: "∞", status: "Active", sales: 321 },
+ 13 |   { id: 5, name: "E-Commerce Starter", category: "Template", price: 199, stock: "∞", status: "Draft", sales: 0 },
+ 14 |   { id: 6, name: "Motion Graphics Pack", category: "Digital", price: 39, stock: "∞", status: "Active", sales: 156 },
+ 15 |   { id: 7, name: "SEO Audit Toolkit", category: "Tool", price: 29, stock: "∞", status: "Active", sales: 204 },
+ 16 | ];
+ 17 | 
+ 18 | const STATUS_STYLE: Record<string, string> = {
+ 19 |   Active: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+ 20 |   Draft: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+ 21 |   Archived: "bg-secondary text-muted-foreground",
+ 22 | };
+ 23 | 
+ 24 | export default function ProductsPage() {
+ 25 |   const [search, setSearch] = useState("");
+ 26 |   const filtered = PRODUCTS.filter((p) =>
+ 27 |     p.name.toLowerCase().includes(search.toLowerCase())
+ 28 |   );
+ 29 | 
+ 30 |   return (
+ 31 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 32 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 33 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 34 |           <ShoppingBag className="size-4" />
+ 35 |           <span>Catalogue</span>
+ 36 |         </div>
+ 37 |         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+ 38 |           <div>
+ 39 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Products</h1>
+ 40 |             <p className="text-muted-foreground font-medium text-sm mt-1">{PRODUCTS.length} products in your catalogue</p>
+ 41 |           </div>
+ 42 |           <button className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100">
+ 43 |             <Plus className="size-4" /> Add Product
+ 44 |           </button>
+ 45 |         </div>
+ 46 |       </motion.div>
+ 47 | 
+ 48 |       {/* Search */}
+ 49 |       <div className="relative mb-6">
+ 50 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+ 51 |         <input
+ 52 |           value={search}
+ 53 |           onChange={(e) => setSearch(e.target.value)}
+ 54 |           placeholder="Search products..."
+ 55 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
+ 56 |         />
+ 57 |       </div>
+ 58 | 
+ 59 |       {/* Table */}
+ 60 |       <motion.div
+ 61 |         initial={{ opacity: 0, y: 20 }}
+ 62 |         animate={{ opacity: 1, y: 0 }}
+ 63 |         transition={{ delay: 0.1 }}
+ 64 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+ 65 |       >
+ 66 |         <div className="overflow-x-auto">
+ 67 |           <table className="w-full text-sm">
+ 68 |             <thead>
+ 69 |               <tr className="border-b border-border/40 bg-secondary/20">
+ 70 |                 {["Product", "Category", "Price", "Sales", "Status", "Actions"].map((h) => (
+ 71 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+ 72 |                     {h}
+ 73 |                   </th>
+ 74 |                 ))}
+ 75 |               </tr>
+ 76 |             </thead>
+ 77 |             <tbody>
+ 78 |               {filtered.map((product, idx) => (
+ 79 |                 <motion.tr
+ 80 |                   key={product.id}
+ 81 |                   initial={{ opacity: 0 }}
+ 82 |                   animate={{ opacity: 1 }}
+ 83 |                   transition={{ delay: idx * 0.04 }}
+ 84 |                   className="border-b border-border/10 hover:bg-secondary/10 transition-colors group"
+ 85 |                 >
+ 86 |                   <td className="px-6 py-4 font-bold">{product.name}</td>
+ 87 |                   <td className="px-6 py-4 text-muted-foreground text-xs font-semibold uppercase tracking-wide">{product.category}</td>
+ 88 |                   <td className="px-6 py-4 font-bold">{formatCurrency(product.price)}</td>
+ 89 |                   <td className="px-6 py-4 font-semibold">{product.sales.toLocaleString()}</td>
+ 90 |                   <td className="px-6 py-4">
+ 91 |                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[product.status]}`}>
+ 92 |                       {product.status}
+ 93 |                     </span>
+ 94 |                   </td>
+ 95 |                   <td className="px-6 py-4">
+ 96 |                     <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+ 97 |                       <button className="p-1.5 rounded-lg hover:bg-secondary/50 text-muted-foreground hover:text-foreground transition-colors">
+ 98 |                         <Eye className="size-3.5" />
+ 99 |                       </button>
+100 |                       <button className="p-1.5 rounded-lg hover:bg-secondary/50 text-muted-foreground hover:text-primary transition-colors">
+101 |                         <Edit2 className="size-3.5" />
+102 |                       </button>
+103 |                       <button className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors">
+104 |                         <Trash2 className="size-3.5" />
+105 |                       </button>
+106 |                     </div>
+107 |                   </td>
+108 |                 </motion.tr>
+109 |               ))}
+110 |             </tbody>
+111 |           </table>
+112 |         </div>
+113 |       </motion.div>
+114 |     </div>
+115 |   );
+116 | }
+117 |
+```
+
+### File: `apps/admin/app/(dashboard)/users/page.tsx`
+
+> 124 lines | 5.8 KB
+
+```tsx
+  1 | "use client";
+  2 | 
+  3 | import React, { useState } from "react";
+  4 | import { motion } from "framer-motion";
+  5 | import { Users, Search, Shield, ShieldCheck, ShieldOff } from "lucide-react";
+  6 | import { formatDate } from "@/lib/utils";
+  7 | 
+  8 | const USERS = [
+  9 |   { id: 1, name: "Arjun M.", email: "arjun@example.com", role: "Customer", orders: 7, joined: "2025-11-02", status: "Active" },
+ 10 |   { id: 2, name: "Priya S.", email: "priya@example.com", role: "Customer", orders: 3, joined: "2026-01-15", status: "Active" },
+ 11 |   { id: 3, name: "Rik Risk", email: "solorisk.business@gmail.com", role: "Admin", orders: 0, joined: "2025-06-01", status: "Active" },
+ 12 |   { id: 4, name: "Liam T.", email: "liam@example.com", role: "Customer", orders: 12, joined: "2025-09-20", status: "Active" },
+ 13 |   { id: 5, name: "Sara K.", email: "sara@example.com", role: "Customer", orders: 2, joined: "2026-02-10", status: "Suspended" },
+ 14 |   { id: 6, name: "Noah R.", email: "noah@example.com", role: "Customer", orders: 5, joined: "2025-12-05", status: "Active" },
+ 15 |   { id: 7, name: "Mia L.", email: "mia@example.com", role: "Customer", orders: 1, joined: "2026-04-18", status: "Active" },
+ 16 | ];
+ 17 | 
+ 18 | const STATUS_STYLE: Record<string, string> = {
+ 19 |   Active: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+ 20 |   Suspended: "bg-red-500/10 text-red-600 dark:text-red-400",
+ 21 | };
+ 22 | 
+ 23 | const ROLE_ICON: Record<string, typeof Shield> = {
+ 24 |   Admin: ShieldCheck,
+ 25 |   Customer: Shield,
+ 26 | };
+ 27 | 
+ 28 | export default function UsersPage() {
+ 29 |   const [search, setSearch] = useState("");
+ 30 |   const filtered = USERS.filter(
+ 31 |     (u) =>
+ 32 |       u.name.toLowerCase().includes(search.toLowerCase()) ||
+ 33 |       u.email.toLowerCase().includes(search.toLowerCase())
+ 34 |   );
+ 35 | 
+ 36 |   return (
+ 37 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 38 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 39 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 40 |           <Users className="size-4" />
+ 41 |           <span>Management</span>
+ 42 |         </div>
+ 43 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Users</h1>
+ 44 |         <p className="text-muted-foreground font-medium text-sm mt-1">{USERS.length} registered users</p>
+ 45 |       </motion.div>
+ 46 | 
+ 47 |       <div className="relative mb-6">
+ 48 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+ 49 |         <input
+ 50 |           value={search}
+ 51 |           onChange={(e) => setSearch(e.target.value)}
+ 52 |           placeholder="Search by name or email..."
+ 53 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+ 54 |         />
+ 55 |       </div>
+ 56 | 
+ 57 |       <motion.div
+ 58 |         initial={{ opacity: 0, y: 20 }}
+ 59 |         animate={{ opacity: 1, y: 0 }}
+ 60 |         transition={{ delay: 0.1 }}
+ 61 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+ 62 |       >
+ 63 |         <div className="overflow-x-auto">
+ 64 |           <table className="w-full text-sm">
+ 65 |             <thead>
+ 66 |               <tr className="border-b border-border/40 bg-secondary/20">
+ 67 |                 {["User", "Role", "Orders", "Joined", "Status", "Actions"].map((h) => (
+ 68 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+ 69 |                     {h}
+ 70 |                   </th>
+ 71 |                 ))}
+ 72 |               </tr>
+ 73 |             </thead>
+ 74 |             <tbody>
+ 75 |               {filtered.map((user, idx) => {
+ 76 |                 const RoleIcon = ROLE_ICON[user.role] ?? Shield;
+ 77 |                 return (
+ 78 |                   <motion.tr
+ 79 |                     key={user.id}
+ 80 |                     initial={{ opacity: 0 }}
+ 81 |                     animate={{ opacity: 1 }}
+ 82 |                     transition={{ delay: idx * 0.04 }}
+ 83 |                     className="border-b border-border/10 hover:bg-secondary/10 transition-colors group"
+ 84 |                   >
+ 85 |                     <td className="px-6 py-4">
+ 86 |                       <div className="flex items-center gap-3">
+ 87 |                         <div className="size-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-black text-primary">
+ 88 |                           {user.name.charAt(0)}
+ 89 |                         </div>
+ 90 |                         <div>
+ 91 |                           <div className="font-bold">{user.name}</div>
+ 92 |                           <div className="text-xs text-muted-foreground">{user.email}</div>
+ 93 |                         </div>
+ 94 |                       </div>
+ 95 |                     </td>
+ 96 |                     <td className="px-6 py-4">
+ 97 |                       <div className="flex items-center gap-1.5 text-xs font-bold">
+ 98 |                         <RoleIcon className={`size-3.5 ${user.role === "Admin" ? "text-primary" : "text-muted-foreground"}`} />
+ 99 |                         {user.role}
+100 |                       </div>
+101 |                     </td>
+102 |                     <td className="px-6 py-4 font-semibold">{user.orders}</td>
+103 |                     <td className="px-6 py-4 text-muted-foreground text-xs">{formatDate(user.joined)}</td>
+104 |                     <td className="px-6 py-4">
+105 |                       <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[user.status]}`}>
+106 |                         {user.status}
+107 |                       </span>
+108 |                     </td>
+109 |                     <td className="px-6 py-4">
+110 |                       <button className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive">
+111 |                         <ShieldOff className="size-3.5" />
+112 |                       </button>
+113 |                     </td>
+114 |                   </motion.tr>
+115 |                 );
+116 |               })}
+117 |             </tbody>
+118 |           </table>
+119 |         </div>
+120 |       </motion.div>
+121 |     </div>
+122 |   );
+123 | }
+124 |
+```
+
+### File: `apps/admin/app/(dashboard)/layout.tsx`
+
+> 20 lines | 0.4 KB
+
+```tsx
+ 1 | import React from "react";
+ 2 | import { AdminSidebar } from "@/components/sidebar";
+ 3 | 
+ 4 | export default function DashboardLayout({
+ 5 |   children,
+ 6 | }: {
+ 7 |   children: React.ReactNode;
+ 8 | }) {
+ 9 |   return (
+10 |     <div className="flex h-screen overflow-hidden bg-background">
+11 |       <AdminSidebar />
+12 |       <main className="flex-1 overflow-y-auto">
+13 |         <div className="min-h-full">
+14 |           {children}
+15 |         </div>
+16 |       </main>
+17 |     </div>
+18 |   );
+19 | }
+20 |
+```
+
+### File: `apps/admin/app/(dashboard)/page.tsx`
+
+> 169 lines | 6.5 KB
+
+```tsx
+  1 | "use client";
+  2 | 
+  3 | import React from "react";
+  4 | import { motion } from "framer-motion";
+  5 | import {
+  6 |   TrendingUp, TrendingDown, DollarSign, ShoppingBag,
+  7 |   Users, ShoppingCart, ArrowUpRight, Activity,
+  8 | } from "lucide-react";
+  9 | import { formatCurrency } from "@/lib/utils";
+ 10 | 
+ 11 | const STATS = [
+ 12 |   {
+ 13 |     label: "Total Revenue",
+ 14 |     value: formatCurrency(48250),
+ 15 |     change: "+12.5%",
+ 16 |     trend: "up",
+ 17 |     icon: DollarSign,
+ 18 |     color: "text-emerald-500",
+ 19 |     bg: "bg-emerald-500/10",
+ 20 |   },
+ 21 |   {
+ 22 |     label: "Total Orders",
+ 23 |     value: "1,284",
+ 24 |     change: "+8.2%",
+ 25 |     trend: "up",
+ 26 |     icon: ShoppingCart,
+ 27 |     color: "text-blue-500",
+ 28 |     bg: "bg-blue-500/10",
+ 29 |   },
+ 30 |   {
+ 31 |     label: "Active Products",
+ 32 |     value: "64",
+ 33 |     change: "+3",
+ 34 |     trend: "up",
+ 35 |     icon: ShoppingBag,
+ 36 |     color: "text-violet-500",
+ 37 |     bg: "bg-violet-500/10",
+ 38 |   },
+ 39 |   {
+ 40 |     label: "Total Users",
+ 41 |     value: "3,921",
+ 42 |     change: "-1.8%",
+ 43 |     trend: "down",
+ 44 |     icon: Users,
+ 45 |     color: "text-amber-500",
+ 46 |     bg: "bg-amber-500/10",
+ 47 |   },
+ 48 | ];
+ 49 | 
+ 50 | const RECENT_ORDERS = [
+ 51 |   { id: "#SR-1024", customer: "Arjun M.", product: "AI Content Pack", amount: formatCurrency(49), status: "Completed", date: "May 9, 2026" },
+ 52 |   { id: "#SR-1023", customer: "Priya S.", product: "React Dashboard Kit", amount: formatCurrency(129), status: "Processing", date: "May 9, 2026" },
+ 53 |   { id: "#SR-1022", customer: "Liam T.", product: "Custom Dev – MVP", amount: formatCurrency(2500), status: "Completed", date: "May 8, 2026" },
+ 54 |   { id: "#SR-1021", customer: "Sara K.", product: "Brand Identity Pack", amount: formatCurrency(89), status: "Refunded", date: "May 8, 2026" },
+ 55 |   { id: "#SR-1020", customer: "Noah R.", product: "UI Components Bundle", amount: formatCurrency(59), status: "Completed", date: "May 7, 2026" },
+ 56 | ];
+ 57 | 
+ 58 | const STATUS_STYLE: Record<string, string> = {
+ 59 |   Completed: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+ 60 |   Processing: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+ 61 |   Refunded: "bg-red-500/10 text-red-600 dark:text-red-400",
+ 62 | };
+ 63 | 
+ 64 | export default function OverviewPage() {
+ 65 |   return (
+ 66 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 67 |       {/* Header */}
+ 68 |       <motion.div
+ 69 |         initial={{ opacity: 0, y: -10 }}
+ 70 |         animate={{ opacity: 1, y: 0 }}
+ 71 |         className="mb-8"
+ 72 |       >
+ 73 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 74 |           <Activity className="size-4" />
+ 75 |           <span>Dashboard</span>
+ 76 |         </div>
+ 77 |         <h1 className="text-3xl font-black tracking-tighter uppercase">
+ 78 |           Overview
+ 79 |         </h1>
+ 80 |         <p className="text-muted-foreground font-medium text-sm mt-1">
+ 81 |           Welcome back. Here&apos;s what&apos;s happening with Solo Risk today.
+ 82 |         </p>
+ 83 |       </motion.div>
+ 84 | 
+ 85 |       {/* Stats Grid */}
+ 86 |       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+ 87 |         {STATS.map((stat, idx) => (
+ 88 |           <motion.div
+ 89 |             key={stat.label}
+ 90 |             initial={{ opacity: 0, y: 20 }}
+ 91 |             animate={{ opacity: 1, y: 0 }}
+ 92 |             transition={{ delay: idx * 0.07 }}
+ 93 |             className="bg-card border border-border/60 rounded-2xl p-5 hover:border-primary/30 hover:shadow-md transition-all duration-300 group"
+ 94 |           >
+ 95 |             <div className="flex items-start justify-between mb-4">
+ 96 |               <div className={`size-10 rounded-xl ${stat.bg} flex items-center justify-center`}>
+ 97 |                 <stat.icon className={`size-5 ${stat.color}`} />
+ 98 |               </div>
+ 99 |               <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full ${
+100 |                 stat.trend === "up"
+101 |                   ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+102 |                   : "bg-red-500/10 text-red-600 dark:text-red-400"
+103 |               }`}>
+104 |                 {stat.trend === "up"
+105 |                   ? <TrendingUp className="size-3" />
+106 |                   : <TrendingDown className="size-3" />
+107 |                 }
+108 |                 {stat.change}
+109 |               </div>
+110 |             </div>
+111 |             <div className="text-2xl font-black tracking-tight mb-1">{stat.value}</div>
+112 |             <div className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{stat.label}</div>
+113 |           </motion.div>
+114 |         ))}
+115 |       </div>
+116 | 
+117 |       {/* Recent Orders Table */}
+118 |       <motion.div
+119 |         initial={{ opacity: 0, y: 20 }}
+120 |         animate={{ opacity: 1, y: 0 }}
+121 |         transition={{ delay: 0.35 }}
+122 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+123 |       >
+124 |         <div className="flex items-center justify-between px-6 py-4 border-b border-border/40">
+125 |           <h2 className="text-sm font-black uppercase tracking-widest">Recent Orders</h2>
+126 |           <button className="flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+127 |             View All <ArrowUpRight className="size-3" />
+128 |           </button>
+129 |         </div>
+130 |         <div className="overflow-x-auto">
+131 |           <table className="w-full text-sm">
+132 |             <thead>
+133 |               <tr className="border-b border-border/20">
+134 |                 {["Order ID", "Customer", "Product", "Amount", "Status", "Date"].map((h) => (
+135 |                   <th key={h} className="text-left px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+136 |                     {h}
+137 |                   </th>
+138 |                 ))}
+139 |               </tr>
+140 |             </thead>
+141 |             <tbody>
+142 |               {RECENT_ORDERS.map((order, idx) => (
+143 |                 <motion.tr
+144 |                   key={order.id}
+145 |                   initial={{ opacity: 0 }}
+146 |                   animate={{ opacity: 1 }}
+147 |                   transition={{ delay: 0.4 + idx * 0.05 }}
+148 |                   className="border-b border-border/10 hover:bg-secondary/10 transition-colors"
+149 |                 >
+150 |                   <td className="px-6 py-4 font-mono text-xs font-bold text-primary">{order.id}</td>
+151 |                   <td className="px-6 py-4 font-semibold">{order.customer}</td>
+152 |                   <td className="px-6 py-4 text-muted-foreground">{order.product}</td>
+153 |                   <td className="px-6 py-4 font-bold">{order.amount}</td>
+154 |                   <td className="px-6 py-4">
+155 |                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[order.status]}`}>
+156 |                       {order.status}
+157 |                     </span>
+158 |                   </td>
+159 |                   <td className="px-6 py-4 text-muted-foreground text-xs">{order.date}</td>
+160 |                 </motion.tr>
+161 |               ))}
+162 |             </tbody>
+163 |           </table>
+164 |         </div>
+165 |       </motion.div>
+166 |     </div>
+167 |   );
+168 | }
+169 |
+```
+
+### File: `apps/admin/app/globals.css`
+
+> 103 lines | 3.6 KB
+
+```css
+  1 | @import "tailwindcss";
+  2 | @import "tw-animate-css";
+  3 | 
+  4 | @custom-variant dark (&:is(.dark *));
+  5 | 
+  6 | :root {
+  7 |   --radius: 0.75rem;
+  8 |   --background: oklch(0.985 0 0);
+  9 |   --foreground: oklch(0.141 0.005 285.823);
+ 10 |   --card: oklch(1 0 0);
+ 11 |   --card-foreground: oklch(0.141 0.005 285.823);
+ 12 |   --popover: oklch(1 0 0);
+ 13 |   --popover-foreground: oklch(0.141 0.005 285.823);
+ 14 |   --primary: oklch(0.546 0.245 262.881);
+ 15 |   --primary-foreground: oklch(0.985 0.002 247.858);
+ 16 |   --secondary: oklch(0.967 0.001 286.375);
+ 17 |   --secondary-foreground: oklch(0.21 0.006 285.885);
+ 18 |   --muted: oklch(0.967 0.001 286.375);
+ 19 |   --muted-foreground: oklch(0.552 0.014 285.938);
+ 20 |   --accent: oklch(0.967 0.001 286.375);
+ 21 |   --accent-foreground: oklch(0.21 0.006 285.885);
+ 22 |   --destructive: oklch(0.577 0.245 27.325);
+ 23 |   --border: oklch(0.92 0.004 286.32);
+ 24 |   --input: oklch(0.92 0.004 286.32);
+ 25 |   --ring: oklch(0.546 0.245 262.881);
+ 26 |   --sidebar: oklch(0.97 0.003 264.542);
+ 27 |   --sidebar-foreground: oklch(0.141 0.005 285.823);
+ 28 |   --sidebar-primary: oklch(0.546 0.245 262.881);
+ 29 |   --sidebar-border: oklch(0.92 0.004 286.32);
+ 30 | }
+ 31 | 
+ 32 | .dark {
+ 33 |   --background: oklch(0.141 0.005 285.823);
+ 34 |   --foreground: oklch(0.985 0 0);
+ 35 |   --card: oklch(0.168 0.007 285.823);
+ 36 |   --card-foreground: oklch(0.985 0 0);
+ 37 |   --popover: oklch(0.168 0.007 285.823);
+ 38 |   --popover-foreground: oklch(0.985 0 0);
+ 39 |   --primary: oklch(0.623 0.214 259.815);
+ 40 |   --primary-foreground: oklch(0.985 0.002 247.858);
+ 41 |   --secondary: oklch(0.209 0.007 285.885);
+ 42 |   --secondary-foreground: oklch(0.985 0 0);
+ 43 |   --muted: oklch(0.209 0.007 285.885);
+ 44 |   --muted-foreground: oklch(0.711 0.012 285.938);
+ 45 |   --accent: oklch(0.209 0.007 285.885);
+ 46 |   --accent-foreground: oklch(0.985 0 0);
+ 47 |   --destructive: oklch(0.704 0.191 22.216);
+ 48 |   --border: oklch(0.25 0.007 285.885);
+ 49 |   --input: oklch(0.25 0.007 285.885);
+ 50 |   --ring: oklch(0.623 0.214 259.815);
+ 51 |   --sidebar: oklch(0.168 0.007 285.823);
+ 52 |   --sidebar-foreground: oklch(0.985 0 0);
+ 53 |   --sidebar-primary: oklch(0.623 0.214 259.815);
+ 54 |   --sidebar-border: oklch(0.25 0.007 285.885);
+ 55 | }
+ 56 | 
+ 57 | @theme inline {
+ 58 |   --color-background: var(--background);
+ 59 |   --color-foreground: var(--foreground);
+ 60 |   --color-card: var(--card);
+ 61 |   --color-card-foreground: var(--card-foreground);
+ 62 |   --color-popover: var(--popover);
+ 63 |   --color-popover-foreground: var(--popover-foreground);
+ 64 |   --color-primary: var(--primary);
+ 65 |   --color-primary-foreground: var(--primary-foreground);
+ 66 |   --color-secondary: var(--secondary);
+ 67 |   --color-secondary-foreground: var(--secondary-foreground);
+ 68 |   --color-muted: var(--muted);
+ 69 |   --color-muted-foreground: var(--muted-foreground);
+ 70 |   --color-accent: var(--accent);
+ 71 |   --color-accent-foreground: var(--accent-foreground);
+ 72 |   --color-destructive: var(--destructive);
+ 73 |   --color-border: var(--border);
+ 74 |   --color-input: var(--input);
+ 75 |   --color-ring: var(--ring);
+ 76 |   --color-sidebar: var(--sidebar);
+ 77 |   --color-sidebar-foreground: var(--sidebar-foreground);
+ 78 |   --color-sidebar-primary: var(--sidebar-primary);
+ 79 |   --color-sidebar-border: var(--sidebar-border);
+ 80 |   --radius-sm: calc(var(--radius) - 4px);
+ 81 |   --radius-md: calc(var(--radius) - 2px);
+ 82 |   --radius-lg: var(--radius);
+ 83 |   --radius-xl: calc(var(--radius) + 4px);
+ 84 | }
+ 85 | 
+ 86 | * {
+ 87 |   border-color: var(--border);
+ 88 | }
+ 89 | 
+ 90 | body {
+ 91 |   background-color: var(--background);
+ 92 |   color: var(--foreground);
+ 93 |   font-family: system-ui, -apple-system, sans-serif;
+ 94 |   -webkit-font-smoothing: antialiased;
+ 95 |   -moz-osx-font-smoothing: grayscale;
+ 96 | }
+ 97 | 
+ 98 | /* Scrollbar */
+ 99 | ::-webkit-scrollbar { width: 6px; height: 6px; }
+100 | ::-webkit-scrollbar-track { background: transparent; }
+101 | ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+102 | ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+103 |
+```
+
+### File: `apps/admin/app/layout.tsx`
+
+> 22 lines | 0.5 KB
+
+```tsx
+ 1 | import type { Metadata } from "next";
+ 2 | import "./globals.css";
+ 3 | 
+ 4 | export const metadata: Metadata = {
+ 5 |   title: "Solo Risk Admin",
+ 6 |   description: "Solo Risk Admin Dashboard",
+ 7 | };
+ 8 | 
+ 9 | export default function RootLayout({
+10 |   children,
+11 | }: {
+12 |   children: React.ReactNode;
+13 | }) {
+14 |   return (
+15 |     <html lang="en" suppressHydrationWarning>
+16 |       <body suppressHydrationWarning className="antialiased bg-background text-foreground">
+17 |         {children}
+18 |       </body>
+19 |     </html>
+20 |   );
+21 | }
+22 |
+```
+
+### File: `apps/admin/components/sidebar.tsx`
+
+> 154 lines | 5.5 KB
+
+```tsx
+  1 | "use client";
+  2 | 
+  3 | import React, { useState } from "react";
+  4 | import Link from "next/link";
+  5 | import { usePathname } from "next/navigation";
+  6 | import {
+  7 |   LayoutDashboard,
+  8 |   ShoppingBag,
+  9 |   ShoppingCart,
+ 10 |   Users,
+ 11 |   BarChart3,
+ 12 |   Settings,
+ 13 |   LogOut,
+ 14 |   Menu,
+ 15 |   X,
+ 16 |   ChevronRight,
+ 17 |   Zap,
+ 18 | } from "lucide-react";
+ 19 | import { cn } from "@/lib/utils";
+ 20 | import { motion, AnimatePresence } from "framer-motion";
+ 21 | 
+ 22 | const NAV_ITEMS = [
+ 23 |   { label: "Overview", href: "/", icon: LayoutDashboard },
+ 24 |   { label: "Products", href: "/products", icon: ShoppingBag },
+ 25 |   { label: "Orders", href: "/orders", icon: ShoppingCart },
+ 26 |   { label: "Users", href: "/users", icon: Users },
+ 27 |   { label: "Analytics", href: "/analytics", icon: BarChart3 },
+ 28 |   { label: "Settings", href: "/settings", icon: Settings },
+ 29 | ];
+ 30 | 
+ 31 | export function AdminSidebar() {
+ 32 |   const pathname = usePathname();
+ 33 |   const [collapsed, setCollapsed] = useState(false);
+ 34 |   const [mobileOpen, setMobileOpen] = useState(false);
+ 35 | 
+ 36 |   const SidebarContent = () => (
+ 37 |     <div className="flex flex-col h-full">
+ 38 |       {/* Logo */}
+ 39 |       <div className={cn(
+ 40 |         "flex items-center gap-3 px-6 py-6 border-b border-sidebar-border",
+ 41 |         collapsed && "px-4 justify-center"
+ 42 |       )}>
+ 43 |         <div className="size-8 rounded-xl bg-primary flex items-center justify-center shrink-0">
+ 44 |           <Zap className="size-4 text-primary-foreground" />
+ 45 |         </div>
+ 46 |         {!collapsed && (
+ 47 |           <div>
+ 48 |             <div className="text-sm font-black tracking-tighter uppercase text-sidebar-foreground">Solo Risk</div>
+ 49 |             <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Admin</div>
+ 50 |           </div>
+ 51 |         )}
+ 52 |       </div>
+ 53 | 
+ 54 |       {/* Nav */}
+ 55 |       <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
+ 56 |         {NAV_ITEMS.map((item) => {
+ 57 |           const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+ 58 |           return (
+ 59 |             <Link
+ 60 |               key={item.href}
+ 61 |               href={item.href}
+ 62 |               onClick={() => setMobileOpen(false)}
+ 63 |               className={cn(
+ 64 |                 "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 group relative",
+ 65 |                 isActive
+ 66 |                   ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+ 67 |                   : "text-sidebar-foreground hover:bg-secondary/50 hover:text-foreground"
+ 68 |               )}
+ 69 |             >
+ 70 |               <item.icon className={cn("size-4 shrink-0", collapsed && "size-5")} />
+ 71 |               {!collapsed && (
+ 72 |                 <span className="flex-1">{item.label}</span>
+ 73 |               )}
+ 74 |               {!collapsed && isActive && (
+ 75 |                 <ChevronRight className="size-3 opacity-70" />
+ 76 |               )}
+ 77 |               {collapsed && (
+ 78 |                 <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+ 79 |                   {item.label}
+ 80 |                 </div>
+ 81 |               )}
+ 82 |             </Link>
+ 83 |           );
+ 84 |         })}
+ 85 |       </nav>
+ 86 | 
+ 87 |       {/* Bottom */}
+ 88 |       <div className={cn("px-3 pb-6 space-y-1 border-t border-sidebar-border pt-4", collapsed && "px-3")}>
+ 89 |         <button
+ 90 |           onClick={() => setCollapsed(!collapsed)}
+ 91 |           className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full"
+ 92 |         >
+ 93 |           <Menu className="size-4 shrink-0" />
+ 94 |           {!collapsed && <span>Collapse</span>}
+ 95 |         </button>
+ 96 |         <button className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all w-full">
+ 97 |           <LogOut className="size-4 shrink-0" />
+ 98 |           {!collapsed && <span>Sign Out</span>}
+ 99 |         </button>
+100 |       </div>
+101 |     </div>
+102 |   );
+103 | 
+104 |   return (
+105 |     <>
+106 |       {/* Desktop Sidebar */}
+107 |       <aside className={cn(
+108 |         "hidden md:flex flex-col h-screen sticky top-0 bg-sidebar border-r border-sidebar-border transition-all duration-300 shrink-0",
+109 |         collapsed ? "w-16" : "w-60"
+110 |       )}>
+111 |         <SidebarContent />
+112 |       </aside>
+113 | 
+114 |       {/* Mobile Toggle */}
+115 |       <button
+116 |         onClick={() => setMobileOpen(true)}
+117 |         className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-xl bg-background border border-border shadow-md"
+118 |       >
+119 |         <Menu className="size-5" />
+120 |       </button>
+121 | 
+122 |       {/* Mobile Sidebar */}
+123 |       <AnimatePresence>
+124 |         {mobileOpen && (
+125 |           <>
+126 |             <motion.div
+127 |               initial={{ opacity: 0 }}
+128 |               animate={{ opacity: 1 }}
+129 |               exit={{ opacity: 0 }}
+130 |               onClick={() => setMobileOpen(false)}
+131 |               className="md:hidden fixed inset-0 bg-black/50 z-40"
+132 |             />
+133 |             <motion.aside
+134 |               initial={{ x: -280 }}
+135 |               animate={{ x: 0 }}
+136 |               exit={{ x: -280 }}
+137 |               transition={{ type: "spring", damping: 30, stiffness: 300 }}
+138 |               className="md:hidden fixed left-0 top-0 h-full w-72 bg-sidebar border-r border-sidebar-border z-50"
+139 |             >
+140 |               <button
+141 |                 onClick={() => setMobileOpen(false)}
+142 |                 className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-secondary/50 transition-colors"
+143 |               >
+144 |                 <X className="size-4" />
+145 |               </button>
+146 |               <SidebarContent />
+147 |             </motion.aside>
+148 |           </>
+149 |         )}
+150 |       </AnimatePresence>
+151 |     </>
+152 |   );
+153 | }
+154 |
+```
+
+### File: `apps/admin/lib/utils.ts`
+
+> 17 lines | 0.5 KB
+
+```typescript
+ 1 | import { clsx, type ClassValue } from "clsx";
+ 2 | import { twMerge } from "tailwind-merge";
+ 3 | 
+ 4 | export function cn(...inputs: ClassValue[]) {
+ 5 |   return twMerge(clsx(inputs));
+ 6 | }
+ 7 | 
+ 8 | export function formatCurrency(amount: number, currency = "USD"): string {
+ 9 |   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
+10 | }
+11 | 
+12 | export function formatDate(date: string | Date): string {
+13 |   return new Intl.DateTimeFormat("en-US", {
+14 |     year: "numeric", month: "short", day: "numeric",
+15 |   }).format(new Date(date));
+16 | }
+17 |
+```
+
+### File: `apps/admin/next-env.d.ts`
+
+> 7 lines | 0.3 KB
+
+```typescript
+1 | /// <reference types="next" />
+2 | /// <reference types="next/image-types/global" />
+3 | import "./.next/dev/types/routes.d.ts";
+4 | 
+5 | // NOTE: This file should not be edited
+6 | // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+7 |
+```
+
+### File: `apps/admin/next.config.ts`
+
+> 14 lines | 0.3 KB
+
+```typescript
+ 1 | import type { NextConfig } from "next";
+ 2 | 
+ 3 | const nextConfig: NextConfig = {
+ 4 |   transpilePackages: ["@solorisk/ui", "@solorisk/utils"],
+ 5 |   images: {
+ 6 |     remotePatterns: [
+ 7 |       { hostname: "images.unsplash.com" },
+ 8 |       { hostname: "via.placeholder.com" },
+ 9 |     ],
+10 |   },
+11 | };
+12 | 
+13 | export default nextConfig;
+14 |
+```
+
+### File: `apps/admin/package.json`
+
+> 45 lines | 1.1 KB
+
+```json
+ 1 | {
+ 2 |   "name": "admin",
+ 3 |   "version": "0.1.0",
+ 4 |   "private": true,
+ 5 |   "scripts": {
+ 6 |     "dev": "next dev --port 3001 --turbopack",
+ 7 |     "build": "next build",
+ 8 |     "start": "next start --port 3001",
+ 9 |     "lint": "eslint .",
+10 |     "clean": "next clean",
+11 |     "typecheck": "tsc --noEmit"
+12 |   },
+13 |   "dependencies": {
+14 |     "@base-ui/react": "^1.4.1",
+15 |     "@solorisk/utils": "workspace:*",
+16 |     "@supabase/ssr": "^0.10.3",
+17 |     "@supabase/supabase-js": "^2.105.4",
+18 |     "class-variance-authority": "^0.7.1",
+19 |     "clsx": "^2.1.1",
+20 |     "framer-motion": "^12.38.0",
+21 |     "lucide-react": "^1.14.0",
+22 |     "motion": "^12.23.24",
+23 |     "next": "^16.2.5",
+24 |     "next-themes": "^0.4.6",
+25 |     "react": "^19.2.1",
+26 |     "react-dom": "^19.2.1",
+27 |     "react-icons": "^5.6.0",
+28 |     "recharts": "^2.15.4",
+29 |     "tailwind-merge": "^3.3.1"
+30 |   },
+31 |   "devDependencies": {
+32 |     "@tailwindcss/postcss": "4.2.4",
+33 |     "@types/node": "^25.6.0",
+34 |     "@types/react": "^19",
+35 |     "@types/react-dom": "^19",
+36 |     "autoprefixer": "^10.4.21",
+37 |     "eslint": "^9.39.4",
+38 |     "eslint-config-next": "16.2.5",
+39 |     "postcss": "^8.5.14",
+40 |     "tailwindcss": "4.2.4",
+41 |     "tw-animate-css": "^1.4.0",
+42 |     "typescript": "6.0.3"
+43 |   }
+44 | }
+45 |
+```
+
+### File: `apps/admin/tsconfig.json`
+
+> 18 lines | 0.3 KB
+
+```json
+ 1 | {
+ 2 |   "extends": "../../packages/config-typescript/nextjs.json",
+ 3 |   "compilerOptions": {
+ 4 |     "baseUrl": ".",
+ 5 |     "paths": {
+ 6 |       "@/*": ["./*"]
+ 7 |     },
+ 8 |     "plugins": [{ "name": "next" }]
+ 9 |   },
+10 |   "include": [
+11 |     "next-env.d.ts",
+12 |     "**/*.ts",
+13 |     "**/*.tsx",
+14 |     ".next/types/**/*.ts"
+15 |   ],
+16 |   "exclude": ["node_modules"]
+17 | }
+18 |
+```
+
+### File: `apps/web/app/about/page.tsx`
 
 > 46 lines | 2.3 KB
 
@@ -157,7 +1230,7 @@ solorisk/
 46 |
 ```
 
-### File: `app/ai-content/page.tsx`
+### File: `apps/web/app/ai-content/page.tsx`
 
 > 128 lines | 5.5 KB
 
@@ -292,7 +1365,7 @@ solorisk/
 128 |
 ```
 
-### File: `app/cart/page.tsx`
+### File: `apps/web/app/cart/page.tsx`
 
 > 220 lines | 11.1 KB
 
@@ -519,7 +1592,7 @@ solorisk/
 220 |
 ```
 
-### File: `app/login/page.tsx`
+### File: `apps/web/app/login/page.tsx`
 
 > 327 lines | 16.2 KB
 
@@ -853,7 +1926,7 @@ solorisk/
 327 |
 ```
 
-### File: `app/order/confirmation/page.tsx`
+### File: `apps/web/app/order/confirmation/page.tsx`
 
 > 203 lines | 9.0 KB
 
@@ -1063,7 +2136,7 @@ solorisk/
 203 |
 ```
 
-### File: `app/product/[id]/page.tsx`
+### File: `apps/web/app/product/[id]/page.tsx`
 
 > 203 lines | 9.8 KB
 
@@ -1273,7 +2346,7 @@ solorisk/
 203 |
 ```
 
-### File: `app/product/page.tsx`
+### File: `apps/web/app/product/page.tsx`
 
 > 81 lines | 3.3 KB
 
@@ -1361,7 +2434,7 @@ solorisk/
 81 |
 ```
 
-### File: `app/profile/page.tsx`
+### File: `apps/web/app/profile/page.tsx`
 
 > 175 lines | 7.9 KB
 
@@ -1543,7 +2616,7 @@ solorisk/
 175 |
 ```
 
-### File: `app/solution/page.tsx`
+### File: `apps/web/app/solution/page.tsx`
 
 > 83 lines | 4.0 KB
 
@@ -1633,7 +2706,7 @@ solorisk/
 83 |
 ```
 
-### File: `app/wishlist/page.tsx`
+### File: `apps/web/app/wishlist/page.tsx`
 
 > 118 lines | 6.1 KB
 
@@ -1758,7 +2831,7 @@ solorisk/
 118 |
 ```
 
-### File: `app/globals.css`
+### File: `apps/web/app/globals.css`
 
 > 129 lines | 4.3 KB
 
@@ -1894,7 +2967,7 @@ solorisk/
 129 |
 ```
 
-### File: `app/layout.tsx`
+### File: `apps/web/app/layout.tsx`
 
 > 46 lines | 1.6 KB
 
@@ -1947,7 +3020,7 @@ solorisk/
 46 |
 ```
 
-### File: `app/page.tsx`
+### File: `apps/web/app/page.tsx`
 
 > 83 lines | 3.6 KB
 
@@ -2037,7 +3110,7 @@ solorisk/
 83 |
 ```
 
-### File: `components/ui/button.tsx`
+### File: `apps/web/components/ui/button.tsx`
 
 > 59 lines | 3.1 KB
 
@@ -2103,7 +3176,7 @@ solorisk/
 59 |
 ```
 
-### File: `components/ui/card.tsx`
+### File: `apps/web/components/ui/card.tsx`
 
 > 104 lines | 2.6 KB
 
@@ -2214,7 +3287,7 @@ solorisk/
 104 |
 ```
 
-### File: `components/ui/dialog.tsx`
+### File: `apps/web/components/ui/dialog.tsx`
 
 > 187 lines | 4.5 KB
 
@@ -2408,7 +3481,7 @@ solorisk/
 187 |
 ```
 
-### File: `components/ui/input.tsx`
+### File: `apps/web/components/ui/input.tsx`
 
 > 21 lines | 1.0 KB
 
@@ -2436,7 +3509,7 @@ solorisk/
 21 |
 ```
 
-### File: `components/ui/label.tsx`
+### File: `apps/web/components/ui/label.tsx`
 
 > 21 lines | 0.5 KB
 
@@ -2464,7 +3537,7 @@ solorisk/
 21 |
 ```
 
-### File: `components/ui/separator.tsx`
+### File: `apps/web/components/ui/separator.tsx`
 
 > 26 lines | 0.5 KB
 
@@ -2497,7 +3570,7 @@ solorisk/
 26 |
 ```
 
-### File: `components/ui/tabs.tsx`
+### File: `apps/web/components/ui/tabs.tsx`
 
 > 105 lines | 5.4 KB
 
@@ -2609,7 +3682,7 @@ solorisk/
 105 |
 ```
 
-### File: `components/ui/textarea.tsx`
+### File: `apps/web/components/ui/textarea.tsx`
 
 > 19 lines | 0.8 KB
 
@@ -2635,7 +3708,7 @@ solorisk/
 19 |
 ```
 
-### File: `components/ui/tooltip.tsx`
+### File: `apps/web/components/ui/tooltip.tsx`
 
 > 81 lines | 3.1 KB
 
@@ -2723,7 +3796,7 @@ solorisk/
 81 |
 ```
 
-### File: `components/about-hero.tsx`
+### File: `apps/web/components/about-hero.tsx`
 
 > 57 lines | 2.5 KB
 
@@ -2787,7 +3860,7 @@ solorisk/
 57 |
 ```
 
-### File: `components/cookie-consent.tsx`
+### File: `apps/web/components/cookie-consent.tsx`
 
 > 91 lines | 3.3 KB
 
@@ -2885,7 +3958,7 @@ solorisk/
 91 |
 ```
 
-### File: `components/expertise-card.tsx`
+### File: `apps/web/components/expertise-card.tsx`
 
 > 52 lines | 2.0 KB
 
@@ -2944,7 +4017,7 @@ solorisk/
 52 |
 ```
 
-### File: `components/feature-grid.tsx`
+### File: `apps/web/components/feature-grid.tsx`
 
 > 47 lines | 2.4 KB
 
@@ -2998,7 +4071,7 @@ solorisk/
 47 |
 ```
 
-### File: `components/footer.tsx`
+### File: `apps/web/components/footer.tsx`
 
 > 56 lines | 3.5 KB
 
@@ -3061,7 +4134,7 @@ solorisk/
 56 |
 ```
 
-### File: `components/home-hero.tsx`
+### File: `apps/web/components/home-hero.tsx`
 
 > 53 lines | 2.3 KB
 
@@ -3121,7 +4194,7 @@ solorisk/
 53 |
 ```
 
-### File: `components/inquiry-form.tsx`
+### File: `apps/web/components/inquiry-form.tsx`
 
 > 41 lines | 2.0 KB
 
@@ -3169,7 +4242,7 @@ solorisk/
 41 |
 ```
 
-### File: `components/navbar.tsx`
+### File: `apps/web/components/navbar.tsx`
 
 > 332 lines | 14.8 KB
 
@@ -3508,7 +4581,7 @@ solorisk/
 332 |
 ```
 
-### File: `components/product-actions.tsx`
+### File: `apps/web/components/product-actions.tsx`
 
 > 80 lines | 2.9 KB
 
@@ -3595,7 +4668,7 @@ solorisk/
 80 |
 ```
 
-### File: `components/product-card.tsx`
+### File: `apps/web/components/product-card.tsx`
 
 > 133 lines | 5.6 KB
 
@@ -3735,7 +4808,7 @@ solorisk/
 133 |
 ```
 
-### File: `components/product-filter-sidebar.tsx`
+### File: `apps/web/components/product-filter-sidebar.tsx`
 
 > 111 lines | 4.6 KB
 
@@ -3853,7 +4926,7 @@ solorisk/
 111 |
 ```
 
-### File: `components/product-list.tsx`
+### File: `apps/web/components/product-list.tsx`
 
 > 210 lines | 9.4 KB
 
@@ -4070,7 +5143,7 @@ solorisk/
 210 |
 ```
 
-### File: `components/product-search-sort.tsx`
+### File: `apps/web/components/product-search-sort.tsx`
 
 > 172 lines | 7.9 KB
 
@@ -4249,7 +5322,7 @@ solorisk/
 172 |
 ```
 
-### File: `components/recently-viewed-list.tsx`
+### File: `apps/web/components/recently-viewed-list.tsx`
 
 > 49 lines | 2.2 KB
 
@@ -4305,7 +5378,7 @@ solorisk/
 49 |
 ```
 
-### File: `components/recently-viewed-tracker.tsx`
+### File: `apps/web/components/recently-viewed-tracker.tsx`
 
 > 15 lines | 0.3 KB
 
@@ -4327,7 +5400,7 @@ solorisk/
 15 |
 ```
 
-### File: `components/review-section.tsx`
+### File: `apps/web/components/review-section.tsx`
 
 > 120 lines | 5.4 KB
 
@@ -4454,7 +5527,7 @@ solorisk/
 120 |
 ```
 
-### File: `components/skeleton-card.tsx`
+### File: `apps/web/components/skeleton-card.tsx`
 
 > 20 lines | 0.8 KB
 
@@ -4481,7 +5554,7 @@ solorisk/
 20 |
 ```
 
-### File: `components/theme-provider.tsx`
+### File: `apps/web/components/theme-provider.tsx`
 
 > 12 lines | 0.3 KB
 
@@ -4500,7 +5573,7 @@ solorisk/
 12 |
 ```
 
-### File: `hooks/use-mobile.ts`
+### File: `apps/web/hooks/use-mobile.ts`
 
 > 20 lines | 0.5 KB
 
@@ -4527,7 +5600,7 @@ solorisk/
 20 |
 ```
 
-### File: `lib/cart-context.tsx`
+### File: `apps/web/lib/cart-context.tsx`
 
 > 116 lines | 3.3 KB
 
@@ -4650,7 +5723,7 @@ solorisk/
 116 |
 ```
 
-### File: `lib/data.ts`
+### File: `apps/web/lib/data.ts`
 
 > 144 lines | 5.2 KB
 
@@ -4801,7 +5874,7 @@ solorisk/
 144 |
 ```
 
-### File: `lib/user-context.tsx`
+### File: `apps/web/lib/user-context.tsx`
 
 > 113 lines | 3.1 KB
 
@@ -4921,7 +5994,7 @@ solorisk/
 113 |
 ```
 
-### File: `lib/utils.ts`
+### File: `apps/web/lib/utils.ts`
 
 > 7 lines | 0.2 KB
 
@@ -4935,7 +6008,7 @@ solorisk/
 7 |
 ```
 
-### File: `lib/wishlist-context.tsx`
+### File: `apps/web/lib/wishlist-context.tsx`
 
 > 60 lines | 1.8 KB
 
@@ -5002,7 +6075,7 @@ solorisk/
 60 |
 ```
 
-### File: `.eslintrc.json`
+### File: `apps/web/.eslintrc.json`
 
 > 4 lines | 0.0 KB
 
@@ -5013,76 +6086,7 @@ solorisk/
 4 |
 ```
 
-### File: `.gitignore`
-
-> 34 lines | 0.3 KB
-
-```text
- 1 | # dependencies
- 2 | /node_modules
- 3 | /.pnp
- 4 | .pnp.js
- 5 | 
- 6 | # testing
- 7 | /coverage
- 8 | 
- 9 | # next.js
-10 | /.next/
-11 | /out/
-12 | 
-13 | # production
-14 | /build
-15 | 
-16 | # misc
-17 | .DS_Store
-18 | *.pem
-19 | 
-20 | # debug
-21 | npm-debug.log*
-22 | yarn-debug.log*
-23 | yarn-error.log*
-24 | 
-25 | # local env files
-26 | .env*.local
-27 | 
-28 | # vercel
-29 | .vercel
-30 | 
-31 | # typescript
-32 | *.tsbuildinfo
-33 | next-env.d.ts
-34 |
-```
-
-### File: `metadata.json`
-
-> 7 lines | 0.2 KB
-
-```json
-1 | {
-2 |   "name": "SoloRisk Digital",
-3 |   "description": "Premium digital assets and custom software engineering solutions for high-risk ideas.",
-4 |   "requestFramePermissions": [],
-5 |   "majorCapabilities": []
-6 | }
-7 |
-```
-
-### File: `next-env.d.ts`
-
-> 7 lines | 0.2 KB
-
-```typescript
-1 | /// <reference types="next" />
-2 | /// <reference types="next/image-types/global" />
-3 | import "./.next/dev/types/routes.d.ts";
-4 | 
-5 | // NOTE: This file should not be edited
-6 | // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
-7 |
-```
-
-### File: `next.config.ts`
+### File: `apps/web/next.config.ts`
 
 > 37 lines | 0.9 KB
 
@@ -5126,9 +6130,9 @@ solorisk/
 37 |
 ```
 
-### File: `package.json`
+### File: `apps/web/package.json`
 
-> 51 lines | 1.2 KB
+> 53 lines | 1.3 KB
 
 ```json
  1 | {
@@ -5146,45 +6150,47 @@ solorisk/
 13 |     "@base-ui/react": "^1.4.1",
 14 |     "@google/genai": "^1.52.0",
 15 |     "@hookform/resolvers": "^5.2.2",
-16 |     "autoprefixer": "^10.4.21",
-17 |     "class-variance-authority": "^0.7.1",
-18 |     "clsx": "^2.1.1",
-19 |     "framer-motion": "^12.38.0",
-20 |     "lucide-react": "^1.14.0",
-21 |     "motion": "^12.23.24",
-22 |     "next": "^16.2.5",
-23 |     "next-themes": "^0.4.6",
-24 |     "postcss": "^8.5.14",
-25 |     "react": "^19.2.1",
-26 |     "react-dom": "^19.2.1",
-27 |     "react-hook-form": "^7.75.0",
-28 |     "react-icons": "^5.6.0",
-29 |     "tailwind-merge": "^3.3.1",
-30 |     "zod": "^4.4.3"
-31 |   },
-32 |   "devDependencies": {
-33 |     "@tailwindcss/postcss": "4.2.4",
-34 |     "@tailwindcss/typography": "^0.5.19",
-35 |     "@types/node": "^25.6.0",
-36 |     "@types/react": "^19",
-37 |     "@types/react-dom": "^19",
-38 |     "eslint": "^9.39.4",
-39 |     "eslint-config-next": "16.2.5",
-40 |     "firebase-tools": "^15.17.0",
-41 |     "tailwindcss": "4.2.4",
-42 |     "tw-animate-css": "^1.4.0",
-43 |     "typescript": "6.0.3"
-44 |   },
-45 |   "overrides": {
-46 |     "postcss": "^8.5.14",
-47 |     "uuid": "^14.0.0",
-48 |     "glob": "^13.0.0"
-49 |   }
-50 | }
-51 |
+16 |     "@supabase/ssr": "^0.10.3",
+17 |     "@supabase/supabase-js": "^2.105.4",
+18 |     "autoprefixer": "^10.4.21",
+19 |     "class-variance-authority": "^0.7.1",
+20 |     "clsx": "^2.1.1",
+21 |     "framer-motion": "^12.38.0",
+22 |     "lucide-react": "^1.14.0",
+23 |     "motion": "^12.23.24",
+24 |     "next": "^16.2.5",
+25 |     "next-themes": "^0.4.6",
+26 |     "postcss": "^8.5.14",
+27 |     "react": "^19.2.1",
+28 |     "react-dom": "^19.2.1",
+29 |     "react-hook-form": "^7.75.0",
+30 |     "react-icons": "^5.6.0",
+31 |     "tailwind-merge": "^3.3.1",
+32 |     "zod": "^4.4.3"
+33 |   },
+34 |   "devDependencies": {
+35 |     "@tailwindcss/postcss": "4.2.4",
+36 |     "@tailwindcss/typography": "^0.5.19",
+37 |     "@types/node": "^25.6.0",
+38 |     "@types/react": "^19",
+39 |     "@types/react-dom": "^19",
+40 |     "eslint": "^9.39.4",
+41 |     "eslint-config-next": "16.2.5",
+42 |     "firebase-tools": "^15.17.0",
+43 |     "tailwindcss": "4.2.4",
+44 |     "tw-animate-css": "^1.4.0",
+45 |     "typescript": "6.0.3"
+46 |   },
+47 |   "overrides": {
+48 |     "postcss": "^8.5.14",
+49 |     "uuid": "^14.0.0",
+50 |     "glob": "^13.0.0"
+51 |   }
+52 | }
+53 |
 ```
 
-### File: `tsconfig.json`
+### File: `apps/web/tsconfig.json`
 
 > 43 lines | 0.7 KB
 
@@ -5232,4 +6238,427 @@ solorisk/
 41 |   ]
 42 | }
 43 |
+```
+
+### File: `packages/config-eslint/package.json`
+
+> 13 lines | 0.3 KB
+
+```json
+ 1 | {
+ 2 |   "name": "@solorisk/eslint-config",
+ 3 |   "version": "0.0.1",
+ 4 |   "private": true,
+ 5 |   "main": "index.js",
+ 6 |   "license": "MIT",
+ 7 |   "devDependencies": {
+ 8 |     "@typescript-eslint/eslint-plugin": "^8.0.0",
+ 9 |     "@typescript-eslint/parser": "^8.0.0",
+10 |     "eslint": "^9.0.0"
+11 |   }
+12 | }
+13 |
+```
+
+### File: `packages/config-tailwind/package.json`
+
+> 11 lines | 0.2 KB
+
+```json
+ 1 | {
+ 2 |   "name": "@solorisk/tailwind-config",
+ 3 |   "version": "0.0.1",
+ 4 |   "private": true,
+ 5 |   "main": "tailwind.config.ts",
+ 6 |   "license": "MIT",
+ 7 |   "devDependencies": {
+ 8 |     "tailwindcss": "4.2.4"
+ 9 |   }
+10 | }
+11 |
+```
+
+### File: `packages/config-typescript/base.json`
+
+> 19 lines | 0.4 KB
+
+```json
+ 1 | {
+ 2 |   "$schema": "https://json.schemastore.org/tsconfig",
+ 3 |   "compilerOptions": {
+ 4 |     "target": "ES2017",
+ 5 |     "lib": ["dom", "dom.iterable", "esnext"],
+ 6 |     "allowJs": true,
+ 7 |     "skipLibCheck": true,
+ 8 |     "strict": true,
+ 9 |     "noEmit": true,
+10 |     "esModuleInterop": true,
+11 |     "module": "esnext",
+12 |     "moduleResolution": "bundler",
+13 |     "resolveJsonModule": true,
+14 |     "isolatedModules": true,
+15 |     "jsx": "react-jsx",
+16 |     "incremental": true
+17 |   }
+18 | }
+19 |
+```
+
+### File: `packages/config-typescript/nextjs.json`
+
+> 8 lines | 0.1 KB
+
+```json
+1 | {
+2 |   "$schema": "https://json.schemastore.org/tsconfig",
+3 |   "extends": "./base.json",
+4 |   "compilerOptions": {
+5 |     "plugins": [{ "name": "next" }]
+6 |   }
+7 | }
+8 |
+```
+
+### File: `packages/config-typescript/package.json`
+
+> 10 lines | 0.2 KB
+
+```json
+ 1 | {
+ 2 |   "name": "@solorisk/typescript-config",
+ 3 |   "version": "0.0.1",
+ 4 |   "private": true,
+ 5 |   "license": "MIT",
+ 6 |   "publishConfig": {
+ 7 |     "access": "public"
+ 8 |   }
+ 9 | }
+10 |
+```
+
+### File: `packages/ui/src/index.ts`
+
+> 5 lines | 0.1 KB
+
+```typescript
+1 | // Re-export all UI components for shared use
+2 | // Add imports here as components are extracted from apps/web
+3 | 
+4 | export * from "./button";
+5 |
+```
+
+### File: `packages/ui/package.json`
+
+> 30 lines | 0.6 KB
+
+```json
+ 1 | {
+ 2 |   "name": "@solorisk/ui",
+ 3 |   "version": "0.0.1",
+ 4 |   "private": true,
+ 5 |   "main": "./src/index.ts",
+ 6 |   "types": "./src/index.ts",
+ 7 |   "exports": {
+ 8 |     ".": "./src/index.ts",
+ 9 |     "./*": "./src/*.tsx"
+10 |   },
+11 |   "license": "MIT",
+12 |   "dependencies": {
+13 |     "@base-ui/react": "^1.4.1",
+14 |     "class-variance-authority": "^0.7.1",
+15 |     "clsx": "^2.1.1",
+16 |     "lucide-react": "^1.14.0",
+17 |     "tailwind-merge": "^3.3.1",
+18 |     "@solorisk/utils": "workspace:*"
+19 |   },
+20 |   "devDependencies": {
+21 |     "@types/react": "^19",
+22 |     "@types/react-dom": "^19",
+23 |     "react": "^19.2.1",
+24 |     "typescript": "6.0.3"
+25 |   },
+26 |   "peerDependencies": {
+27 |     "react": "^18 || ^19"
+28 |   }
+29 | }
+30 |
+```
+
+### File: `packages/utils/src/index.ts`
+
+> 35 lines | 0.8 KB
+
+```typescript
+ 1 | import { clsx, type ClassValue } from "clsx";
+ 2 | import { twMerge } from "tailwind-merge";
+ 3 | 
+ 4 | export function cn(...inputs: ClassValue[]) {
+ 5 |   return twMerge(clsx(inputs));
+ 6 | }
+ 7 | 
+ 8 | export function formatCurrency(amount: number, currency = "USD"): string {
+ 9 |   return new Intl.NumberFormat("en-US", {
+10 |     style: "currency",
+11 |     currency,
+12 |   }).format(amount);
+13 | }
+14 | 
+15 | export function formatDate(date: string | Date): string {
+16 |   return new Intl.DateTimeFormat("en-US", {
+17 |     year: "numeric",
+18 |     month: "short",
+19 |     day: "numeric",
+20 |   }).format(new Date(date));
+21 | }
+22 | 
+23 | export function slugify(str: string): string {
+24 |   return str
+25 |     .toLowerCase()
+26 |     .trim()
+27 |     .replace(/[^\w\s-]/g, "")
+28 |     .replace(/[\s_-]+/g, "-")
+29 |     .replace(/^-+|-+$/g, "");
+30 | }
+31 | 
+32 | export function truncate(str: string, length: number): string {
+33 |   return str.length > length ? `${str.substring(0, length)}...` : str;
+34 | }
+35 |
+```
+
+### File: `packages/utils/package.json`
+
+> 19 lines | 0.3 KB
+
+```json
+ 1 | {
+ 2 |   "name": "@solorisk/utils",
+ 3 |   "version": "0.0.1",
+ 4 |   "private": true,
+ 5 |   "main": "./src/index.ts",
+ 6 |   "types": "./src/index.ts",
+ 7 |   "exports": {
+ 8 |     ".": "./src/index.ts"
+ 9 |   },
+10 |   "license": "MIT",
+11 |   "dependencies": {
+12 |     "clsx": "^2.1.1",
+13 |     "tailwind-merge": "^3.3.1"
+14 |   },
+15 |   "devDependencies": {
+16 |     "typescript": "6.0.3"
+17 |   }
+18 | }
+19 |
+```
+
+### File: `.gitignore`
+
+> 51 lines | 0.6 KB
+
+```text
+ 1 | # Dependencies - all nested node_modules
+ 2 | node_modules
+ 3 | **/node_modules
+ 4 | .pnp
+ 5 | .pnp.js
+ 6 | 
+ 7 | # Testing
+ 8 | coverage
+ 9 | 
+10 | # Next.js
+11 | .next/
+12 | **/next-env.d.ts
+13 | out/
+14 | 
+15 | # Turbo
+16 | .turbo
+17 | **/.turbo
+18 | 
+19 | # Production builds
+20 | build
+21 | dist
+22 | 
+23 | # Misc
+24 | .DS_Store
+25 | *.pem
+26 | 
+27 | # Debug logs
+28 | npm-debug.log*
+29 | yarn-debug.log*
+30 | yarn-error.log*
+31 | pnpm-debug.log*
+32 | 
+33 | # Local env files
+34 | .env*.local
+35 | .env.local
+36 | .env.development.local
+37 | .env.test.local
+38 | .env.production.local
+39 | 
+40 | # Vercel
+41 | .vercel
+42 | 
+43 | # TypeScript build info
+44 | *.tsbuildinfo
+45 | 
+46 | # pnpm lock (keep pnpm-lock.yaml if using pnpm, remove if not)
+47 | # pnpm-lock.yaml
+48 | 
+49 | # Dotenv files (keep .env.example, exclude .env)
+50 | .env
+51 |
+```
+
+### File: `metadata.json`
+
+> 7 lines | 0.2 KB
+
+```json
+1 | {
+2 |   "name": "SoloRisk Digital",
+3 |   "description": "Premium digital assets and custom software engineering solutions for high-risk ideas.",
+4 |   "requestFramePermissions": [],
+5 |   "majorCapabilities": []
+6 | }
+7 |
+```
+
+### File: `next-env.d.ts`
+
+> 7 lines | 0.2 KB
+
+```typescript
+1 | /// <reference types="next" />
+2 | /// <reference types="next/image-types/global" />
+3 | import "./.next/dev/types/routes.d.ts";
+4 | 
+5 | // NOTE: This file should not be edited
+6 | // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+7 |
+```
+
+### File: `package.json`
+
+> 23 lines | 0.5 KB
+
+```json
+ 1 | {
+ 2 |   "name": "solorisk-monorepo",
+ 3 |   "version": "0.1.0",
+ 4 |   "private": true,
+ 5 |   "scripts": {
+ 6 |     "dev": "turbo run dev",
+ 7 |     "build": "turbo run build",
+ 8 |     "lint": "turbo run lint",
+ 9 |     "clean": "turbo run clean",
+10 |     "dev:web": "turbo run dev --filter=web",
+11 |     "dev:admin": "turbo run dev --filter=admin",
+12 |     "build:web": "turbo run build --filter=web",
+13 |     "build:admin": "turbo run build --filter=admin"
+14 |   },
+15 |   "devDependencies": {
+16 |     "turbo": "^2.0.0"
+17 |   },
+18 |   "packageManager": "pnpm@9.0.0",
+19 |   "engines": {
+20 |     "node": ">=20"
+21 |   }
+22 | }
+23 |
+```
+
+### File: `pnpm-workspace.yaml`
+
+> 4 lines | 0.0 KB
+
+```yaml
+1 | packages:
+2 |   - "apps/*"
+3 |   - "packages/*"
+4 |
+```
+
+### File: `skills-lock.json`
+
+> 18 lines | 0.5 KB
+
+```json
+ 1 | {
+ 2 |   "version": 1,
+ 3 |   "skills": {
+ 4 |     "supabase": {
+ 5 |       "source": "supabase/agent-skills",
+ 6 |       "sourceType": "github",
+ 7 |       "skillPath": "skills/supabase/SKILL.md",
+ 8 |       "computedHash": "5e179217b674b2c9617e54b09578b1119a315c784c22a9f22d940926de082d87"
+ 9 |     },
+10 |     "supabase-postgres-best-practices": {
+11 |       "source": "supabase/agent-skills",
+12 |       "sourceType": "github",
+13 |       "skillPath": "skills/supabase-postgres-best-practices/SKILL.md",
+14 |       "computedHash": "8e41c7417894e6f394614ee7ca3ee5322b1e58d890255d441f42dea98732597f"
+15 |     }
+16 |   }
+17 | }
+18 |
+```
+
+### File: `tsconfig.json`
+
+> 19 lines | 0.4 KB
+
+```json
+ 1 | {
+ 2 |   "compilerOptions": {
+ 3 |     "target": "ES2017",
+ 4 |     "lib": ["dom", "dom.iterable", "esnext"],
+ 5 |     "allowJs": true,
+ 6 |     "skipLibCheck": true,
+ 7 |     "strict": true,
+ 8 |     "noEmit": true,
+ 9 |     "esModuleInterop": true,
+10 |     "module": "esnext",
+11 |     "moduleResolution": "bundler",
+12 |     "resolveJsonModule": true,
+13 |     "isolatedModules": true,
+14 |     "jsx": "react-jsx",
+15 |     "incremental": true
+16 |   },
+17 |   "exclude": ["node_modules"]
+18 | }
+19 |
+```
+
+### File: `turbo.json`
+
+> 25 lines | 0.5 KB
+
+```json
+ 1 | {
+ 2 |   "$schema": "https://turbo.build/schema.json",
+ 3 |   "ui": "tui",
+ 4 |   "tasks": {
+ 5 |     "build": {
+ 6 |       "dependsOn": ["^build"],
+ 7 |       "inputs": ["$TURBO_DEFAULT$", ".env*"],
+ 8 |       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+ 9 |     },
+10 |     "dev": {
+11 |       "cache": false,
+12 |       "persistent": true
+13 |     },
+14 |     "lint": {
+15 |       "dependsOn": ["^lint"]
+16 |     },
+17 |     "clean": {
+18 |       "cache": false
+19 |     },
+20 |     "typecheck": {
+21 |       "dependsOn": ["^typecheck"]
+22 |     }
+23 |   }
+24 | }
+25 |
 ```
