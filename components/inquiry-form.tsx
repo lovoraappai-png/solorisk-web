@@ -29,6 +29,10 @@ export function InquiryForm() {
             Send Inquiry
             <FiSend className="ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
           </Button>
+          
+          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] text-center mt-6">
+            Form not working? Contact directly at <a href="mailto:solorisk.business@gmail.com" className="text-primary hover:underline transition-all">solorisk.business@gmail.com</a>
+          </p>
         </form>
       </div>
     </motion.div>

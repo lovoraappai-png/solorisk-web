@@ -95,6 +95,33 @@ export default function LoginPage() {
             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
           </div>
 
+          <div className="mb-8">
+            <Button 
+              onClick={handleGoogleLogin}
+              variant="outline" 
+              className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                  className="size-4 border-b-2 border-foreground rounded-full"
+                />
+              ) : (
+                <>
+                  <FcGoogle className="size-5" />
+                  <span className="text-sm">Continue with Google</span>
+                </>
+              )}
+            </Button>
+
+            <div className="relative mt-8">
+              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
+              <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with email</span>
+            </div>
+          </div>
+
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col items-stretch">
             <TabsList 
               className="grid w-full grid-cols-2 h-12 rounded-xl bg-secondary/20 p-1 mb-8"
@@ -289,33 +316,6 @@ export default function LoginPage() {
             </AnimatePresence>
           </Tabs>
 
-          <div className="mt-8">
-            <div className="relative mb-8">
-              <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
-              <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with</span>
-            </div>
-            
-            <Button 
-              onClick={handleGoogleLogin}
-              variant="outline" 
-              className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
-              disabled={isLoading}
-            >
-              {isLoading ? (
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-                  className="size-4 border-b-2 border-foreground rounded-full"
-                />
-              ) : (
-                <>
-                  <FcGoogle className="size-5" />
-                  <span className="text-sm">Continue with Google</span>
-                </>
-              )}
-            </Button>
-          </div>
-          
           <p className="mt-10 text-center text-xs font-medium text-muted-foreground">
             By continuing, you agree to Solo Risk&apos;s <Link href="#" className="text-foreground hover:underline">Terms of Service</Link> and <Link href="#" className="text-foreground hover:underline">Privacy Policy</Link>.
           </p>

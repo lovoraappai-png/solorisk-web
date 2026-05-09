@@ -10,6 +10,7 @@ import { UserProvider } from '@/lib/user-context';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { CartProvider } from '@/lib/cart-context';
 import { CookieConsent } from '@/components/cookie-consent';
+import { Footer } from '@/components/footer';
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -31,6 +32,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
                   <div className="flex flex-col min-h-screen">
                     {children}
                   </div>
+                  <Footer />
                   <CookieConsent />
                 </CartProvider>
               </UserProvider>
