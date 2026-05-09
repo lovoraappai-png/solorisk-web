@@ -1,10 +1,10 @@
 # Full Project Context
 
-> Generated: 2026-05-09T05:42:18.106Z
+> Generated: 2026-05-09T11:08:34.736Z
 > Mode: Full Project
-> Files: 52
-> Total Lines: 4,697
-> Total Size: 194.9 KB
+> Files: 53
+> Total Lines: 4,759
+> Total Size: 196.4 KB
 > Directories: 17
 
 ---
@@ -53,6 +53,7 @@ solorisk/
 │   ├── cookie-consent.tsx
 │   ├── expertise-card.tsx
 │   ├── feature-grid.tsx
+│   ├── footer.tsx
 │   ├── home-hero.tsx
 │   ├── inquiry-form.tsx
 │   ├── navbar.tsx
@@ -80,6 +81,7 @@ solorisk/
 ├── next-env.d.ts
 ├── next.config.ts
 ├── package.json
+├── README.md
 └── tsconfig.json
 ```
 
@@ -104,83 +106,55 @@ solorisk/
 
 ### File: `app/about/page.tsx`
 
-> 74 lines | 4.0 KB
+> 46 lines | 2.3 KB
 
 ```tsx
  1 | import React from "react";
  2 | import { FiUsers, FiGlobe, FiStar } from "react-icons/fi";
- 3 | import { FaInstagram, FaFacebook, FaYoutube, FaThreads } from "react-icons/fa6";
- 4 | import { Card, CardContent } from "@/components/ui/card";
- 5 | import { AboutHero } from "@/components/about-hero";
- 6 | import { cn } from "@/lib/utils";
- 7 | 
- 8 | export default function AboutPage() {
- 9 |   return (
-10 |     <main className="min-h-screen bg-background pt-20 pb-16 px-6">
-11 |       <div className="container mx-auto max-w-7xl">
-12 |         <AboutHero />
-13 | 
-14 |         {/* Pillars Section */}
-15 |         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-16 |           {[
-17 |             { icon: FiGlobe, title: "Global Ready", desc: "We build digital products designed to work smoothly for users around the world." },
-18 |             { icon: FiUsers, title: "People First", desc: "Good technology feels simple. Every design choice is made to improve the user experience." },
-19 |             { icon: FiStar, title: "High Quality Always", desc: "We focus on details, performance, and polish — because great products should never feel average." }
-20 |           ].map((pillar, idx) => (
-21 |             <Card key={`pillar-${idx}`} className="rounded-[2.5rem] border-border/40 p-2 transition-all hover:bg-secondary/10 group shadow-none">
-22 |               <CardContent className="p-6">
-23 |                 <div className="size-12 rounded-2xl bg-secondary flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300 mb-6">
-24 |                   <pillar.icon className="size-5" />
-25 |                 </div>
-26 |                 <h3 className="text-xl font-black mb-3 tracking-tighter uppercase">{pillar.title}</h3>
-27 |                 <p className="text-sm text-muted-foreground font-medium leading-relaxed">{pillar.desc}</p>
-28 |               </CardContent>
-29 |             </Card>
-30 |           ))}
-31 |         </div>
-32 |         
-33 |         {/* Quote Section */}
-34 |         <div className="text-center max-w-4xl mx-auto border-t border-border/20 pt-16 mt-16">
-35 |           <p className="text-2xl md:text-3xl font-black tracking-tight leading-snug italic mb-4 text-foreground/80">
-36 |             &quot;The magic you are looking for is in the work you are avoiding.&quot;
-37 |           </p>
-38 |           <p className="text-base font-bold">
-39 |             — Rik Risk <span className="text-muted-foreground font-medium text-xs ml-2">( Founder & Visionary )</span>
-40 |           </p>
-41 |         </div>
-42 | 
-43 |         {/* Follow Me Section */}
-44 |         <div className="mt-24 pt-16 border-t border-border/20 text-center">
-45 |           <h2 className="text-sm font-black tracking-[0.3em] uppercase mb-10 text-muted-foreground">Follow Solo Risk.</h2>
-46 |           
-47 |           <div className="flex justify-center gap-6">
-48 |             {[
-49 |               { icon: FaInstagram, label: "Instagram", url: "https://www.instagram.com/solo.risk?igsh=dTdrbHd6NjBpbm5p", color: "hover:text-[#E4405F]" },
-50 |               { icon: FaThreads, label: "Threads", url: "https://www.threads.com/@solo.risk", color: "hover:text-foreground" },
-51 |               { icon: FaYoutube, label: "YouTube", url: "https://youtube.com/@solo-risk?si=O_3oXIMwe6u4cyjN", color: "hover:text-[#FF0000]" },
-52 |               { icon: FaFacebook, label: "Facebook", url: "https://www.facebook.com/share/19s5NiPmWf/", color: "hover:text-[#1877F2]" }
-53 |             ].map((social, idx) => (
-54 |               <a 
-55 |                 key={`social-${idx}`}
-56 |                 href={social.url}
-57 |                 target="_blank"
-58 |                 rel="noopener noreferrer"
-59 |                 aria-label={social.label}
-60 |                 className={cn(
-61 |                   "group size-16 rounded-full bg-secondary/20 border border-border/40 flex items-center justify-center transition-all duration-500 hover:scale-110 hover:bg-secondary/40 hover:border-primary/20",
-62 |                   social.color
-63 |                 )}
-64 |               >
-65 |                 <social.icon className="size-6 transition-transform duration-500 group-hover:rotate-12" />
-66 |               </a>
-67 |             ))}
-68 |           </div>
-69 |         </div>
-70 |       </div>
-71 |     </main>
-72 |   );
-73 | }
-74 |
+ 3 | import { Card, CardContent } from "@/components/ui/card";
+ 4 | import { AboutHero } from "@/components/about-hero";
+ 5 | import { cn } from "@/lib/utils";
+ 6 | 
+ 7 | export default function AboutPage() {
+ 8 |   return (
+ 9 |     <main className="min-h-screen bg-background pt-20 pb-16 px-6">
+10 |       <div className="container mx-auto max-w-7xl">
+11 |         <AboutHero />
+12 | 
+13 |         {/* Pillars Section */}
+14 |         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+15 |           {[
+16 |             { icon: FiGlobe, title: "Global Ready", desc: "We build digital products designed to work smoothly for users around the world." },
+17 |             { icon: FiUsers, title: "People First", desc: "Good technology feels simple. Every design choice is made to improve the user experience." },
+18 |             { icon: FiStar, title: "High Quality Always", desc: "We focus on details, performance, and polish — because great products should never feel average." }
+19 |           ].map((pillar, idx) => (
+20 |             <Card key={`pillar-${idx}`} className="rounded-[2.5rem] border-border/40 p-2 transition-all hover:bg-secondary/10 group shadow-none">
+21 |               <CardContent className="p-6">
+22 |                 <div className="size-12 rounded-2xl bg-secondary flex items-center justify-center text-foreground group-hover:bg-foreground group-hover:text-background transition-all duration-300 mb-6">
+23 |                   <pillar.icon className="size-5" />
+24 |                 </div>
+25 |                 <h3 className="text-xl font-black mb-3 tracking-tighter uppercase">{pillar.title}</h3>
+26 |                 <p className="text-sm text-muted-foreground font-medium leading-relaxed">{pillar.desc}</p>
+27 |               </CardContent>
+28 |             </Card>
+29 |           ))}
+30 |         </div>
+31 |         
+32 |         {/* Quote Section */}
+33 |         <div className="text-center max-w-4xl mx-auto border-t border-border/20 pt-16 mt-16">
+34 |           <p className="text-2xl md:text-3xl font-black tracking-tight leading-snug italic mb-4 text-foreground/80">
+35 |             &quot;The magic you are looking for is in the work you are avoiding.&quot;
+36 |           </p>
+37 |           <p className="text-base font-bold">
+38 |             — Rik Risk <span className="text-muted-foreground font-medium text-xs ml-2">( Founder & Visionary )</span>
+39 |           </p>
+40 |         </div>
+41 | 
+42 |       </div>
+43 |     </main>
+44 |   );
+45 | }
+46 |
 ```
 
 ### File: `app/ai-content/page.tsx`
@@ -647,227 +621,227 @@ solorisk/
  95 |             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
  96 |           </div>
  97 | 
- 98 |           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col items-stretch">
- 99 |             <TabsList 
-100 |               className="grid w-full grid-cols-2 h-12 rounded-xl bg-secondary/20 p-1 mb-8"
-101 |             >
-102 |               <TabsTrigger 
-103 |                 value="login" 
-104 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
-105 |               >
-106 |                 Login
-107 |               </TabsTrigger>
-108 |               <TabsTrigger 
-109 |                 value="signup" 
-110 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
-111 |               >
-112 |                 Signup
-113 |               </TabsTrigger>
-114 |             </TabsList>
-115 | 
-116 |             <AnimatePresence mode="wait" initial={false}>
-117 |               <motion.div
-118 |                 key={activeTab}
-119 |                 initial={{ opacity: 0, y: 10 }}
-120 |                 animate={{ opacity: 1, y: 0 }}
-121 |                 exit={{ opacity: 0, y: -10 }}
-122 |                 transition={{ duration: 0.2, ease: "easeOut" }}
-123 |                 className="w-full"
-124 |               >
-125 |                 {activeTab === "login" ? (
-126 |                   <div className="w-full">
-127 |                     <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-5">
-128 |                       <div className="space-y-1.5">
-129 |                         <Label htmlFor="login-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
-130 |                         <div className="relative">
-131 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-132 |                           <Input 
-133 |                             id="login-email"
-134 |                             type="email"
-135 |                             placeholder="name@example.com" 
-136 |                             className={cn(
-137 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-138 |                               loginForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
-139 |                             )}
-140 |                             {...loginForm.register("email")}
-141 |                           />
-142 |                         </div>
-143 |                         {loginForm.formState.errors.email && (
-144 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-145 |                             {loginForm.formState.errors.email.message}
-146 |                           </p>
-147 |                         )}
-148 |                       </div>
-149 |                       <div className="space-y-1.5">
-150 |                         <div className="flex justify-between items-center px-1">
-151 |                           <Label htmlFor="login-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Password</Label>
-152 |                           <button type="button" className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline">Forgot?</button>
-153 |                         </div>
-154 |                         <div className="relative">
-155 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-156 |                           <Input 
-157 |                             id="login-password"
-158 |                             type="password" 
-159 |                             placeholder="••••••••" 
-160 |                             className={cn(
-161 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-162 |                               loginForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
-163 |                             )}
-164 |                             {...loginForm.register("password")}
-165 |                           />
-166 |                         </div>
-167 |                         {loginForm.formState.errors.password && (
-168 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-169 |                             {loginForm.formState.errors.password.message}
-170 |                           </p>
-171 |                         )}
-172 |                       </div>
-173 |                       <Button 
-174 |                         type="submit" 
-175 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-176 |                         disabled={isLoading}
-177 |                       >
-178 |                         {isLoading ? (
-179 |                           <motion.div
-180 |                             animate={{ rotate: 360 }}
-181 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-182 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
-183 |                           />
-184 |                         ) : (
-185 |                           <>
-186 |                             Sign In
-187 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-188 |                           </>
-189 |                         )}
-190 |                       </Button>
-191 |                     </form>
-192 |                   </div>
-193 |                 ) : (
-194 |                   <div className="w-full">
-195 |                     <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
-196 |                       <div className="grid grid-cols-2 gap-3">
-197 |                         <div className="space-y-1.5">
-198 |                           <Label htmlFor="signup-first-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">First Name</Label>
-199 |                           <div className="relative">
-200 |                             <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-201 |                             <Input 
-202 |                               id="signup-first-name"
-203 |                               placeholder="John" 
-204 |                               className={cn(
-205 |                                 "h-12 pl-11 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-206 |                                 signupForm.formState.errors.firstName && "border-destructive/50 bg-destructive/5"
-207 |                               )}
-208 |                               {...signupForm.register("firstName")}
-209 |                             />
-210 |                           </div>
-211 |                         </div>
-212 |                         <div className="space-y-1.5">
-213 |                           <Label htmlFor="signup-last-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Last Name</Label>
-214 |                           <Input 
-215 |                             id="signup-last-name"
-216 |                             placeholder="Doe" 
-217 |                             className={cn(
-218 |                               "h-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-219 |                               signupForm.formState.errors.lastName && "border-destructive/50 bg-destructive/5"
-220 |                             )}
-221 |                             {...signupForm.register("lastName")}
-222 |                           />
-223 |                         </div>
-224 |                       </div>
-225 |                       <div className="space-y-1.5">
-226 |                         <Label htmlFor="signup-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
-227 |                         <div className="relative">
-228 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-229 |                           <Input 
-230 |                             id="signup-email"
-231 |                             type="email"
-232 |                             placeholder="name@example.com" 
-233 |                             className={cn(
-234 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-235 |                               signupForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
-236 |                             )}
-237 |                             {...signupForm.register("email")}
-238 |                           />
-239 |                         </div>
-240 |                         {signupForm.formState.errors.email && (
-241 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-242 |                             {signupForm.formState.errors.email.message}
-243 |                           </p>
-244 |                         )}
-245 |                       </div>
-246 |                       <div className="space-y-1.5">
-247 |                         <Label htmlFor="signup-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Password</Label>
-248 |                         <div className="relative">
-249 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-250 |                           <Input 
-251 |                             id="signup-password"
-252 |                             type="password" 
-253 |                             placeholder="••••••••" 
-254 |                             className={cn(
-255 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-256 |                               signupForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
-257 |                             )}
-258 |                             {...signupForm.register("password")}
-259 |                           />
-260 |                         </div>
-261 |                         {signupForm.formState.errors.password && (
-262 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-263 |                             {signupForm.formState.errors.password.message}
-264 |                           </p>
-265 |                         )}
-266 |                       </div>
-267 |                       <Button 
-268 |                         type="submit" 
-269 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-270 |                         disabled={isLoading}
-271 |                       >
-272 |                         {isLoading ? (
-273 |                           <motion.div
-274 |                             animate={{ rotate: 360 }}
-275 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-276 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
-277 |                           />
-278 |                         ) : (
-279 |                           <>
-280 |                             Create Account
-281 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-282 |                           </>
-283 |                         )}
-284 |                       </Button>
-285 |                     </form>
-286 |                   </div>
-287 |                 )}
-288 |               </motion.div>
-289 |             </AnimatePresence>
-290 |           </Tabs>
-291 | 
-292 |           <div className="mt-8">
-293 |             <div className="relative mb-8">
-294 |               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
-295 |               <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with</span>
-296 |             </div>
-297 |             
-298 |             <Button 
-299 |               onClick={handleGoogleLogin}
-300 |               variant="outline" 
-301 |               className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
-302 |               disabled={isLoading}
-303 |             >
-304 |               {isLoading ? (
-305 |                 <motion.div
-306 |                   animate={{ rotate: 360 }}
-307 |                   transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-308 |                   className="size-4 border-b-2 border-foreground rounded-full"
-309 |                 />
-310 |               ) : (
-311 |                 <>
-312 |                   <FcGoogle className="size-5" />
-313 |                   <span className="text-sm">Continue with Google</span>
-314 |                 </>
-315 |               )}
-316 |             </Button>
-317 |           </div>
-318 |           
+ 98 |           <div className="mb-8">
+ 99 |             <Button 
+100 |               onClick={handleGoogleLogin}
+101 |               variant="outline" 
+102 |               className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
+103 |               disabled={isLoading}
+104 |             >
+105 |               {isLoading ? (
+106 |                 <motion.div
+107 |                   animate={{ rotate: 360 }}
+108 |                   transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+109 |                   className="size-4 border-b-2 border-foreground rounded-full"
+110 |                 />
+111 |               ) : (
+112 |                 <>
+113 |                   <FcGoogle className="size-5" />
+114 |                   <span className="text-sm">Continue with Google</span>
+115 |                 </>
+116 |               )}
+117 |             </Button>
+118 | 
+119 |             <div className="relative mt-8">
+120 |               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
+121 |               <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with email</span>
+122 |             </div>
+123 |           </div>
+124 | 
+125 |           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col items-stretch">
+126 |             <TabsList 
+127 |               className="grid w-full grid-cols-2 h-12 rounded-xl bg-secondary/20 p-1 mb-8"
+128 |             >
+129 |               <TabsTrigger 
+130 |                 value="login" 
+131 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
+132 |               >
+133 |                 Login
+134 |               </TabsTrigger>
+135 |               <TabsTrigger 
+136 |                 value="signup" 
+137 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
+138 |               >
+139 |                 Signup
+140 |               </TabsTrigger>
+141 |             </TabsList>
+142 | 
+143 |             <AnimatePresence mode="wait" initial={false}>
+144 |               <motion.div
+145 |                 key={activeTab}
+146 |                 initial={{ opacity: 0, y: 10 }}
+147 |                 animate={{ opacity: 1, y: 0 }}
+148 |                 exit={{ opacity: 0, y: -10 }}
+149 |                 transition={{ duration: 0.2, ease: "easeOut" }}
+150 |                 className="w-full"
+151 |               >
+152 |                 {activeTab === "login" ? (
+153 |                   <div className="w-full">
+154 |                     <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-5">
+155 |                       <div className="space-y-1.5">
+156 |                         <Label htmlFor="login-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
+157 |                         <div className="relative">
+158 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+159 |                           <Input 
+160 |                             id="login-email"
+161 |                             type="email"
+162 |                             placeholder="name@example.com" 
+163 |                             className={cn(
+164 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+165 |                               loginForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
+166 |                             )}
+167 |                             {...loginForm.register("email")}
+168 |                           />
+169 |                         </div>
+170 |                         {loginForm.formState.errors.email && (
+171 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+172 |                             {loginForm.formState.errors.email.message}
+173 |                           </p>
+174 |                         )}
+175 |                       </div>
+176 |                       <div className="space-y-1.5">
+177 |                         <div className="flex justify-between items-center px-1">
+178 |                           <Label htmlFor="login-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Password</Label>
+179 |                           <button type="button" className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline">Forgot?</button>
+180 |                         </div>
+181 |                         <div className="relative">
+182 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+183 |                           <Input 
+184 |                             id="login-password"
+185 |                             type="password" 
+186 |                             placeholder="••••••••" 
+187 |                             className={cn(
+188 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+189 |                               loginForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
+190 |                             )}
+191 |                             {...loginForm.register("password")}
+192 |                           />
+193 |                         </div>
+194 |                         {loginForm.formState.errors.password && (
+195 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+196 |                             {loginForm.formState.errors.password.message}
+197 |                           </p>
+198 |                         )}
+199 |                       </div>
+200 |                       <Button 
+201 |                         type="submit" 
+202 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
+203 |                         disabled={isLoading}
+204 |                       >
+205 |                         {isLoading ? (
+206 |                           <motion.div
+207 |                             animate={{ rotate: 360 }}
+208 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+209 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
+210 |                           />
+211 |                         ) : (
+212 |                           <>
+213 |                             Sign In
+214 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+215 |                           </>
+216 |                         )}
+217 |                       </Button>
+218 |                     </form>
+219 |                   </div>
+220 |                 ) : (
+221 |                   <div className="w-full">
+222 |                     <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
+223 |                       <div className="grid grid-cols-2 gap-3">
+224 |                         <div className="space-y-1.5">
+225 |                           <Label htmlFor="signup-first-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">First Name</Label>
+226 |                           <div className="relative">
+227 |                             <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+228 |                             <Input 
+229 |                               id="signup-first-name"
+230 |                               placeholder="John" 
+231 |                               className={cn(
+232 |                                 "h-12 pl-11 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+233 |                                 signupForm.formState.errors.firstName && "border-destructive/50 bg-destructive/5"
+234 |                               )}
+235 |                               {...signupForm.register("firstName")}
+236 |                             />
+237 |                           </div>
+238 |                         </div>
+239 |                         <div className="space-y-1.5">
+240 |                           <Label htmlFor="signup-last-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Last Name</Label>
+241 |                           <Input 
+242 |                             id="signup-last-name"
+243 |                             placeholder="Doe" 
+244 |                             className={cn(
+245 |                               "h-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+246 |                               signupForm.formState.errors.lastName && "border-destructive/50 bg-destructive/5"
+247 |                             )}
+248 |                             {...signupForm.register("lastName")}
+249 |                           />
+250 |                         </div>
+251 |                       </div>
+252 |                       <div className="space-y-1.5">
+253 |                         <Label htmlFor="signup-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
+254 |                         <div className="relative">
+255 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+256 |                           <Input 
+257 |                             id="signup-email"
+258 |                             type="email"
+259 |                             placeholder="name@example.com" 
+260 |                             className={cn(
+261 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+262 |                               signupForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
+263 |                             )}
+264 |                             {...signupForm.register("email")}
+265 |                           />
+266 |                         </div>
+267 |                         {signupForm.formState.errors.email && (
+268 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+269 |                             {signupForm.formState.errors.email.message}
+270 |                           </p>
+271 |                         )}
+272 |                       </div>
+273 |                       <div className="space-y-1.5">
+274 |                         <Label htmlFor="signup-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Password</Label>
+275 |                         <div className="relative">
+276 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+277 |                           <Input 
+278 |                             id="signup-password"
+279 |                             type="password" 
+280 |                             placeholder="••••••••" 
+281 |                             className={cn(
+282 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+283 |                               signupForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
+284 |                             )}
+285 |                             {...signupForm.register("password")}
+286 |                           />
+287 |                         </div>
+288 |                         {signupForm.formState.errors.password && (
+289 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+290 |                             {signupForm.formState.errors.password.message}
+291 |                           </p>
+292 |                         )}
+293 |                       </div>
+294 |                       <Button 
+295 |                         type="submit" 
+296 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
+297 |                         disabled={isLoading}
+298 |                       >
+299 |                         {isLoading ? (
+300 |                           <motion.div
+301 |                             animate={{ rotate: 360 }}
+302 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+303 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
+304 |                           />
+305 |                         ) : (
+306 |                           <>
+307 |                             Create Account
+308 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+309 |                           </>
+310 |                         )}
+311 |                       </Button>
+312 |                     </form>
+313 |                   </div>
+314 |                 )}
+315 |               </motion.div>
+316 |             </AnimatePresence>
+317 |           </Tabs>
+318 | 
 319 |           <p className="mt-10 text-center text-xs font-medium text-muted-foreground">
 320 |             By continuing, you agree to Solo Risk&apos;s <Link href="#" className="text-foreground hover:underline">Terms of Service</Link> and <Link href="#" className="text-foreground hover:underline">Privacy Policy</Link>.
 321 |           </p>
@@ -1571,122 +1545,92 @@ solorisk/
 
 ### File: `app/solution/page.tsx`
 
-> 113 lines | 5.8 KB
+> 83 lines | 4.0 KB
 
 ```tsx
-  1 | import React from "react";
-  2 | import { FiCheckCircle, FiClock, FiStar, FiCpu } from "react-icons/fi";
-  3 | import { FaInstagram, FaFacebook, FaYoutube, FaThreads } from "react-icons/fa6";
-  4 | import { SiGmail } from "react-icons/si";
-  5 | import { Card, CardContent } from "@/components/ui/card";
-  6 | import { InquiryForm } from "@/components/inquiry-form";
-  7 | import { cn } from "@/lib/utils";
-  8 | 
-  9 | const SERVICES = [
- 10 |   {
- 11 |     title: "Full-Stack Development",
- 12 |     desc: "End-to-end engineering of complex web and mobile platforms using React, Next.js, and Node.js.",
- 13 |     icon: FiCpu
- 14 |   },
- 15 |   {
- 16 |     title: "UI/UX System Design",
- 17 |     desc: "Creation of scalable, high-performance design systems and interactive prototypes.",
- 18 |     icon: FiStar
- 19 |   },
- 20 |   {
- 21 |     title: "MVP Implementation",
- 22 |     desc: "Fast-tracked development for startups to get their product in front of users in record time.",
- 23 |     icon: FiClock
- 24 |   }
- 25 | ];
- 26 | 
- 27 | export default function SolutionPage() {
- 28 |   return (
- 29 |     <main className="relative min-h-screen bg-background pt-20 pb-16 px-6 overflow-hidden">
- 30 |       {/* Background decoration */}
- 31 |       <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4 pointer-events-none" />
- 32 |       <div className="absolute bottom-0 left-0 w-1/4 h-1/3 bg-primary/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/4 pointer-events-none" />
- 33 | 
- 34 |       <div className="container mx-auto max-w-7xl relative z-10">
- 35 |         {/* Top Section: Header */}
- 36 |         <div className="max-w-4xl mb-16">
- 37 |           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest mb-6">
- 38 |             <FiCpu className="size-3" />
- 39 |             <span>Scale Your Vision</span>
- 40 |           </div>
- 41 |           <h1 className="text-5xl md:text-6xl lg:text-8xl font-black tracking-tighter mb-8 uppercase leading-[0.85]">
- 42 |             Custom <span className="text-muted-foreground">Engineering</span> <br />
- 43 |             For High-Risk Ideas.
- 44 |           </h1>
- 45 |           <p className="text-xl text-muted-foreground font-medium leading-relaxed max-w-2xl">
- 46 |             We create smooth, reliable digital experiences — from clean user interactions to powerful backend systems — so your business can grow without limits.
- 47 |           </p>
- 48 |         </div>
- 49 | 
- 50 |         {/* Inquiry Form Section */}
- 51 |         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
- 52 |           <div className="lg:col-span-7">
- 53 |             <InquiryForm />
- 54 |           </div>
- 55 | 
- 56 |           <div className="lg:col-span-5 flex flex-col gap-10">
- 57 |             <div className="bg-card/30 backdrop-blur-sm border border-border/40 rounded-[2.5rem] p-10">
- 58 |               <h3 className="text-xl font-black mb-8 tracking-tighter uppercase flex items-center gap-3">
- 59 |                 <div className="w-8 h-px bg-primary" />
- 60 |                 Our Process
- 61 |               </h3>
- 62 |               <div className="space-y-8">
- 63 |                 {[
- 64 |                   { step: "01", title: "Discovery", desc: "Deep dive into your business goals and technical constraints." },
- 65 |                   { step: "02", title: "Strategy", desc: "Detailed roadmap, architecture design, and UI prototypes." },
- 66 |                   { step: "03", title: "Execution", desc: "Iterative development with bi-weekly updates." },
- 67 |                   { step: "04", title: "Launch", desc: "Deployment, optimization, and seamless transition." }
- 68 |                 ].map((item, idx) => (
- 69 |                   <div key={`process-step-${idx}-${item.title}`} className="flex gap-6 group">
- 70 |                     <span className="text-2xl font-black text-muted-foreground/20 group-hover:text-primary transition-colors tabular-nums">{item.step}</span>
- 71 |                     <div className="pt-1">
- 72 |                       <h4 className="text-lg font-bold mb-1 tracking-tight group-hover:translate-x-1 transition-transform">{item.title}</h4>
- 73 |                       <p className="text-muted-foreground text-xs font-medium leading-relaxed">{item.desc}</p>
- 74 |                     </div>
- 75 |                   </div>
- 76 |                 ))}
- 77 |               </div>
- 78 |             </div>
- 79 |           </div>
- 80 |         </div>
- 81 |         {/* Follow Me Section */}
- 82 |         <div className="mt-24 pt-16 border-t border-border/20 text-center">
- 83 |           <h2 className="text-sm font-black tracking-[0.3em] uppercase mb-10 text-muted-foreground">Connect Me</h2>
- 84 |           
- 85 |           <div className="flex justify-center gap-6">
- 86 |             {[
- 87 |               { icon: FaInstagram, label: "Instagram", url: "https://www.instagram.com/solo.risk?igsh=dTdrbHd6NjBpbm5p", color: "hover:text-[#E4405F]" },
- 88 |               { icon: FaThreads, label: "Threads", url: "https://www.threads.com/@solo.risk", color: "hover:text-foreground" },
- 89 |               { icon: SiGmail, label: "Gmail", url: "mailto:hrithiksahni9@gmail.com", color: "hover:text-[#EA4335]" },
- 90 |               { icon: FaYoutube, label: "YouTube", url: "https://youtube.com/@solo-risk?si=O_3oXIMwe6u4cyjN", color: "hover:text-[#FF0000]" },
- 91 |               { icon: FaFacebook, label: "Facebook", url: "https://www.facebook.com/share/19s5NiPmWf/", color: "hover:text-[#1877F2]" }
- 92 |             ].map((social, idx) => (
- 93 |               <a 
- 94 |                 key={`social-${idx}`}
- 95 |                 href={social.url}
- 96 |                 target={social.label === "Gmail" ? "_self" : "_blank"}
- 97 |                 rel="noopener noreferrer"
- 98 |                 aria-label={social.label}
- 99 |                 className={cn(
-100 |                   "group size-16 rounded-full bg-secondary/20 border border-border/40 flex items-center justify-center transition-all duration-500 hover:scale-110 hover:bg-secondary/40 hover:border-primary/20",
-101 |                   social.color
-102 |                 )}
-103 |               >
-104 |                 <social.icon className="size-6 transition-transform duration-500 group-hover:rotate-12" />
-105 |               </a>
-106 |             ))}
-107 |           </div>
-108 |         </div>
-109 |       </div>
-110 |     </main>
-111 |   );
-112 | }
-113 |
+ 1 | import React from "react";
+ 2 | import { FiCheckCircle, FiClock, FiStar, FiCpu } from "react-icons/fi";
+ 3 | import { Card, CardContent } from "@/components/ui/card";
+ 4 | import { InquiryForm } from "@/components/inquiry-form";
+ 5 | import { cn } from "@/lib/utils";
+ 6 | 
+ 7 | const SERVICES = [
+ 8 |   {
+ 9 |     title: "Full-Stack Development",
+10 |     desc: "End-to-end engineering of complex web and mobile platforms using React, Next.js, and Node.js.",
+11 |     icon: FiCpu
+12 |   },
+13 |   {
+14 |     title: "UI/UX System Design",
+15 |     desc: "Creation of scalable, high-performance design systems and interactive prototypes.",
+16 |     icon: FiStar
+17 |   },
+18 |   {
+19 |     title: "MVP Implementation",
+20 |     desc: "Fast-tracked development for startups to get their product in front of users in record time.",
+21 |     icon: FiClock
+22 |   }
+23 | ];
+24 | 
+25 | export default function SolutionPage() {
+26 |   return (
+27 |     <main className="relative min-h-screen bg-background pt-20 pb-16 px-6 overflow-hidden">
+28 |       {/* Background decoration */}
+29 |       <div className="absolute top-0 right-0 w-1/3 h-1/2 bg-primary/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/4 pointer-events-none" />
+30 |       <div className="absolute bottom-0 left-0 w-1/4 h-1/3 bg-primary/5 blur-[100px] rounded-full translate-y-1/2 -translate-x-1/4 pointer-events-none" />
+31 | 
+32 |       <div className="container mx-auto max-w-7xl relative z-10">
+33 |         {/* Top Section: Header */}
+34 |         <div className="max-w-4xl mb-16">
+35 |           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-black uppercase tracking-widest mb-6">
+36 |             <FiCpu className="size-3" />
+37 |             <span>Scale Your Vision</span>
+38 |           </div>
+39 |           <h1 className="text-4xl md:text-5xl lg:text-7xl font-black tracking-tighter mb-8 uppercase leading-[0.85]">
+40 |             Custom <span className="text-muted-foreground">Engineering</span> <br />
+41 |             For High-Risk Ideas.
+42 |           </h1>
+43 |           <p className="text-xl text-muted-foreground font-medium leading-relaxed max-w-2xl">
+44 |             We create smooth, reliable digital experiences — from clean user interactions to powerful backend systems — so your business can grow without limits.
+45 |           </p>
+46 |         </div>
+47 | 
+48 |         {/* Inquiry Form Section */}
+49 |         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+50 |           <div className="lg:col-span-7">
+51 |             <InquiryForm />
+52 |           </div>
+53 | 
+54 |           <div className="lg:col-span-5 flex flex-col gap-10">
+55 |             <div className="bg-card/30 backdrop-blur-sm border border-border/40 rounded-[2.5rem] p-10">
+56 |               <h3 className="text-xl font-black mb-8 tracking-tighter uppercase flex items-center gap-3">
+57 |                 <div className="w-8 h-px bg-primary" />
+58 |                 Our Process
+59 |               </h3>
+60 |               <div className="space-y-8">
+61 |                 {[
+62 |                   { step: "01", title: "Discovery", desc: "Deep dive into your business goals and technical constraints." },
+63 |                   { step: "02", title: "Strategy", desc: "Detailed roadmap, architecture design, and UI prototypes." },
+64 |                   { step: "03", title: "Execution", desc: "Iterative development with bi-weekly updates." },
+65 |                   { step: "04", title: "Launch", desc: "Deployment, optimization, and seamless transition." }
+66 |                 ].map((item, idx) => (
+67 |                   <div key={`process-step-${idx}-${item.title}`} className="flex gap-6 group">
+68 |                     <span className="text-2xl font-black text-muted-foreground/20 group-hover:text-primary transition-colors tabular-nums">{item.step}</span>
+69 |                     <div className="pt-1">
+70 |                       <h4 className="text-lg font-bold mb-1 tracking-tight group-hover:translate-x-1 transition-transform">{item.title}</h4>
+71 |                       <p className="text-muted-foreground text-xs font-medium leading-relaxed">{item.desc}</p>
+72 |                     </div>
+73 |                   </div>
+74 |                 ))}
+75 |               </div>
+76 |             </div>
+77 |           </div>
+78 |         </div>
+79 |       </div>
+80 |     </main>
+81 |   );
+82 | }
+83 |
 ```
 
 ### File: `app/wishlist/page.tsx`
@@ -1952,7 +1896,7 @@ solorisk/
 
 ### File: `app/layout.tsx`
 
-> 44 lines | 1.5 KB
+> 46 lines | 1.6 KB
 
 ```tsx
  1 | import type {Metadata} from 'next';
@@ -1967,159 +1911,130 @@ solorisk/
 10 | import { TooltipProvider } from '@/components/ui/tooltip';
 11 | import { CartProvider } from '@/lib/cart-context';
 12 | import { CookieConsent } from '@/components/cookie-consent';
-13 | 
-14 | const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-15 | 
-16 | export const metadata: Metadata = {
-17 |   title: 'Solo Risk Digital Shop',
-18 |   description: 'Premium digital assets and custom software solutions.',
-19 | };
-20 | 
-21 | export default function RootLayout({children}: {children: React.ReactNode}) {
-22 |   return (
-23 |     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
-24 |       <body suppressHydrationWarning className="antialiased">
-25 |         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-26 |           <TooltipProvider>
-27 |             <WishlistProvider>
-28 |               <UserProvider>
-29 |                 <CartProvider>
-30 |                   <Navbar />
-31 |                   <div className="flex flex-col min-h-screen">
-32 |                     {children}
-33 |                   </div>
-34 |                   <CookieConsent />
-35 |                 </CartProvider>
-36 |               </UserProvider>
-37 |             </WishlistProvider>
-38 |           </TooltipProvider>
-39 |         </ThemeProvider>
-40 |       </body>
-41 |     </html>
-42 |   );
-43 | }
-44 |
+13 | import { Footer } from '@/components/footer';
+14 | 
+15 | const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+16 | 
+17 | export const metadata: Metadata = {
+18 |   title: 'Solo Risk Digital Shop',
+19 |   description: 'Premium digital assets and custom software solutions.',
+20 | };
+21 | 
+22 | export default function RootLayout({children}: {children: React.ReactNode}) {
+23 |   return (
+24 |     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
+25 |       <body suppressHydrationWarning className="antialiased">
+26 |         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+27 |           <TooltipProvider>
+28 |             <WishlistProvider>
+29 |               <UserProvider>
+30 |                 <CartProvider>
+31 |                   <Navbar />
+32 |                   <div className="flex flex-col min-h-screen">
+33 |                     {children}
+34 |                   </div>
+35 |                   <Footer />
+36 |                   <CookieConsent />
+37 |                 </CartProvider>
+38 |               </UserProvider>
+39 |             </WishlistProvider>
+40 |           </TooltipProvider>
+41 |         </ThemeProvider>
+42 |       </body>
+43 |     </html>
+44 |   );
+45 | }
+46 |
 ```
 
 ### File: `app/page.tsx`
 
-> 114 lines | 5.6 KB
+> 83 lines | 3.6 KB
 
 ```tsx
-  1 | import React from "react";
-  2 | import { FiArrowRight, FiStar, FiClock } from "react-icons/fi";
-  3 | import Link from "next/link";
-  4 | import { MOCK_PRODUCTS } from "@/lib/data";
-  5 | import { HomeHero } from "@/components/home-hero";
-  6 | import { ProductCard } from "@/components/product-card";
-  7 | import { FeatureGrid } from "@/components/feature-grid";
-  8 | 
-  9 | export default function Home() {
- 10 |   // Get products
- 11 |   const topSellers = [...MOCK_PRODUCTS]
- 12 |     .sort((a, b) => b.popularity - a.popularity)
- 13 |     .slice(0, 3);
- 14 | 
- 15 |   const recentlyAdded = [...MOCK_PRODUCTS]
- 16 |     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
- 17 |     .slice(0, 3);
- 18 | 
- 19 |   return (
- 20 |     <main className="relative w-full flex flex-col pt-16 overflow-hidden">
- 21 |       {/* Background Decorative Elements */}
- 22 |       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10 pointer-events-none" />
- 23 | 
- 24 |       <HomeHero />
- 25 | 
- 26 |       {/* Featured Collections */}
- 27 |       <section className="py-32 px-6">
- 28 |         <div className="container mx-auto max-w-7xl">
- 29 |           {/* Top Sellers */}
- 30 |           <div className="mb-32">
- 31 |             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
- 32 |               <div>
- 33 |                 <div className="flex items-center gap-3 text-primary mb-4">
- 34 |                   <FiStar className="size-6" />
- 35 |                   <span className="text-xs font-black uppercase tracking-[0.3em]">Market Favorites</span>
- 36 |                 </div>
- 37 |                 <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
- 38 |                   Top <span className="text-muted-foreground">Sellers.</span>
- 39 |                 </h2>
- 40 |               </div>
- 41 |               <Link href="/product?sort=popularity" className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors">
- 42 |                 View All <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
- 43 |               </Link>
- 44 |             </div>
- 45 | 
- 46 |             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
- 47 |               {topSellers.map((product, idx) => (
- 48 |                 <ProductCard key={`top-${product.id}`} product={product} delay={idx * 0.1} />
- 49 |               ))}
- 50 |             </div>
- 51 |           </div>
- 52 | 
- 53 |           {/* Recently Added */}
- 54 |           <div>
- 55 |             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
- 56 |               <div>
- 57 |                 <div className="flex items-center gap-3 text-primary mb-4">
- 58 |                   <FiClock className="size-6" />
- 59 |                   <span className="text-xs font-black uppercase tracking-[0.3em]">Just Landed</span>
- 60 |                 </div>
- 61 |                 <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
- 62 |                   Newly <span className="text-muted-foreground">Added.</span>
- 63 |                 </h2>
- 64 |               </div>
- 65 |               <Link href="/product?sort=newest" className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors">
- 66 |                 View All <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
- 67 |               </Link>
- 68 |             </div>
- 69 | 
- 70 |             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
- 71 |               {recentlyAdded.map((product, idx) => (
- 72 |                 <ProductCard key={`recent-${product.id}`} product={product} delay={idx * 0.1} />
- 73 |               ))}
- 74 |             </div>
- 75 |           </div>
- 76 |         </div>
- 77 |       </section>
- 78 | 
- 79 |       <FeatureGrid />
- 80 | 
- 81 |       {/* Footer Minimal */}
- 82 |       <footer className="py-20 border-t border-border/40 bg-background">
- 83 |         <div className="container mx-auto px-6">
- 84 |           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
- 85 |             <div>
- 86 |               <div className="text-2xl font-black tracking-tighter mb-2">SOLO RISK</div>
- 87 |               <p className="text-muted-foreground text-sm font-medium">Engineering the future of digital commerce.</p>
- 88 |             </div>
- 89 |             <div className="grid grid-cols-2 sm:grid-cols-3 gap-10">
- 90 |               <div className="flex flex-col gap-3">
- 91 |                 <span className="text-xs font-bold uppercase tracking-widest text-foreground/40 text-nowrap">Explore</span>
- 92 |                 <Link href="/product" className="text-sm font-semibold hover:text-primary transition-colors">Products</Link>
- 93 |                 <Link href="/solution" className="text-sm font-semibold hover:text-primary transition-colors">Solutions</Link>
- 94 |               </div>
- 95 |               <div className="flex flex-col gap-3">
- 96 |                 <span className="text-xs font-bold uppercase tracking-widest text-foreground/40 text-nowrap">Company</span>
- 97 |                 <Link href="/about" className="text-sm font-semibold hover:text-primary transition-colors">About Us</Link>
- 98 |                 <Link href="/ai-content" className="text-sm font-semibold hover:text-primary transition-colors">Ai Content</Link>
- 99 |               </div>
-100 |             </div>
-101 |           </div>
-102 |           <div className="mt-20 pt-10 border-t border-border/20 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">
-103 |             <p>© 2026 Solo Risk. All rights reserved.</p>
-104 |             <div className="flex gap-6">
-105 |               <Link href="#" className="hover:text-foreground">Privacy</Link>
-106 |               <Link href="#" className="hover:text-foreground">Terms</Link>
-107 |             </div>
-108 |           </div>
-109 |         </div>
-110 |       </footer>
-111 |     </main>
-112 |   );
-113 | }
-114 |
+ 1 | import React from "react";
+ 2 | import { FiArrowRight, FiStar, FiClock } from "react-icons/fi";
+ 3 | import Link from "next/link";
+ 4 | import { MOCK_PRODUCTS } from "@/lib/data";
+ 5 | import { HomeHero } from "@/components/home-hero";
+ 6 | import { ProductCard } from "@/components/product-card";
+ 7 | import { FeatureGrid } from "@/components/feature-grid";
+ 8 | 
+ 9 | export default function Home() {
+10 |   // Get products
+11 |   const topSellers = [...MOCK_PRODUCTS]
+12 |     .sort((a, b) => b.popularity - a.popularity)
+13 |     .slice(0, 3);
+14 | 
+15 |   const recentlyAdded = [...MOCK_PRODUCTS]
+16 |     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+17 |     .slice(0, 3);
+18 | 
+19 |   return (
+20 |     <main className="relative w-full flex flex-col pt-16 overflow-hidden">
+21 |       {/* Background Decorative Elements */}
+22 |       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10 pointer-events-none" />
+23 | 
+24 |       <HomeHero />
+25 | 
+26 |       {/* Featured Collections */}
+27 |       <section className="py-32 px-6">
+28 |         <div className="container mx-auto max-w-7xl">
+29 |           {/* Top Sellers */}
+30 |           <div className="mb-32">
+31 |             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+32 |               <div>
+33 |                 <div className="flex items-center gap-3 text-primary mb-4">
+34 |                   <FiStar className="size-6" />
+35 |                   <span className="text-xs font-black uppercase tracking-[0.3em]">Market Favorites</span>
+36 |                 </div>
+37 |                 <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
+38 |                   Top <span className="text-muted-foreground">Sellers.</span>
+39 |                 </h2>
+40 |               </div>
+41 |               <Link href="/product?sort=popularity" className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors">
+42 |                 View All <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+43 |               </Link>
+44 |             </div>
+45 | 
+46 |             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+47 |               {topSellers.map((product, idx) => (
+48 |                 <ProductCard key={`top-${product.id}`} product={product} delay={idx * 0.1} />
+49 |               ))}
+50 |             </div>
+51 |           </div>
+52 | 
+53 |           {/* Recently Added */}
+54 |           <div>
+55 |             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+56 |               <div>
+57 |                 <div className="flex items-center gap-3 text-primary mb-4">
+58 |                   <FiClock className="size-6" />
+59 |                   <span className="text-xs font-black uppercase tracking-[0.3em]">Just Landed</span>
+60 |                 </div>
+61 |                 <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
+62 |                   Newly <span className="text-muted-foreground">Added.</span>
+63 |                 </h2>
+64 |               </div>
+65 |               <Link href="/product?sort=newest" className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors">
+66 |                 View All <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+67 |               </Link>
+68 |             </div>
+69 | 
+70 |             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+71 |               {recentlyAdded.map((product, idx) => (
+72 |                 <ProductCard key={`recent-${product.id}`} product={product} delay={idx * 0.1} />
+73 |               ))}
+74 |             </div>
+75 |           </div>
+76 |         </div>
+77 |       </section>
+78 | 
+79 |       <FeatureGrid />
+80 |     </main>
+81 |   );
+82 | }
+83 |
 ```
 
 ### File: `components/ui/button.tsx`
@@ -2301,7 +2216,7 @@ solorisk/
 
 ### File: `components/ui/dialog.tsx`
 
-> 161 lines | 4.0 KB
+> 187 lines | 4.5 KB
 
 ```tsx
   1 | "use client"
@@ -2317,154 +2232,180 @@ solorisk/
  11 |   return <DialogPrimitive.Root data-slot="dialog" {...props} />
  12 | }
  13 | 
- 14 | function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
- 15 |   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
- 16 | }
- 17 | 
- 18 | function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
- 19 |   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
- 20 | }
- 21 | 
- 22 | function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
- 23 |   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
- 24 | }
- 25 | 
- 26 | function DialogOverlay({
- 27 |   className,
- 28 |   ...props
- 29 | }: DialogPrimitive.Backdrop.Props) {
- 30 |   return (
- 31 |     <DialogPrimitive.Backdrop
- 32 |       data-slot="dialog-overlay"
- 33 |       className={cn(
- 34 |         "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
- 35 |         className
- 36 |       )}
- 37 |       {...props}
- 38 |     />
- 39 |   )
- 40 | }
- 41 | 
- 42 | function DialogContent({
- 43 |   className,
- 44 |   children,
- 45 |   showCloseButton = true,
- 46 |   ...props
- 47 | }: DialogPrimitive.Popup.Props & {
- 48 |   showCloseButton?: boolean
- 49 | }) {
- 50 |   return (
- 51 |     <DialogPortal>
- 52 |       <DialogOverlay />
- 53 |       <DialogPrimitive.Popup
- 54 |         data-slot="dialog-content"
- 55 |         className={cn(
- 56 |           "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
- 57 |           className
- 58 |         )}
- 59 |         {...props}
- 60 |       >
- 61 |         {children}
- 62 |         {showCloseButton && (
- 63 |           <DialogPrimitive.Close
- 64 |             data-slot="dialog-close"
- 65 |             render={
- 66 |               <Button
- 67 |                 variant="ghost"
- 68 |                 className="absolute top-2 right-2"
- 69 |                 size="icon-sm"
- 70 |               />
- 71 |             }
- 72 |           >
- 73 |             <XIcon
- 74 |             />
- 75 |             <span className="sr-only">Close</span>
- 76 |           </DialogPrimitive.Close>
- 77 |         )}
- 78 |       </DialogPrimitive.Popup>
- 79 |     </DialogPortal>
- 80 |   )
- 81 | }
- 82 | 
- 83 | function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
- 84 |   return (
- 85 |     <div
- 86 |       data-slot="dialog-header"
- 87 |       className={cn("flex flex-col gap-2", className)}
- 88 |       {...props}
- 89 |     />
- 90 |   )
- 91 | }
- 92 | 
- 93 | function DialogFooter({
- 94 |   className,
- 95 |   showCloseButton = false,
- 96 |   children,
- 97 |   ...props
- 98 | }: React.ComponentProps<"div"> & {
- 99 |   showCloseButton?: boolean
-100 | }) {
-101 |   return (
-102 |     <div
-103 |       data-slot="dialog-footer"
-104 |       className={cn(
-105 |         "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
-106 |         className
-107 |       )}
-108 |       {...props}
-109 |     >
-110 |       {children}
-111 |       {showCloseButton && (
-112 |         <DialogPrimitive.Close render={<Button variant="outline" />}>
-113 |           Close
-114 |         </DialogPrimitive.Close>
-115 |       )}
-116 |     </div>
-117 |   )
-118 | }
-119 | 
-120 | function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
-121 |   return (
-122 |     <DialogPrimitive.Title
-123 |       data-slot="dialog-title"
-124 |       className={cn(
-125 |         "font-heading text-base leading-none font-medium",
-126 |         className
-127 |       )}
-128 |       {...props}
-129 |     />
-130 |   )
-131 | }
-132 | 
-133 | function DialogDescription({
-134 |   className,
-135 |   ...props
-136 | }: DialogPrimitive.Description.Props) {
-137 |   return (
-138 |     <DialogPrimitive.Description
-139 |       data-slot="dialog-description"
-140 |       className={cn(
-141 |         "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
-142 |         className
-143 |       )}
-144 |       {...props}
-145 |     />
-146 |   )
-147 | }
-148 | 
-149 | export {
-150 |   Dialog,
-151 |   DialogClose,
-152 |   DialogContent,
-153 |   DialogDescription,
-154 |   DialogFooter,
-155 |   DialogHeader,
-156 |   DialogOverlay,
-157 |   DialogPortal,
-158 |   DialogTitle,
-159 |   DialogTrigger,
-160 | }
-161 |
+ 14 | function DialogTrigger({
+ 15 |   asChild,
+ 16 |   ...props
+ 17 | }: DialogPrimitive.Trigger.Props & { asChild?: boolean }) {
+ 18 |   if (asChild && React.isValidElement(props.children)) {
+ 19 |     const { children, ...rest } = props
+ 20 |     return (
+ 21 |       <DialogPrimitive.Trigger
+ 22 |         data-slot="dialog-trigger"
+ 23 |         render={children}
+ 24 |         {...rest}
+ 25 |       />
+ 26 |     )
+ 27 |   }
+ 28 |   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+ 29 | }
+ 30 | 
+ 31 | function DialogPortal({ ...props }: DialogPrimitive.Portal.Props) {
+ 32 |   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />
+ 33 | }
+ 34 | 
+ 35 | function DialogClose({
+ 36 |   asChild,
+ 37 |   ...props
+ 38 | }: DialogPrimitive.Close.Props & { asChild?: boolean }) {
+ 39 |   if (asChild && React.isValidElement(props.children)) {
+ 40 |     const { children, ...rest } = props
+ 41 |     return (
+ 42 |       <DialogPrimitive.Close
+ 43 |         data-slot="dialog-close"
+ 44 |         render={children}
+ 45 |         {...rest}
+ 46 |       />
+ 47 |     )
+ 48 |   }
+ 49 |   return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+ 50 | }
+ 51 | 
+ 52 | function DialogOverlay({
+ 53 |   className,
+ 54 |   ...props
+ 55 | }: DialogPrimitive.Backdrop.Props) {
+ 56 |   return (
+ 57 |     <DialogPrimitive.Backdrop
+ 58 |       data-slot="dialog-overlay"
+ 59 |       className={cn(
+ 60 |         "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+ 61 |         className
+ 62 |       )}
+ 63 |       {...props}
+ 64 |     />
+ 65 |   )
+ 66 | }
+ 67 | 
+ 68 | function DialogContent({
+ 69 |   className,
+ 70 |   children,
+ 71 |   showCloseButton = true,
+ 72 |   ...props
+ 73 | }: DialogPrimitive.Popup.Props & {
+ 74 |   showCloseButton?: boolean
+ 75 | }) {
+ 76 |   return (
+ 77 |     <DialogPortal>
+ 78 |       <DialogOverlay />
+ 79 |       <DialogPrimitive.Popup
+ 80 |         data-slot="dialog-content"
+ 81 |         className={cn(
+ 82 |           "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-xl bg-popover p-4 text-sm text-popover-foreground ring-1 ring-foreground/10 duration-100 outline-none sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+ 83 |           className
+ 84 |         )}
+ 85 |         {...props}
+ 86 |       >
+ 87 |         {children}
+ 88 |         {showCloseButton && (
+ 89 |           <DialogPrimitive.Close
+ 90 |             data-slot="dialog-close"
+ 91 |             render={
+ 92 |               <Button
+ 93 |                 variant="ghost"
+ 94 |                 className="absolute top-2 right-2"
+ 95 |                 size="icon-sm"
+ 96 |               />
+ 97 |             }
+ 98 |           >
+ 99 |             <XIcon
+100 |             />
+101 |             <span className="sr-only">Close</span>
+102 |           </DialogPrimitive.Close>
+103 |         )}
+104 |       </DialogPrimitive.Popup>
+105 |     </DialogPortal>
+106 |   )
+107 | }
+108 | 
+109 | function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
+110 |   return (
+111 |     <div
+112 |       data-slot="dialog-header"
+113 |       className={cn("flex flex-col gap-2", className)}
+114 |       {...props}
+115 |     />
+116 |   )
+117 | }
+118 | 
+119 | function DialogFooter({
+120 |   className,
+121 |   showCloseButton = false,
+122 |   children,
+123 |   ...props
+124 | }: React.ComponentProps<"div"> & {
+125 |   showCloseButton?: boolean
+126 | }) {
+127 |   return (
+128 |     <div
+129 |       data-slot="dialog-footer"
+130 |       className={cn(
+131 |         "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-xl border-t bg-muted/50 p-4 sm:flex-row sm:justify-end",
+132 |         className
+133 |       )}
+134 |       {...props}
+135 |     >
+136 |       {children}
+137 |       {showCloseButton && (
+138 |         <DialogPrimitive.Close render={<Button variant="outline" />}>
+139 |           Close
+140 |         </DialogPrimitive.Close>
+141 |       )}
+142 |     </div>
+143 |   )
+144 | }
+145 | 
+146 | function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
+147 |   return (
+148 |     <DialogPrimitive.Title
+149 |       data-slot="dialog-title"
+150 |       className={cn(
+151 |         "font-heading text-base leading-none font-medium",
+152 |         className
+153 |       )}
+154 |       {...props}
+155 |     />
+156 |   )
+157 | }
+158 | 
+159 | function DialogDescription({
+160 |   className,
+161 |   ...props
+162 | }: DialogPrimitive.Description.Props) {
+163 |   return (
+164 |     <DialogPrimitive.Description
+165 |       data-slot="dialog-description"
+166 |       className={cn(
+167 |         "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground",
+168 |         className
+169 |       )}
+170 |       {...props}
+171 |     />
+172 |   )
+173 | }
+174 | 
+175 | export {
+176 |   Dialog,
+177 |   DialogClose,
+178 |   DialogContent,
+179 |   DialogDescription,
+180 |   DialogFooter,
+181 |   DialogHeader,
+182 |   DialogOverlay,
+183 |   DialogPortal,
+184 |   DialogTitle,
+185 |   DialogTrigger,
+186 | }
+187 |
 ```
 
 ### File: `components/ui/input.tsx`
@@ -2558,92 +2499,114 @@ solorisk/
 
 ### File: `components/ui/tabs.tsx`
 
-> 83 lines | 3.4 KB
+> 105 lines | 5.4 KB
 
 ```tsx
- 1 | "use client"
- 2 | 
- 3 | import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
- 4 | import { cva, type VariantProps } from "class-variance-authority"
- 5 | 
- 6 | import { cn } from "@/lib/utils"
- 7 | 
- 8 | function Tabs({
- 9 |   className,
-10 |   orientation = "horizontal",
-11 |   ...props
-12 | }: TabsPrimitive.Root.Props) {
-13 |   return (
-14 |     <TabsPrimitive.Root
-15 |       data-slot="tabs"
-16 |       data-orientation={orientation}
-17 |       className={cn(
-18 |         "group/tabs flex gap-2 data-horizontal:flex-col",
-19 |         className
-20 |       )}
-21 |       {...props}
-22 |     />
-23 |   )
-24 | }
-25 | 
-26 | const tabsListVariants = cva(
-27 |   "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
-28 |   {
-29 |     variants: {
-30 |       variant: {
-31 |         default: "bg-muted",
-32 |         line: "gap-1 bg-transparent",
-33 |       },
-34 |     },
-35 |     defaultVariants: {
-36 |       variant: "default",
-37 |     },
-38 |   }
-39 | )
-40 | 
-41 | function TabsList({
-42 |   className,
-43 |   variant = "default",
-44 |   ...props
-45 | }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
-46 |   return (
-47 |     <TabsPrimitive.List
-48 |       data-slot="tabs-list"
-49 |       data-variant={variant}
-50 |       className={cn(tabsListVariants({ variant }), className)}
-51 |       {...props}
-52 |     />
-53 |   )
-54 | }
-55 | 
-56 | function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
-57 |   return (
-58 |     <TabsPrimitive.Tab
-59 |       data-slot="tabs-trigger"
-60 |       className={cn(
-61 |         "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-62 |         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
-63 |         "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
-64 |         "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
-65 |         className
-66 |       )}
-67 |       {...props}
-68 |     />
-69 |   )
-70 | }
-71 | 
-72 | function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
-73 |   return (
-74 |     <TabsPrimitive.Panel
-75 |       data-slot="tabs-content"
-76 |       className={cn("flex-1 text-sm outline-none", className)}
-77 |       {...props}
-78 |     />
-79 |   )
-80 | }
-81 | 
-82 | export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
-83 |
+  1 | "use client"
+  2 | 
+  3 | import * as React from "react"
+  4 | import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
+  5 | import { cva, type VariantProps } from "class-variance-authority"
+  6 | 
+  7 | import { cn } from "@/lib/utils"
+  8 | 
+  9 | function Tabs({
+ 10 |   className,
+ 11 |   orientation = "horizontal",
+ 12 |   ...props
+ 13 | }: TabsPrimitive.Root.Props) {
+ 14 |   return (
+ 15 |     <TabsPrimitive.Root
+ 16 |       data-slot="tabs"
+ 17 |       data-orientation={orientation}
+ 18 |       className={cn(
+ 19 |         "group/tabs flex gap-2 data-horizontal:flex-col",
+ 20 |         className
+ 21 |       )}
+ 22 |       {...props}
+ 23 |     />
+ 24 |   )
+ 25 | }
+ 26 | 
+ 27 | const tabsListVariants = cva(
+ 28 |   "group/tabs-list inline-flex w-fit items-center justify-center rounded-lg p-[3px] text-muted-foreground group-data-horizontal/tabs:h-8 group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col data-[variant=line]:rounded-none",
+ 29 |   {
+ 30 |     variants: {
+ 31 |       variant: {
+ 32 |         default: "bg-muted",
+ 33 |         line: "gap-1 bg-transparent",
+ 34 |       },
+ 35 |     },
+ 36 |     defaultVariants: {
+ 37 |       variant: "default",
+ 38 |     },
+ 39 |   }
+ 40 | )
+ 41 | 
+ 42 | function TabsList({
+ 43 |   className,
+ 44 |   variant = "default",
+ 45 |   ...props
+ 46 | }: TabsPrimitive.List.Props & VariantProps<typeof tabsListVariants>) {
+ 47 |   return (
+ 48 |     <TabsPrimitive.List
+ 49 |       data-slot="tabs-list"
+ 50 |       data-variant={variant}
+ 51 |       className={cn(tabsListVariants({ variant }), className)}
+ 52 |       {...props}
+ 53 |     />
+ 54 |   )
+ 55 | }
+ 56 | 
+ 57 | function TabsTrigger({
+ 58 |   className,
+ 59 |   asChild,
+ 60 |   ...props
+ 61 | }: TabsPrimitive.Tab.Props & { asChild?: boolean }) {
+ 62 |   if (asChild && React.isValidElement(props.children)) {
+ 63 |     const { children, ...rest } = props
+ 64 |     return (
+ 65 |       <TabsPrimitive.Tab
+ 66 |         data-slot="tabs-trigger"
+ 67 |         className={cn(
+ 68 |           "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+ 69 |           "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+ 70 |           "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
+ 71 |           "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+ 72 |           className
+ 73 |         )}
+ 74 |         render={children}
+ 75 |         {...rest}
+ 76 |       />
+ 77 |     )
+ 78 |   }
+ 79 |   return (
+ 80 |     <TabsPrimitive.Tab
+ 81 |       data-slot="tabs-trigger"
+ 82 |       className={cn(
+ 83 |         "relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-1.5 py-0.5 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1 has-data-[icon=inline-start]:pl-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+ 84 |         "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:border-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent",
+ 85 |         "data-active:bg-background data-active:text-foreground dark:data-active:border-input dark:data-active:bg-input/30 dark:data-active:text-foreground",
+ 86 |         "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+ 87 |         className
+ 88 |       )}
+ 89 |       {...props}
+ 90 |     />
+ 91 |   )
+ 92 | }
+ 93 | 
+ 94 | function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
+ 95 |   return (
+ 96 |     <TabsPrimitive.Panel
+ 97 |       data-slot="tabs-content"
+ 98 |       className={cn("flex-1 text-sm outline-none", className)}
+ 99 |       {...props}
+100 |     />
+101 |   )
+102 | }
+103 | 
+104 | export { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }
+105 |
 ```
 
 ### File: `components/ui/textarea.tsx`
@@ -2674,76 +2637,90 @@ solorisk/
 
 ### File: `components/ui/tooltip.tsx`
 
-> 67 lines | 2.8 KB
+> 81 lines | 3.1 KB
 
 ```tsx
  1 | "use client"
  2 | 
- 3 | import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
- 4 | 
- 5 | import { cn } from "@/lib/utils"
- 6 | 
- 7 | function TooltipProvider({
- 8 |   delay = 0,
- 9 |   ...props
-10 | }: TooltipPrimitive.Provider.Props) {
-11 |   return (
-12 |     <TooltipPrimitive.Provider
-13 |       data-slot="tooltip-provider"
-14 |       delay={delay}
-15 |       {...props}
-16 |     />
-17 |   )
-18 | }
-19 | 
-20 | function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
-21 |   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
-22 | }
-23 | 
-24 | function TooltipTrigger({ ...props }: TooltipPrimitive.Trigger.Props) {
-25 |   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
-26 | }
-27 | 
-28 | function TooltipContent({
-29 |   className,
-30 |   side = "top",
-31 |   sideOffset = 4,
-32 |   align = "center",
-33 |   alignOffset = 0,
-34 |   children,
-35 |   ...props
-36 | }: TooltipPrimitive.Popup.Props &
-37 |   Pick<
-38 |     TooltipPrimitive.Positioner.Props,
-39 |     "align" | "alignOffset" | "side" | "sideOffset"
-40 |   >) {
-41 |   return (
-42 |     <TooltipPrimitive.Portal>
-43 |       <TooltipPrimitive.Positioner
-44 |         align={align}
-45 |         alignOffset={alignOffset}
-46 |         side={side}
-47 |         sideOffset={sideOffset}
-48 |         className="isolate z-50"
-49 |       >
-50 |         <TooltipPrimitive.Popup
-51 |           data-slot="tooltip-content"
-52 |           className={cn(
-53 |             "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs text-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
-54 |             className
-55 |           )}
-56 |           {...props}
-57 |         >
-58 |           {children}
-59 |           <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
-60 |         </TooltipPrimitive.Popup>
-61 |       </TooltipPrimitive.Positioner>
-62 |     </TooltipPrimitive.Portal>
-63 |   )
-64 | }
-65 | 
-66 | export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
-67 |
+ 3 | import * as React from "react"
+ 4 | import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
+ 5 | 
+ 6 | import { cn } from "@/lib/utils"
+ 7 | 
+ 8 | function TooltipProvider({
+ 9 |   delay = 0,
+10 |   ...props
+11 | }: TooltipPrimitive.Provider.Props) {
+12 |   return (
+13 |     <TooltipPrimitive.Provider
+14 |       data-slot="tooltip-provider"
+15 |       delay={delay}
+16 |       {...props}
+17 |     />
+18 |   )
+19 | }
+20 | 
+21 | function Tooltip({ ...props }: TooltipPrimitive.Root.Props) {
+22 |   return <TooltipPrimitive.Root data-slot="tooltip" {...props} />
+23 | }
+24 | 
+25 | function TooltipTrigger({
+26 |   asChild,
+27 |   ...props
+28 | }: TooltipPrimitive.Trigger.Props & { asChild?: boolean }) {
+29 |   if (asChild && React.isValidElement(props.children)) {
+30 |     const { children, ...rest } = props
+31 |     return (
+32 |       <TooltipPrimitive.Trigger
+33 |         data-slot="tooltip-trigger"
+34 |         render={children}
+35 |         {...rest}
+36 |       />
+37 |     )
+38 |   }
+39 |   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
+40 | }
+41 | 
+42 | function TooltipContent({
+43 |   className,
+44 |   side = "top",
+45 |   sideOffset = 4,
+46 |   align = "center",
+47 |   alignOffset = 0,
+48 |   children,
+49 |   ...props
+50 | }: TooltipPrimitive.Popup.Props &
+51 |   Pick<
+52 |     TooltipPrimitive.Positioner.Props,
+53 |     "align" | "alignOffset" | "side" | "sideOffset"
+54 |   >) {
+55 |   return (
+56 |     <TooltipPrimitive.Portal>
+57 |       <TooltipPrimitive.Positioner
+58 |         align={align}
+59 |         alignOffset={alignOffset}
+60 |         side={side}
+61 |         sideOffset={sideOffset}
+62 |         className="isolate z-50"
+63 |       >
+64 |         <TooltipPrimitive.Popup
+65 |           data-slot="tooltip-content"
+66 |           className={cn(
+67 |             "z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs text-background has-data-[slot=kbd]:pr-1.5 data-[side=bottom]:slide-in-from-top-2 data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95",
+68 |             className
+69 |           )}
+70 |           {...props}
+71 |         >
+72 |           {children}
+73 |           <TooltipPrimitive.Arrow className="z-50 size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=inline-end]:top-1/2! data-[side=inline-end]:-left-1 data-[side=inline-end]:-translate-y-1/2 data-[side=inline-start]:top-1/2! data-[side=inline-start]:-right-1 data-[side=inline-start]:-translate-y-1/2 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5" />
+74 |         </TooltipPrimitive.Popup>
+75 |       </TooltipPrimitive.Positioner>
+76 |     </TooltipPrimitive.Portal>
+77 |   )
+78 | }
+79 | 
+80 | export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+81 |
 ```
 
 ### File: `components/about-hero.tsx`
@@ -3021,6 +2998,69 @@ solorisk/
 47 |
 ```
 
+### File: `components/footer.tsx`
+
+> 56 lines | 3.5 KB
+
+```tsx
+ 1 | import React from "react";
+ 2 | import Link from "next/link";
+ 3 | import { FaInstagram, FaFacebook, FaYoutube, FaThreads } from "react-icons/fa6";
+ 4 | 
+ 5 | export function Footer() {
+ 6 |   return (
+ 7 |     <footer className="py-20 border-t border-border/40 bg-background">
+ 8 |       <div className="container mx-auto px-6">
+ 9 |         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
+10 |           <div>
+11 |             <div className="text-2xl font-black tracking-tighter mb-2">SOLO RISK</div>
+12 |             <p className="text-muted-foreground text-sm font-medium">Engineering the future of digital commerce.</p>
+13 |           </div>
+14 |           <div className="grid grid-cols-2 sm:grid-cols-3 gap-10">
+15 |             <div className="flex flex-col gap-3">
+16 |               <span className="text-xs font-bold uppercase tracking-widest text-foreground/40 text-nowrap">Explore</span>
+17 |               <Link href="/product" className="text-sm font-semibold hover:text-primary transition-colors">Products</Link>
+18 |               <Link href="/solution" className="text-sm font-semibold hover:text-primary transition-colors">Solutions</Link>
+19 |             </div>
+20 |             <div className="flex flex-col gap-3">
+21 |               <span className="text-xs font-bold uppercase tracking-widest text-foreground/40 text-nowrap">Company</span>
+22 |               <Link href="/about" className="text-sm font-semibold hover:text-primary transition-colors">About Us</Link>
+23 |               <Link href="/ai-content" className="text-sm font-semibold hover:text-primary transition-colors">Ai Content</Link>
+24 |             </div>
+25 |             <div className="flex flex-col gap-3">
+26 |               <span className="text-xs font-bold uppercase tracking-widest text-foreground/40 text-nowrap">Connect</span>
+27 |               <a href="mailto:solorisk.business@gmail.com" className="text-sm font-semibold hover:text-primary transition-colors break-all">solorisk.business@gmail.com</a>
+28 |               <div className="flex gap-4 mt-2">
+29 |                 <a href="https://www.instagram.com/solo.risk?igsh=dTdrbHd6NjBpbm5p" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+30 |                   <FaInstagram className="size-5" />
+31 |                 </a>
+32 |                 <a href="https://www.threads.com/@solo.risk" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+33 |                   <FaThreads className="size-5" />
+34 |                 </a>
+35 |                 <a href="https://youtube.com/@solo-risk?si=O_3oXIMwe6u4cyjN" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+36 |                   <FaYoutube className="size-5" />
+37 |                 </a>
+38 |                 <a href="https://www.facebook.com/share/19s5NiPmWf/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+39 |                   <FaFacebook className="size-5" />
+40 |                 </a>
+41 |               </div>
+42 |             </div>
+43 |           </div>
+44 |         </div>
+45 |         <div className="mt-20 pt-10 border-t border-border/20 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold text-muted-foreground uppercase tracking-widest">
+46 |           <p>© 2026 Solo Risk. All rights reserved.</p>
+47 |           <div className="flex gap-6">
+48 |             <Link href="#" className="hover:text-foreground">Privacy</Link>
+49 |             <Link href="#" className="hover:text-foreground">Terms</Link>
+50 |           </div>
+51 |         </div>
+52 |       </div>
+53 |     </footer>
+54 |   );
+55 | }
+56 |
+```
+
 ### File: `components/home-hero.tsx`
 
 > 53 lines | 2.3 KB
@@ -3049,7 +3089,7 @@ solorisk/
 21 |             <span>Digital Innovation Factory</span>
 22 |           </div>
 23 |           
-24 |           <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/50 leading-[0.85] uppercase">
+24 |           <h1 className="text-5xl md:text-7xl lg:text-7xl font-black tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/50 leading-[0.85] uppercase">
 25 |             Build <br />
 26 |             Beyond.
 27 |           </h1>
@@ -3083,7 +3123,7 @@ solorisk/
 
 ### File: `components/inquiry-form.tsx`
 
-> 37 lines | 1.7 KB
+> 41 lines | 2.0 KB
 
 ```tsx
  1 | 'use client';
@@ -3117,12 +3157,16 @@ solorisk/
 29 |             Send Inquiry
 30 |             <FiSend className="ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
 31 |           </Button>
-32 |         </form>
-33 |       </div>
-34 |     </motion.div>
-35 |   );
-36 | }
-37 |
+32 |           
+33 |           <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-[0.2em] text-center mt-6">
+34 |             Form not working? Contact directly at <a href="mailto:solorisk.business@gmail.com" className="text-primary hover:underline transition-all">solorisk.business@gmail.com</a>
+35 |           </p>
+36 |         </form>
+37 |       </div>
+38 |     </motion.div>
+39 |   );
+40 | }
+41 |
 ```
 
 ### File: `components/navbar.tsx`
@@ -4971,16 +5015,43 @@ solorisk/
 
 ### File: `.gitignore`
 
-> 7 lines | 0.0 KB
+> 34 lines | 0.3 KB
 
 ```text
-1 | node_modules/
-2 | .env
-3 | .next/
-4 | dist/
-5 | build/
-6 | *.log
-7 |
+ 1 | # dependencies
+ 2 | /node_modules
+ 3 | /.pnp
+ 4 | .pnp.js
+ 5 | 
+ 6 | # testing
+ 7 | /coverage
+ 8 | 
+ 9 | # next.js
+10 | /.next/
+11 | /out/
+12 | 
+13 | # production
+14 | /build
+15 | 
+16 | # misc
+17 | .DS_Store
+18 | *.pem
+19 | 
+20 | # debug
+21 | npm-debug.log*
+22 | yarn-debug.log*
+23 | yarn-error.log*
+24 | 
+25 | # local env files
+26 | .env*.local
+27 | 
+28 | # vercel
+29 | .vercel
+30 | 
+31 | # typescript
+32 | *.tsbuildinfo
+33 | next-env.d.ts
+34 |
 ```
 
 ### File: `metadata.json`

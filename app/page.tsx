@@ -5,7 +5,6 @@ import { MOCK_PRODUCTS } from "@/lib/data";
 import { HomeHero } from "@/components/home-hero";
 import { ProductCard } from "@/components/product-card";
 import { FeatureGrid } from "@/components/feature-grid";
-import { CanvasBackground } from "@/components/canvas-background";
 
 export default function Home() {
   // Get products
@@ -19,7 +18,6 @@ export default function Home() {
 
   return (
     <main className="relative w-full flex flex-col pt-16 overflow-hidden">
-      <CanvasBackground />
       {/* Background Decorative Elements */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10 pointer-events-none" />
 
