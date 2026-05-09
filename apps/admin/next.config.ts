@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { hostname: "images.unsplash.com" },
       { hostname: "via.placeholder.com" },
+      { hostname: "lh3.googleusercontent.com" },
+      { hostname: "cvvwgxioeubakkilbkhp.supabase.co" },
     ],
   },
 };

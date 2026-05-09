@@ -5,6 +5,7 @@ import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
 
 import { ThemeProvider } from '@/components/theme-provider';
+import { AuthProvider } from '@/lib/auth-provider';
 import { WishlistProvider } from '@/lib/wishlist-context';
 import { UserProvider } from '@/lib/user-context';
 import { TooltipProvider } from '@/components/ui/tooltip';
@@ -24,20 +25,22 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
       <body suppressHydrationWarning className="antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <TooltipProvider>
-            <WishlistProvider>
-              <UserProvider>
-                <CartProvider>
-                  <Navbar />
-                  <div className="flex flex-col min-h-screen">
-                    {children}
-                  </div>
-                  <Footer />
-                  <CookieConsent />
-                </CartProvider>
-              </UserProvider>
-            </WishlistProvider>
-          </TooltipProvider>
+          <AuthProvider>
+            <TooltipProvider>
+              <WishlistProvider>
+                <UserProvider>
+                  <CartProvider>
+                    <Navbar />
+                    <div className="flex flex-col min-h-screen">
+                      {children}
+                    </div>
+                    <Footer />
+                    <CookieConsent />
+                  </CartProvider>
+                </UserProvider>
+              </WishlistProvider>
+            </TooltipProvider>
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>

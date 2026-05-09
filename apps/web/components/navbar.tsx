@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { useCart } from '@/lib/cart-context';
 import { useUser } from '@/lib/user-context';
+import { useAuth } from '@/lib/auth-provider';
 import { CATEGORIES } from '@/lib/data';
 import Image from 'next/image';
 
@@ -28,7 +29,7 @@ export function Navbar() {
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const { totalItems } = useCart();
-  const { user, logout } = useUser();
+  const { user, profile, signOut } = useAuth();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -162,10 +163,12 @@ export function Navbar() {
             <div className="relative">
               <button 
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                className="size-10 rounded-full border border-border/40 overflow-hidden hover:ring-2 hover:ring-primary/20 transition-all"
+                className="size-10 rounded-full border border-border/40 overflow-hidden hover:ring-2 hover:ring-primary/20 transition-all flex items-center justify-center bg-secondary/50"
               >
-                {user.image && (
-                  <Image src={user.image} alt={user.name} width={40} height={40} referrerPolicy="no-referrer" />
+                {profile?.avatar_url ? (
+                  <Image src={profile.avatar_url} alt={profile.full_name || 'User'} width={40} height={40} referrerPolicy="no-referrer" />
+                ) : (
+                  <FiUser className="size-5" />
                 )}
               </button>
               
@@ -187,7 +190,7 @@ export function Navbar() {
                     >
                       <div className="px-3 py-2 border-b border-border/40 mb-1">
                         <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Account</p>
-                        <p className="font-bold truncate">{user.name}</p>
+                        <p className="font-bold truncate">{profile?.full_name || user.email}</p>
                       </div>
                       <Link 
                         href="/profile"
@@ -197,7 +200,7 @@ export function Navbar() {
                         <FiUser /> Profile
                       </Link>
                       <button 
-                        onClick={() => { logout(); setIsUserMenuOpen(false); }}
+                        onClick={() => { signOut(); setIsUserMenuOpen(false); }}
                         className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-destructive hover:bg-destructive/5 rounded-xl transition-colors"
                       >
                         <FiLogOut /> Logout
@@ -314,13 +317,22 @@ export function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className={cn(buttonVariants({ variant: "outline" }), "gap-2 relative justify-start")}
                 >
-                   <FiShoppingCart /> Cart
-                   {mounted && totalItems > 0 && (
-                     <span className="ml-auto size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center">
-                       {totalItems}
-                     </span>
-                   )}
+                  <FiShoppingCart /> Cart
+                  {mounted && totalItems > 0 && (
+                    <span className="ml-auto size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center">
+                      {totalItems}
+                    </span>
+                  )}
                 </Link>
+
+                {user && (
+                  <button
+                    onClick={() => { signOut(); setIsOpen(false); }}
+                    className={cn(buttonVariants({ variant: "destructive" }), "gap-2 mt-2")}
+                  >
+                    <FiLogOut /> Logout
+                  </button>
+                )}
               </div>
             </div>
           </motion.div>

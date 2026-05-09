@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { FiMail, FiLock, FiUser, FiArrowRight, FiSearch } from "react-icons/fi";
@@ -16,6 +16,9 @@ import * as z from "zod";
 import { cn } from "@/lib/utils";
 import { useUser } from "@/lib/user-context";
 import { useRouter } from "next/navigation";
+
+import { createClient } from "@/lib/supabase/client";
+import { useSearchParams } from "next/navigation";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -35,8 +38,20 @@ type SignupFormValues = z.infer<typeof signupSchema>;
 export default function LoginPage() {
   const [activeTab, setActiveTab] = useState("login");
   const [isLoading, setIsLoading] = useState(false);
-  const { login } = useUser();
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const supabase = createClient();
+
+  // Check for errors in URL (e.g. from callback)
+  useEffect(() => {
+    const urlError = searchParams.get('error');
+    if (urlError) setError(urlError);
+    
+    const urlMsg = searchParams.get('message');
+    if (urlMsg) setMessage(urlMsg);
+  }, [searchParams]);
 
   const loginForm = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -48,30 +63,104 @@ export default function LoginPage() {
 
   const onLoginSubmit = async (data: LoginFormValues) => {
     setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    login(data.email, "User");
-    router.push("/");
+    setError(null);
+    try {
+      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+        email: data.email,
+        password: data.password,
+      });
+
+      if (authError) throw authError;
+
+      // Fetch profile to check role
+      const { data: profileData } = await supabase
+        .from('profiles')
+        .select('role')
+        .eq('id', authData.user.id)
+        .single();
+
+      if (profileData?.role === 'admin') {
+        router.push('/admin');
+      } else {
+        router.push('/profile');
+      }
+    } catch (err: any) {
+      setError(err.message || "An error occurred during login");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const onSignupSubmit = async (data: SignupFormValues) => {
     setIsLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    login(data.email, `${data.firstName} ${data.lastName}`);
-    router.push("/");
+    setError(null);
+    try {
+      const { data: authData, error: authError } = await supabase.auth.signUp({
+        email: data.email,
+        password: data.password,
+        options: {
+          data: {
+            full_name: `${data.firstName} ${data.lastName}`,
+          }
+        }
+      });
+
+      if (authError) throw authError;
+      
+      if (authData.session) {
+        router.push('/profile');
+      } else {
+        setError("Please check your email to confirm your account.");
+      }
+    } catch (err: any) {
+      setError(err.message || "An error occurred during signup");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleGoogleLogin = async () => {
     setIsLoading(true);
-    // Simulate Google OAuth
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    login("demo@google.com", "Google User");
-    router.push("/");
+    setError(null);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        }
+      });
+      if (error) throw error;
+    } catch (err: any) {
+      setError(err.message || "An error occurred during Google login");
+      setIsLoading(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    const email = loginForm.getValues("email");
+    if (!email) {
+      setError("Please enter your email address first.");
+      return;
+    }
+    
+    setIsLoading(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
+      });
+      if (error) throw error;
+      setMessage("Password reset link has been sent to your email.");
+    } catch (err: any) {
+      setError(err.message || "An error occurred");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
-    <main className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden pt-20">
+    <main className="min-h-screen bg-background flex flex-col items-center justify-start md:justify-center p-6 relative overflow-y-auto pt-28 pb-12">
       {/* Decorative background */}
       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
       
@@ -94,6 +183,26 @@ export default function LoginPage() {
             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Welcome Back</h1>
             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
           </div>
+
+          {error && (
+            <motion.div 
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-widest text-center"
+            >
+              {error}
+            </motion.div>
+          )}
+
+          {message && (
+            <motion.div 
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest text-center"
+            >
+              {message}
+            </motion.div>
+          )}
 
           <div className="mb-8">
             <Button 
@@ -176,7 +285,14 @@ export default function LoginPage() {
                       <div className="space-y-1.5">
                         <div className="flex justify-between items-center px-1">
                           <Label htmlFor="login-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Password</Label>
-                          <button type="button" className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline">Forgot?</button>
+                          <button 
+                            type="button" 
+                            onClick={handleForgotPassword}
+                            className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline"
+                            disabled={isLoading}
+                          >
+                            Forgot?
+                          </button>
                         </div>
                         <div className="relative">
                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
@@ -215,12 +331,22 @@ export default function LoginPage() {
                           </>
                         )}
                       </Button>
+                      <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
+                        Don&apos;t have an account?{" "}
+                        <button 
+                          type="button" 
+                          onClick={() => setActiveTab("signup")}
+                          className="text-primary hover:underline"
+                        >
+                          Sign Up
+                        </button>
+                      </p>
                     </form>
                   </div>
                 ) : (
                   <div className="w-full">
                     <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div className="space-y-1.5">
                           <Label htmlFor="signup-first-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">First Name</Label>
                           <div className="relative">
@@ -309,6 +435,16 @@ export default function LoginPage() {
                           </>
                         )}
                       </Button>
+                      <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
+                        Already have an account?{" "}
+                        <button 
+                          type="button" 
+                          onClick={() => setActiveTab("login")}
+                          className="text-primary hover:underline"
+                        >
+                          Log In
+                        </button>
+                      </p>
                     </form>
                   </div>
                 )}
