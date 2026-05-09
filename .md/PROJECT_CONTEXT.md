@@ -1,10 +1,10 @@
 # Full Project Context
 
-> Generated: 2026-05-09T15:59:20.785Z
+> Generated: 2026-05-09T18:31:42.775Z
 > Mode: Full Project
 > Files: 93
-> Total Lines: 6,959
-> Total Size: 274.6 KB
+> Total Lines: 6,958
+> Total Size: 275.1 KB
 > Directories: 41
 
 ---
@@ -1254,12 +1254,12 @@ solorisk/
 
 ### File: `apps/admin/next-env.d.ts`
 
-> 7 lines | 0.3 KB
+> 7 lines | 0.2 KB
 
 ```typescript
 1 | /// <reference types="next" />
 2 | /// <reference types="next/image-types/global" />
-3 | import "./.next/dev/types/routes.d.ts";
+3 | 
 4 | 
 5 | // NOTE: This file should not be edited
 6 | // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
@@ -1291,7 +1291,7 @@ solorisk/
 
 ### File: `apps/admin/package.json`
 
-> 45 lines | 1.1 KB
+> 45 lines | 1.2 KB
 
 ```json
  1 | {
@@ -1981,7 +1981,7 @@ solorisk/
 
 ### File: `apps/web/app/login/page.tsx`
 
-> 463 lines | 20.7 KB
+> 463 lines | 21.1 KB
 
 ```tsx
   1 | "use client";
@@ -7092,16 +7092,15 @@ solorisk/
 
 ### File: `apps/web/next-env.d.ts`
 
-> 7 lines | 0.3 KB
+> 6 lines | 0.2 KB
 
 ```typescript
 1 | /// <reference types="next" />
 2 | /// <reference types="next/image-types/global" />
-3 | import "./.next/dev/types/routes.d.ts";
-4 | 
-5 | // NOTE: This file should not be edited
-6 | // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
-7 |
+3 | 
+4 | // NOTE: This file should not be edited
+5 | // see https://nextjs.org/docs/app/api-reference/config/typescript for more information.
+6 |
 ```
 
 ### File: `apps/web/next.config.ts`
@@ -7160,7 +7159,7 @@ solorisk/
 
 ### File: `apps/web/package.json`
 
-> 53 lines | 1.3 KB
+> 53 lines | 1.4 KB
 
 ```json
  1 | {
@@ -7555,7 +7554,7 @@ solorisk/
 
 ### File: `next-env.d.ts`
 
-> 7 lines | 0.2 KB
+> 7 lines | 0.3 KB
 
 ```typescript
 1 | /// <reference types="next" />
