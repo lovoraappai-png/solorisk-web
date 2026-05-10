@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { X } from "lucide-react";
 import { FiMail, FiLock, FiUser, FiArrowRight, FiSearch } from "react-icons/fi";
 import { FcGoogle } from "react-icons/fc";

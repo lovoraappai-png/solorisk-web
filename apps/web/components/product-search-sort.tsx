@@ -34,7 +34,7 @@ export function ProductSearchSort() {
       router.push(`/product?${params.toString()}`, { scroll: false });
     }, 300);
     return () => clearTimeout(timer);
-  }, [searchQuery]);
+  }, [searchQuery, router, searchParams]);
 
   const updateSort = (val: string) => {
     const params = new URLSearchParams(searchParams.toString());
