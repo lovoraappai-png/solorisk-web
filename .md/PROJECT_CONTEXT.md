@@ -1,11 +1,11 @@
 # Full Project Context
 
-> Generated: 2026-05-10T06:42:28.797Z
+> Generated: 2026-05-10T04:55:00.804Z
 > Mode: Full Project
-> Files: 96
-> Total Lines: 7,062
-> Total Size: 281.8 KB
-> Directories: 41
+> Files: 84
+> Total Lines: 6,062
+> Total Size: 244.4 KB
+> Directories: 35
 
 ---
 
@@ -17,13 +17,9 @@ solorisk/
 │   ├── admin/
 │   │   ├── app/
 │   │   │   ├── (dashboard)/
-│   │   │   │   ├── analytics/
-│   │   │   │   │   └── page.tsx
 │   │   │   │   ├── orders/
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── products/
-│   │   │   │   │   └── page.tsx
-│   │   │   │   ├── settings/
 │   │   │   │   │   └── page.tsx
 │   │   │   │   ├── users/
 │   │   │   │   │   └── page.tsx
@@ -32,9 +28,7 @@ solorisk/
 │   │   │   ├── globals.css
 │   │   │   └── layout.tsx
 │   │   ├── components/
-│   │   │   ├── sidebar.tsx
-│   │   │   ├── theme-provider.tsx
-│   │   │   └── theme-toggle.tsx
+│   │   │   └── sidebar.tsx
 │   │   ├── lib/
 │   │   │   └── utils.ts
 │   │   ├── next-env.d.ts
@@ -47,11 +41,6 @@ solorisk/
 │       │   │   └── page.tsx
 │       │   ├── ai-content/
 │       │   │   └── page.tsx
-│       │   ├── auth/
-│       │   │   ├── callback/
-│       │   │   │   └── route.ts
-│       │   │   └── reset-password/
-│       │   │       └── page.tsx
 │       │   ├── cart/
 │       │   │   └── page.tsx
 │       │   ├── login/
@@ -104,18 +93,12 @@ solorisk/
 │       ├── hooks/
 │       │   └── use-mobile.ts
 │       ├── lib/
-│       │   ├── supabase/
-│       │   │   ├── client.ts
-│       │   │   ├── middleware.ts
-│       │   │   └── server.ts
-│       │   ├── auth-provider.tsx
 │       │   ├── cart-context.tsx
 │       │   ├── data.ts
 │       │   ├── user-context.tsx
 │       │   ├── utils.ts
 │       │   └── wishlist-context.tsx
 │       ├── .eslintrc.json
-│       ├── middleware.ts
 │       ├── next-env.d.ts
 │       ├── next.config.ts
 │       ├── package.json
@@ -147,7 +130,6 @@ solorisk/
 ├── pnpm-workspace.yaml
 ├── README.md
 ├── skills-lock.json
-├── supabase_schema.sql
 ├── tsconfig.json
 └── turbo.json
 ```
@@ -173,534 +155,391 @@ solorisk/
 
 ## 📄 Source Files
 
-### File: `apps/admin/app/(dashboard)/analytics/page.tsx`
-
-> 78 lines | 3.5 KB
-
-```tsx
- 1 | "use client";
- 2 | 
- 3 | import React from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import { BarChart3 } from "lucide-react";
- 6 | 
- 7 | export default function AnalyticsPage() {
- 8 |   return (
- 9 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-10 |       {/* Header */}
-11 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-12 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-13 |           <BarChart3 className="size-4" />
-14 |           <span>Insights</span>
-15 |         </div>
-16 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Analytics</h1>
-17 |         <p className="text-muted-foreground font-medium text-sm mt-1">Revenue and order trends will appear here once data is available.</p>
-18 |       </motion.div>
-19 | 
-20 |       {/* Summary Cards */}
-21 |       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-22 |         {[
-23 |           { label: "Total Revenue", value: "$0.00" },
-24 |           { label: "Total Orders", value: "0" },
-25 |           { label: "Avg. Order Value", value: "$0.00" },
-26 |         ].map((stat, idx) => (
-27 |           <motion.div
-28 |             key={stat.label}
-29 |             initial={{ opacity: 0, y: 20 }}
-30 |             animate={{ opacity: 1, y: 0 }}
-31 |             transition={{ delay: idx * 0.07 }}
-32 |             className="bg-card border border-border/60 rounded-2xl p-5"
-33 |           >
-34 |             <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">{stat.label}</p>
-35 |             <span className="text-2xl font-black tracking-tight">{stat.value}</span>
-36 |           </motion.div>
-37 |         ))}
-38 |       </div>
-39 | 
-40 |       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-41 |         {/* Chart Empty State */}
-42 |         <motion.div
-43 |           initial={{ opacity: 0, y: 20 }}
-44 |           animate={{ opacity: 1, y: 0 }}
-45 |           transition={{ delay: 0.2 }}
-46 |           className="lg:col-span-2 bg-card border border-border/60 rounded-2xl p-6 flex flex-col"
-47 |         >
-48 |           <h2 className="text-sm font-black uppercase tracking-widest mb-6">Monthly Revenue</h2>
-49 |           <div className="flex-1 flex flex-col items-center justify-center py-16 text-center">
-50 |             <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-51 |               <BarChart3 className="size-6 text-muted-foreground" />
-52 |             </div>
-53 |             <p className="text-sm font-bold text-muted-foreground">No data yet</p>
-54 |             <p className="text-xs text-muted-foreground/60 mt-1">Revenue chart will populate after your first order.</p>
-55 |           </div>
-56 |         </motion.div>
-57 | 
-58 |         {/* Top Products Empty State */}
-59 |         <motion.div
-60 |           initial={{ opacity: 0, y: 20 }}
-61 |           animate={{ opacity: 1, y: 0 }}
-62 |           transition={{ delay: 0.3 }}
-63 |           className="bg-card border border-border/60 rounded-2xl p-6 flex flex-col"
-64 |         >
-65 |           <h2 className="text-sm font-black uppercase tracking-widest mb-6">Top Products</h2>
-66 |           <div className="flex-1 flex flex-col items-center justify-center py-10 text-center">
-67 |             <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-68 |               <BarChart3 className="size-6 text-muted-foreground" />
-69 |             </div>
-70 |             <p className="text-sm font-bold text-muted-foreground">No data yet</p>
-71 |             <p className="text-xs text-muted-foreground/60 mt-1">Top products will appear once orders are placed.</p>
-72 |           </div>
-73 |         </motion.div>
-74 |       </div>
-75 |     </div>
-76 |   );
-77 | }
-78 |
-```
-
 ### File: `apps/admin/app/(dashboard)/orders/page.tsx`
 
-> 88 lines | 3.7 KB
-
-```tsx
- 1 | "use client";
- 2 | 
- 3 | import React, { useState } from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import { ShoppingCart, Search } from "lucide-react";
- 6 | 
- 7 | const ALL_STATUSES = ["All", "Completed", "Processing", "Refunded"];
- 8 | 
- 9 | export default function OrdersPage() {
-10 |   const [search, setSearch] = useState("");
-11 |   const [statusFilter, setStatusFilter] = useState("All");
-12 | 
-13 |   return (
-14 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-15 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-16 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-17 |           <ShoppingCart className="size-4" />
-18 |           <span>Management</span>
-19 |         </div>
-20 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Orders</h1>
-21 |         <p className="text-muted-foreground font-medium text-sm mt-1">0 total orders</p>
-22 |       </motion.div>
-23 | 
-24 |       {/* Filters */}
-25 |       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-26 |         <div className="relative flex-1">
-27 |           <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-28 |           <input
-29 |             value={search}
-30 |             onChange={(e) => setSearch(e.target.value)}
-31 |             placeholder="Search by order ID or customer..."
-32 |             className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
-33 |           />
-34 |         </div>
-35 |         <div className="flex gap-2 flex-wrap">
-36 |           {ALL_STATUSES.map((s) => (
-37 |             <button
-38 |               key={s}
-39 |               onClick={() => setStatusFilter(s)}
-40 |               className={`px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide transition-all ${
-41 |                 statusFilter === s
-42 |                   ? "bg-primary text-primary-foreground"
-43 |                   : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
-44 |               }`}
-45 |             >
-46 |               {s}
-47 |             </button>
-48 |           ))}
-49 |         </div>
-50 |       </div>
-51 | 
-52 |       <motion.div
-53 |         initial={{ opacity: 0, y: 20 }}
-54 |         animate={{ opacity: 1, y: 0 }}
-55 |         transition={{ delay: 0.1 }}
-56 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-57 |       >
-58 |         <div className="overflow-x-auto">
-59 |           <table className="w-full text-sm">
-60 |             <thead>
-61 |               <tr className="border-b border-border/40 bg-secondary/20">
-62 |                 {["Order", "Customer", "Product", "Amount", "Status", "Date"].map((h) => (
-63 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-64 |                     {h}
-65 |                   </th>
-66 |                 ))}
-67 |               </tr>
-68 |             </thead>
-69 |             <tbody>
-70 |               <tr>
-71 |                 <td colSpan={6}>
-72 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-73 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-74 |                       <ShoppingCart className="size-6 text-muted-foreground" />
-75 |                     </div>
-76 |                     <p className="text-sm font-bold text-muted-foreground">No orders yet</p>
-77 |                     <p className="text-xs text-muted-foreground/60 mt-1">Orders will appear here once customers start purchasing.</p>
-78 |                   </div>
-79 |                 </td>
-80 |               </tr>
-81 |             </tbody>
-82 |           </table>
-83 |         </div>
-84 |       </motion.div>
-85 |     </div>
-86 |   );
-87 | }
-88 |
-```
-
-### File: `apps/admin/app/(dashboard)/products/page.tsx`
-
-> 76 lines | 3.3 KB
-
-```tsx
- 1 | "use client";
- 2 | 
- 3 | import React, { useState } from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import { ShoppingBag, Plus, Search } from "lucide-react";
- 6 | 
- 7 | export default function ProductsPage() {
- 8 |   const [search, setSearch] = useState("");
- 9 | 
-10 |   return (
-11 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-12 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-13 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-14 |           <ShoppingBag className="size-4" />
-15 |           <span>Catalogue</span>
-16 |         </div>
-17 |         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-18 |           <div>
-19 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Products</h1>
-20 |             <p className="text-muted-foreground font-medium text-sm mt-1">0 products in your catalogue</p>
-21 |           </div>
-22 |           <button className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100">
-23 |             <Plus className="size-4" /> Add Product
-24 |           </button>
-25 |         </div>
-26 |       </motion.div>
-27 | 
-28 |       {/* Search */}
-29 |       <div className="relative mb-6">
-30 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-31 |         <input
-32 |           value={search}
-33 |           onChange={(e) => setSearch(e.target.value)}
-34 |           placeholder="Search products..."
-35 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
-36 |         />
-37 |       </div>
-38 | 
-39 |       {/* Empty State */}
-40 |       <motion.div
-41 |         initial={{ opacity: 0, y: 20 }}
-42 |         animate={{ opacity: 1, y: 0 }}
-43 |         transition={{ delay: 0.1 }}
-44 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-45 |       >
-46 |         <div className="overflow-x-auto">
-47 |           <table className="w-full text-sm">
-48 |             <thead>
-49 |               <tr className="border-b border-border/40 bg-secondary/20">
-50 |                 {["Product", "Category", "Price", "Sales", "Status", "Actions"].map((h) => (
-51 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-52 |                     {h}
-53 |                   </th>
-54 |                 ))}
-55 |               </tr>
-56 |             </thead>
-57 |             <tbody>
-58 |               <tr>
-59 |                 <td colSpan={6}>
-60 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-61 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-62 |                       <ShoppingBag className="size-6 text-muted-foreground" />
-63 |                     </div>
-64 |                     <p className="text-sm font-bold text-muted-foreground">No products yet</p>
-65 |                     <p className="text-xs text-muted-foreground/60 mt-1">Click &quot;Add Product&quot; to add your first product.</p>
-66 |                   </div>
-67 |                 </td>
-68 |               </tr>
-69 |             </tbody>
-70 |           </table>
-71 |         </div>
-72 |       </motion.div>
-73 |     </div>
-74 |   );
-75 | }
-76 |
-```
-
-### File: `apps/admin/app/(dashboard)/settings/page.tsx`
-
-> 186 lines | 10.2 KB
+> 125 lines | 6.0 KB
 
 ```tsx
   1 | "use client";
   2 | 
   3 | import React, { useState } from "react";
   4 | import { motion } from "framer-motion";
-  5 | import { Settings, Save, Bell, Shield, Globe, Mail } from "lucide-react";
-  6 | 
-  7 | const SECTIONS = [
-  8 |   { id: "general", label: "General", icon: Globe },
-  9 |   { id: "notifications", label: "Notifications", icon: Bell },
- 10 |   { id: "security", label: "Security", icon: Shield },
- 11 |   { id: "email", label: "Email", icon: Mail },
- 12 | ];
- 13 | 
- 14 | export default function SettingsPage() {
- 15 |   const [active, setActive] = useState("general");
- 16 |   const [saved, setSaved] = useState(false);
+  5 | import { ShoppingCart, Search } from "lucide-react";
+  6 | import { formatCurrency, formatDate } from "@/lib/utils";
+  7 | 
+  8 | const ORDERS = [
+  9 |   { id: "#SR-1024", customer: "Arjun M.", email: "arjun@example.com", product: "AI Content Pack", amount: 49, status: "Completed", date: "2026-05-09" },
+ 10 |   { id: "#SR-1023", customer: "Priya S.", email: "priya@example.com", product: "React Dashboard Kit", amount: 129, status: "Processing", date: "2026-05-09" },
+ 11 |   { id: "#SR-1022", customer: "Liam T.", email: "liam@example.com", product: "Custom Dev – MVP", amount: 2500, status: "Completed", date: "2026-05-08" },
+ 12 |   { id: "#SR-1021", customer: "Sara K.", email: "sara@example.com", product: "Brand Identity Pack", amount: 89, status: "Refunded", date: "2026-05-08" },
+ 13 |   { id: "#SR-1020", customer: "Noah R.", email: "noah@example.com", product: "UI Components Bundle", amount: 59, status: "Completed", date: "2026-05-07" },
+ 14 |   { id: "#SR-1019", customer: "Mia L.", email: "mia@example.com", product: "Motion Graphics Pack", amount: 39, status: "Completed", date: "2026-05-07" },
+ 15 |   { id: "#SR-1018", customer: "Raj P.", email: "raj@example.com", product: "SEO Audit Toolkit", amount: 29, status: "Processing", date: "2026-05-06" },
+ 16 | ];
  17 | 
- 18 |   const handleSave = () => {
- 19 |     setSaved(true);
- 20 |     setTimeout(() => setSaved(false), 2000);
- 21 |   };
- 22 | 
- 23 |   return (
- 24 |     <div className="p-6 md:p-8 max-w-5xl mx-auto">
- 25 |       {/* Header */}
- 26 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
- 27 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
- 28 |           <Settings className="size-4" />
- 29 |           <span>Configuration</span>
- 30 |         </div>
- 31 |         <div className="flex items-center justify-between">
- 32 |           <div>
- 33 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Settings</h1>
- 34 |             <p className="text-muted-foreground font-medium text-sm mt-1">Manage your admin preferences and configuration.</p>
- 35 |           </div>
- 36 |           <button
- 37 |             onClick={handleSave}
- 38 |             className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100"
- 39 |           >
- 40 |             <Save className="size-4" />
- 41 |             {saved ? "Saved!" : "Save Changes"}
- 42 |           </button>
- 43 |         </div>
- 44 |       </motion.div>
- 45 | 
- 46 |       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
- 47 |         {/* Sidebar nav */}
- 48 |         <motion.div
- 49 |           initial={{ opacity: 0, x: -10 }}
- 50 |           animate={{ opacity: 1, x: 0 }}
- 51 |           className="bg-card border border-border/60 rounded-2xl p-3 h-fit space-y-1"
- 52 |         >
- 53 |           {SECTIONS.map((s) => (
- 54 |             <button
- 55 |               key={s.id}
- 56 |               onClick={() => setActive(s.id)}
- 57 |               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold w-full transition-all ${
- 58 |                 active === s.id
- 59 |                   ? "bg-primary text-primary-foreground"
- 60 |                   : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
- 61 |               }`}
- 62 |             >
- 63 |               <s.icon className="size-4" />
- 64 |               {s.label}
- 65 |             </button>
- 66 |           ))}
- 67 |         </motion.div>
- 68 | 
- 69 |         {/* Settings Panel */}
- 70 |         <motion.div
- 71 |           key={active}
- 72 |           initial={{ opacity: 0, y: 10 }}
- 73 |           animate={{ opacity: 1, y: 0 }}
- 74 |           className="md:col-span-3 bg-card border border-border/60 rounded-2xl p-6 space-y-6"
- 75 |         >
- 76 |           {active === "general" && (
- 77 |             <>
- 78 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">General Settings</h2>
- 79 |               {[
- 80 |                 { label: "Store Name", placeholder: "Solo Risk", type: "text" },
- 81 |                 { label: "Store URL", placeholder: "https://solorisk.com", type: "url" },
- 82 |                 { label: "Support Email", placeholder: "solorisk.business@gmail.com", type: "email" },
- 83 |               ].map((field) => (
- 84 |                 <div key={field.label} className="space-y-2">
- 85 |                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">{field.label}</label>
- 86 |                   <input
- 87 |                     type={field.type}
- 88 |                     placeholder={field.placeholder}
- 89 |                     className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
- 90 |                   />
- 91 |                 </div>
- 92 |               ))}
- 93 |               <div className="space-y-2">
- 94 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Store Description</label>
- 95 |                 <textarea
- 96 |                   placeholder="Premium digital assets and custom software solutions."
- 97 |                   rows={3}
- 98 |                   className="w-full px-4 py-3 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none"
- 99 |                 />
-100 |               </div>
-101 |             </>
-102 |           )}
-103 | 
-104 |           {active === "notifications" && (
-105 |             <>
-106 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Notification Preferences</h2>
-107 |               {[
-108 |                 { label: "New Order", desc: "Get notified when a new order is placed." },
-109 |                 { label: "New User Registration", desc: "Get notified when a new user registers." },
-110 |                 { label: "Refund Requested", desc: "Get notified when a refund is requested." },
-111 |                 { label: "Low Stock Alert", desc: "Get notified when a product is low in stock." },
-112 |                 { label: "Weekly Revenue Report", desc: "Receive a weekly summary of revenue." },
-113 |               ].map((item) => (
-114 |                 <div key={item.label} className="flex items-center justify-between py-3 border-b border-border/10 last:border-0">
-115 |                   <div>
-116 |                     <p className="text-sm font-bold">{item.label}</p>
-117 |                     <p className="text-xs text-muted-foreground">{item.desc}</p>
-118 |                   </div>
-119 |                   <label className="relative inline-flex cursor-pointer">
-120 |                     <input type="checkbox" defaultChecked className="sr-only peer" />
-121 |                     <div className="w-10 h-5 bg-secondary rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-5" />
-122 |                   </label>
-123 |                 </div>
-124 |               ))}
-125 |             </>
-126 |           )}
-127 | 
-128 |           {active === "security" && (
-129 |             <>
-130 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Security Settings</h2>
-131 |               <div className="space-y-2">
-132 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Current Password</label>
-133 |                 <input type="password" placeholder="••••••••" className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
-134 |               </div>
-135 |               <div className="space-y-2">
-136 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">New Password</label>
-137 |                 <input type="password" placeholder="••••••••" className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
-138 |               </div>
-139 |               <div className="space-y-2">
-140 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Confirm New Password</label>
-141 |                 <input type="password" placeholder="••••••••" className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
-142 |               </div>
-143 |               <div className="pt-2 border-t border-border/20">
-144 |                 <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Two-Factor Authentication</p>
-145 |                 <div className="flex items-center justify-between p-4 bg-secondary/20 rounded-xl">
-146 |                   <div>
-147 |                     <p className="text-sm font-bold">Enable 2FA</p>
-148 |                     <p className="text-xs text-muted-foreground">Add an extra layer of security to your account.</p>
-149 |                   </div>
-150 |                   <label className="relative inline-flex cursor-pointer">
-151 |                     <input type="checkbox" className="sr-only peer" />
-152 |                     <div className="w-10 h-5 bg-secondary rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-5" />
-153 |                   </label>
-154 |                 </div>
-155 |               </div>
-156 |             </>
-157 |           )}
-158 | 
-159 |           {active === "email" && (
-160 |             <>
-161 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Email Configuration</h2>
-162 |               {[
-163 |                 { label: "SMTP Host", placeholder: "smtp.gmail.com" },
-164 |                 { label: "SMTP Port", placeholder: "587" },
-165 |                 { label: "SMTP Username", placeholder: "solorisk.business@gmail.com" },
-166 |                 { label: "SMTP Password", placeholder: "••••••••", type: "password" },
-167 |                 { label: "From Name", placeholder: "Solo Risk" },
-168 |                 { label: "From Email", placeholder: "solorisk.business@gmail.com" },
-169 |               ].map((field) => (
-170 |                 <div key={field.label} className="space-y-2">
-171 |                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">{field.label}</label>
-172 |                   <input
-173 |                     type={field.type ?? "text"}
-174 |                     placeholder={field.placeholder}
-175 |                     className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
-176 |                   />
-177 |                 </div>
-178 |               ))}
-179 |             </>
-180 |           )}
-181 |         </motion.div>
-182 |       </div>
-183 |     </div>
-184 |   );
-185 | }
-186 |
+ 18 | const STATUS_STYLE: Record<string, string> = {
+ 19 |   Completed: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+ 20 |   Processing: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+ 21 |   Refunded: "bg-red-500/10 text-red-600 dark:text-red-400",
+ 22 | };
+ 23 | 
+ 24 | const ALL_STATUSES = ["All", "Completed", "Processing", "Refunded"];
+ 25 | 
+ 26 | export default function OrdersPage() {
+ 27 |   const [search, setSearch] = useState("");
+ 28 |   const [statusFilter, setStatusFilter] = useState("All");
+ 29 | 
+ 30 |   const filtered = ORDERS.filter((o) => {
+ 31 |     const matchesSearch =
+ 32 |       o.id.toLowerCase().includes(search.toLowerCase()) ||
+ 33 |       o.customer.toLowerCase().includes(search.toLowerCase());
+ 34 |     const matchesStatus = statusFilter === "All" || o.status === statusFilter;
+ 35 |     return matchesSearch && matchesStatus;
+ 36 |   });
+ 37 | 
+ 38 |   return (
+ 39 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 40 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 41 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 42 |           <ShoppingCart className="size-4" />
+ 43 |           <span>Management</span>
+ 44 |         </div>
+ 45 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Orders</h1>
+ 46 |         <p className="text-muted-foreground font-medium text-sm mt-1">{ORDERS.length} total orders</p>
+ 47 |       </motion.div>
+ 48 | 
+ 49 |       {/* Filters */}
+ 50 |       <div className="flex flex-col sm:flex-row gap-3 mb-6">
+ 51 |         <div className="relative flex-1">
+ 52 |           <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+ 53 |           <input
+ 54 |             value={search}
+ 55 |             onChange={(e) => setSearch(e.target.value)}
+ 56 |             placeholder="Search by order ID or customer..."
+ 57 |             className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+ 58 |           />
+ 59 |         </div>
+ 60 |         <div className="flex gap-2">
+ 61 |           {ALL_STATUSES.map((s) => (
+ 62 |             <button
+ 63 |               key={s}
+ 64 |               onClick={() => setStatusFilter(s)}
+ 65 |               className={`px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide transition-all ${
+ 66 |                 statusFilter === s
+ 67 |                   ? "bg-primary text-primary-foreground"
+ 68 |                   : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
+ 69 |               }`}
+ 70 |             >
+ 71 |               {s}
+ 72 |             </button>
+ 73 |           ))}
+ 74 |         </div>
+ 75 |       </div>
+ 76 | 
+ 77 |       <motion.div
+ 78 |         initial={{ opacity: 0, y: 20 }}
+ 79 |         animate={{ opacity: 1, y: 0 }}
+ 80 |         transition={{ delay: 0.1 }}
+ 81 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+ 82 |       >
+ 83 |         <div className="overflow-x-auto">
+ 84 |           <table className="w-full text-sm">
+ 85 |             <thead>
+ 86 |               <tr className="border-b border-border/40 bg-secondary/20">
+ 87 |                 {["Order", "Customer", "Product", "Amount", "Status", "Date"].map((h) => (
+ 88 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+ 89 |                     {h}
+ 90 |                   </th>
+ 91 |                 ))}
+ 92 |               </tr>
+ 93 |             </thead>
+ 94 |             <tbody>
+ 95 |               {filtered.map((order, idx) => (
+ 96 |                 <motion.tr
+ 97 |                   key={order.id}
+ 98 |                   initial={{ opacity: 0 }}
+ 99 |                   animate={{ opacity: 1 }}
+100 |                   transition={{ delay: idx * 0.04 }}
+101 |                   className="border-b border-border/10 hover:bg-secondary/10 transition-colors"
+102 |                 >
+103 |                   <td className="px-6 py-4 font-mono text-xs font-bold text-primary">{order.id}</td>
+104 |                   <td className="px-6 py-4">
+105 |                     <div className="font-bold">{order.customer}</div>
+106 |                     <div className="text-xs text-muted-foreground">{order.email}</div>
+107 |                   </td>
+108 |                   <td className="px-6 py-4 text-muted-foreground">{order.product}</td>
+109 |                   <td className="px-6 py-4 font-bold">{formatCurrency(order.amount)}</td>
+110 |                   <td className="px-6 py-4">
+111 |                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[order.status]}`}>
+112 |                       {order.status}
+113 |                     </span>
+114 |                   </td>
+115 |                   <td className="px-6 py-4 text-muted-foreground text-xs">{formatDate(order.date)}</td>
+116 |                 </motion.tr>
+117 |               ))}
+118 |             </tbody>
+119 |           </table>
+120 |         </div>
+121 |       </motion.div>
+122 |     </div>
+123 |   );
+124 | }
+125 |
+```
+
+### File: `apps/admin/app/(dashboard)/products/page.tsx`
+
+> 117 lines | 5.9 KB
+
+```tsx
+  1 | "use client";
+  2 | 
+  3 | import React, { useState } from "react";
+  4 | import { motion } from "framer-motion";
+  5 | import { ShoppingBag, Plus, Search, Edit2, Trash2, Eye } from "lucide-react";
+  6 | import { formatCurrency } from "@/lib/utils";
+  7 | 
+  8 | const PRODUCTS = [
+  9 |   { id: 1, name: "AI Content Pack", category: "Digital", price: 49, stock: "∞", status: "Active", sales: 412 },
+ 10 |   { id: 2, name: "React Dashboard Kit", category: "Template", price: 129, stock: "∞", status: "Active", sales: 198 },
+ 11 |   { id: 3, name: "Brand Identity Pack", category: "Design", price: 89, stock: "∞", status: "Active", sales: 87 },
+ 12 |   { id: 4, name: "UI Components Bundle", category: "Template", price: 59, stock: "∞", status: "Active", sales: 321 },
+ 13 |   { id: 5, name: "E-Commerce Starter", category: "Template", price: 199, stock: "∞", status: "Draft", sales: 0 },
+ 14 |   { id: 6, name: "Motion Graphics Pack", category: "Digital", price: 39, stock: "∞", status: "Active", sales: 156 },
+ 15 |   { id: 7, name: "SEO Audit Toolkit", category: "Tool", price: 29, stock: "∞", status: "Active", sales: 204 },
+ 16 | ];
+ 17 | 
+ 18 | const STATUS_STYLE: Record<string, string> = {
+ 19 |   Active: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+ 20 |   Draft: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+ 21 |   Archived: "bg-secondary text-muted-foreground",
+ 22 | };
+ 23 | 
+ 24 | export default function ProductsPage() {
+ 25 |   const [search, setSearch] = useState("");
+ 26 |   const filtered = PRODUCTS.filter((p) =>
+ 27 |     p.name.toLowerCase().includes(search.toLowerCase())
+ 28 |   );
+ 29 | 
+ 30 |   return (
+ 31 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 32 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 33 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 34 |           <ShoppingBag className="size-4" />
+ 35 |           <span>Catalogue</span>
+ 36 |         </div>
+ 37 |         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+ 38 |           <div>
+ 39 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Products</h1>
+ 40 |             <p className="text-muted-foreground font-medium text-sm mt-1">{PRODUCTS.length} products in your catalogue</p>
+ 41 |           </div>
+ 42 |           <button className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100">
+ 43 |             <Plus className="size-4" /> Add Product
+ 44 |           </button>
+ 45 |         </div>
+ 46 |       </motion.div>
+ 47 | 
+ 48 |       {/* Search */}
+ 49 |       <div className="relative mb-6">
+ 50 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+ 51 |         <input
+ 52 |           value={search}
+ 53 |           onChange={(e) => setSearch(e.target.value)}
+ 54 |           placeholder="Search products..."
+ 55 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
+ 56 |         />
+ 57 |       </div>
+ 58 | 
+ 59 |       {/* Table */}
+ 60 |       <motion.div
+ 61 |         initial={{ opacity: 0, y: 20 }}
+ 62 |         animate={{ opacity: 1, y: 0 }}
+ 63 |         transition={{ delay: 0.1 }}
+ 64 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+ 65 |       >
+ 66 |         <div className="overflow-x-auto">
+ 67 |           <table className="w-full text-sm">
+ 68 |             <thead>
+ 69 |               <tr className="border-b border-border/40 bg-secondary/20">
+ 70 |                 {["Product", "Category", "Price", "Sales", "Status", "Actions"].map((h) => (
+ 71 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+ 72 |                     {h}
+ 73 |                   </th>
+ 74 |                 ))}
+ 75 |               </tr>
+ 76 |             </thead>
+ 77 |             <tbody>
+ 78 |               {filtered.map((product, idx) => (
+ 79 |                 <motion.tr
+ 80 |                   key={product.id}
+ 81 |                   initial={{ opacity: 0 }}
+ 82 |                   animate={{ opacity: 1 }}
+ 83 |                   transition={{ delay: idx * 0.04 }}
+ 84 |                   className="border-b border-border/10 hover:bg-secondary/10 transition-colors group"
+ 85 |                 >
+ 86 |                   <td className="px-6 py-4 font-bold">{product.name}</td>
+ 87 |                   <td className="px-6 py-4 text-muted-foreground text-xs font-semibold uppercase tracking-wide">{product.category}</td>
+ 88 |                   <td className="px-6 py-4 font-bold">{formatCurrency(product.price)}</td>
+ 89 |                   <td className="px-6 py-4 font-semibold">{product.sales.toLocaleString()}</td>
+ 90 |                   <td className="px-6 py-4">
+ 91 |                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[product.status]}`}>
+ 92 |                       {product.status}
+ 93 |                     </span>
+ 94 |                   </td>
+ 95 |                   <td className="px-6 py-4">
+ 96 |                     <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+ 97 |                       <button className="p-1.5 rounded-lg hover:bg-secondary/50 text-muted-foreground hover:text-foreground transition-colors">
+ 98 |                         <Eye className="size-3.5" />
+ 99 |                       </button>
+100 |                       <button className="p-1.5 rounded-lg hover:bg-secondary/50 text-muted-foreground hover:text-primary transition-colors">
+101 |                         <Edit2 className="size-3.5" />
+102 |                       </button>
+103 |                       <button className="p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors">
+104 |                         <Trash2 className="size-3.5" />
+105 |                       </button>
+106 |                     </div>
+107 |                   </td>
+108 |                 </motion.tr>
+109 |               ))}
+110 |             </tbody>
+111 |           </table>
+112 |         </div>
+113 |       </motion.div>
+114 |     </div>
+115 |   );
+116 | }
+117 |
 ```
 
 ### File: `apps/admin/app/(dashboard)/users/page.tsx`
 
-> 67 lines | 2.8 KB
+> 124 lines | 5.9 KB
 
 ```tsx
- 1 | "use client";
- 2 | 
- 3 | import React, { useState } from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import { Users, Search } from "lucide-react";
- 6 | 
- 7 | export default function UsersPage() {
- 8 |   const [search, setSearch] = useState("");
- 9 | 
-10 |   return (
-11 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-12 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-13 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-14 |           <Users className="size-4" />
-15 |           <span>Management</span>
-16 |         </div>
-17 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Users</h1>
-18 |         <p className="text-muted-foreground font-medium text-sm mt-1">0 registered users</p>
-19 |       </motion.div>
-20 | 
-21 |       <div className="relative mb-6">
-22 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-23 |         <input
-24 |           value={search}
-25 |           onChange={(e) => setSearch(e.target.value)}
-26 |           placeholder="Search by name or email..."
-27 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
-28 |         />
-29 |       </div>
-30 | 
-31 |       <motion.div
-32 |         initial={{ opacity: 0, y: 20 }}
-33 |         animate={{ opacity: 1, y: 0 }}
-34 |         transition={{ delay: 0.1 }}
-35 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-36 |       >
-37 |         <div className="overflow-x-auto">
-38 |           <table className="w-full text-sm">
-39 |             <thead>
-40 |               <tr className="border-b border-border/40 bg-secondary/20">
-41 |                 {["User", "Role", "Orders", "Joined", "Status", "Actions"].map((h) => (
-42 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-43 |                     {h}
-44 |                   </th>
-45 |                 ))}
-46 |               </tr>
-47 |             </thead>
-48 |             <tbody>
-49 |               <tr>
-50 |                 <td colSpan={6}>
-51 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-52 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-53 |                       <Users className="size-6 text-muted-foreground" />
-54 |                     </div>
-55 |                     <p className="text-sm font-bold text-muted-foreground">No users yet</p>
-56 |                     <p className="text-xs text-muted-foreground/60 mt-1">Users will appear here once they sign up.</p>
-57 |                   </div>
-58 |                 </td>
-59 |               </tr>
-60 |             </tbody>
-61 |           </table>
-62 |         </div>
-63 |       </motion.div>
-64 |     </div>
-65 |   );
-66 | }
-67 |
+  1 | "use client";
+  2 | 
+  3 | import React, { useState } from "react";
+  4 | import { motion } from "framer-motion";
+  5 | import { Users, Search, Shield, ShieldCheck, ShieldOff } from "lucide-react";
+  6 | import { formatDate } from "@/lib/utils";
+  7 | 
+  8 | const USERS = [
+  9 |   { id: 1, name: "Arjun M.", email: "arjun@example.com", role: "Customer", orders: 7, joined: "2025-11-02", status: "Active" },
+ 10 |   { id: 2, name: "Priya S.", email: "priya@example.com", role: "Customer", orders: 3, joined: "2026-01-15", status: "Active" },
+ 11 |   { id: 3, name: "Rik Risk", email: "solorisk.business@gmail.com", role: "Admin", orders: 0, joined: "2025-06-01", status: "Active" },
+ 12 |   { id: 4, name: "Liam T.", email: "liam@example.com", role: "Customer", orders: 12, joined: "2025-09-20", status: "Active" },
+ 13 |   { id: 5, name: "Sara K.", email: "sara@example.com", role: "Customer", orders: 2, joined: "2026-02-10", status: "Suspended" },
+ 14 |   { id: 6, name: "Noah R.", email: "noah@example.com", role: "Customer", orders: 5, joined: "2025-12-05", status: "Active" },
+ 15 |   { id: 7, name: "Mia L.", email: "mia@example.com", role: "Customer", orders: 1, joined: "2026-04-18", status: "Active" },
+ 16 | ];
+ 17 | 
+ 18 | const STATUS_STYLE: Record<string, string> = {
+ 19 |   Active: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+ 20 |   Suspended: "bg-red-500/10 text-red-600 dark:text-red-400",
+ 21 | };
+ 22 | 
+ 23 | const ROLE_ICON: Record<string, typeof Shield> = {
+ 24 |   Admin: ShieldCheck,
+ 25 |   Customer: Shield,
+ 26 | };
+ 27 | 
+ 28 | export default function UsersPage() {
+ 29 |   const [search, setSearch] = useState("");
+ 30 |   const filtered = USERS.filter(
+ 31 |     (u) =>
+ 32 |       u.name.toLowerCase().includes(search.toLowerCase()) ||
+ 33 |       u.email.toLowerCase().includes(search.toLowerCase())
+ 34 |   );
+ 35 | 
+ 36 |   return (
+ 37 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 38 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 39 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 40 |           <Users className="size-4" />
+ 41 |           <span>Management</span>
+ 42 |         </div>
+ 43 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Users</h1>
+ 44 |         <p className="text-muted-foreground font-medium text-sm mt-1">{USERS.length} registered users</p>
+ 45 |       </motion.div>
+ 46 | 
+ 47 |       <div className="relative mb-6">
+ 48 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+ 49 |         <input
+ 50 |           value={search}
+ 51 |           onChange={(e) => setSearch(e.target.value)}
+ 52 |           placeholder="Search by name or email..."
+ 53 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+ 54 |         />
+ 55 |       </div>
+ 56 | 
+ 57 |       <motion.div
+ 58 |         initial={{ opacity: 0, y: 20 }}
+ 59 |         animate={{ opacity: 1, y: 0 }}
+ 60 |         transition={{ delay: 0.1 }}
+ 61 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+ 62 |       >
+ 63 |         <div className="overflow-x-auto">
+ 64 |           <table className="w-full text-sm">
+ 65 |             <thead>
+ 66 |               <tr className="border-b border-border/40 bg-secondary/20">
+ 67 |                 {["User", "Role", "Orders", "Joined", "Status", "Actions"].map((h) => (
+ 68 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+ 69 |                     {h}
+ 70 |                   </th>
+ 71 |                 ))}
+ 72 |               </tr>
+ 73 |             </thead>
+ 74 |             <tbody>
+ 75 |               {filtered.map((user, idx) => {
+ 76 |                 const RoleIcon = ROLE_ICON[user.role] ?? Shield;
+ 77 |                 return (
+ 78 |                   <motion.tr
+ 79 |                     key={user.id}
+ 80 |                     initial={{ opacity: 0 }}
+ 81 |                     animate={{ opacity: 1 }}
+ 82 |                     transition={{ delay: idx * 0.04 }}
+ 83 |                     className="border-b border-border/10 hover:bg-secondary/10 transition-colors group"
+ 84 |                   >
+ 85 |                     <td className="px-6 py-4">
+ 86 |                       <div className="flex items-center gap-3">
+ 87 |                         <div className="size-8 rounded-full bg-primary/10 flex items-center justify-center text-xs font-black text-primary">
+ 88 |                           {user.name.charAt(0)}
+ 89 |                         </div>
+ 90 |                         <div>
+ 91 |                           <div className="font-bold">{user.name}</div>
+ 92 |                           <div className="text-xs text-muted-foreground">{user.email}</div>
+ 93 |                         </div>
+ 94 |                       </div>
+ 95 |                     </td>
+ 96 |                     <td className="px-6 py-4">
+ 97 |                       <div className="flex items-center gap-1.5 text-xs font-bold">
+ 98 |                         <RoleIcon className={`size-3.5 ${user.role === "Admin" ? "text-primary" : "text-muted-foreground"}`} />
+ 99 |                         {user.role}
+100 |                       </div>
+101 |                     </td>
+102 |                     <td className="px-6 py-4 font-semibold">{user.orders}</td>
+103 |                     <td className="px-6 py-4 text-muted-foreground text-xs">{formatDate(user.joined)}</td>
+104 |                     <td className="px-6 py-4">
+105 |                       <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[user.status]}`}>
+106 |                         {user.status}
+107 |                       </span>
+108 |                     </td>
+109 |                     <td className="px-6 py-4">
+110 |                       <button className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive">
+111 |                         <ShieldOff className="size-3.5" />
+112 |                       </button>
+113 |                     </td>
+114 |                   </motion.tr>
+115 |                 );
+116 |               })}
+117 |             </tbody>
+118 |           </table>
+119 |         </div>
+120 |       </motion.div>
+121 |     </div>
+122 |   );
+123 | }
+124 |
 ```
 
 ### File: `apps/admin/app/(dashboard)/layout.tsx`
@@ -732,90 +571,183 @@ solorisk/
 
 ### File: `apps/admin/app/(dashboard)/page.tsx`
 
-> 76 lines | 3.4 KB
+> 169 lines | 6.7 KB
 
 ```tsx
- 1 | "use client";
- 2 | 
- 3 | import React from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import {
- 6 |   DollarSign, ShoppingBag, Users, ShoppingCart, Activity, ArrowUpRight,
- 7 | } from "lucide-react";
- 8 | 
- 9 | const STATS = [
-10 |   { label: "Total Revenue", value: "$0.00", icon: DollarSign, color: "text-emerald-500", bg: "bg-emerald-500/10" },
-11 |   { label: "Total Orders", value: "0", icon: ShoppingCart, color: "text-blue-500", bg: "bg-blue-500/10" },
-12 |   { label: "Active Products", value: "0", icon: ShoppingBag, color: "text-violet-500", bg: "bg-violet-500/10" },
-13 |   { label: "Total Users", value: "0", icon: Users, color: "text-amber-500", bg: "bg-amber-500/10" },
-14 | ];
-15 | 
-16 | export default function OverviewPage() {
-17 |   return (
-18 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-19 |       {/* Header */}
-20 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-21 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-22 |           <Activity className="size-4" />
-23 |           <span>Dashboard</span>
-24 |         </div>
-25 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Overview</h1>
-26 |         <p className="text-muted-foreground font-medium text-sm mt-1">
-27 |           Welcome to Solo Risk Admin. Connect your data to get started.
-28 |         </p>
-29 |       </motion.div>
-30 | 
-31 |       {/* Stats Grid */}
-32 |       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
-33 |         {STATS.map((stat, idx) => (
-34 |           <motion.div
-35 |             key={stat.label}
-36 |             initial={{ opacity: 0, y: 20 }}
-37 |             animate={{ opacity: 1, y: 0 }}
-38 |             transition={{ delay: idx * 0.07 }}
-39 |             className="bg-card border border-border/60 rounded-2xl p-5"
-40 |           >
-41 |             <div className="flex items-start justify-between mb-4">
-42 |               <div className={`size-10 rounded-xl ${stat.bg} flex items-center justify-center`}>
-43 |                 <stat.icon className={`size-5 ${stat.color}`} />
-44 |               </div>
-45 |             </div>
-46 |             <div className="text-2xl font-black tracking-tight mb-1">{stat.value}</div>
-47 |             <div className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{stat.label}</div>
-48 |           </motion.div>
-49 |         ))}
-50 |       </div>
-51 | 
-52 |       {/* Empty Orders */}
-53 |       <motion.div
-54 |         initial={{ opacity: 0, y: 20 }}
-55 |         animate={{ opacity: 1, y: 0 }}
-56 |         transition={{ delay: 0.35 }}
-57 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-58 |       >
-59 |         <div className="flex items-center justify-between px-6 py-4 border-b border-border/40">
-60 |           <h2 className="text-sm font-black uppercase tracking-widest">Recent Orders</h2>
-61 |           <button className="flex items-center gap-1 text-xs font-bold text-primary hover:underline">
-62 |             View All <ArrowUpRight className="size-3" />
-63 |           </button>
-64 |         </div>
-65 |         <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-66 |           <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-67 |             <ShoppingCart className="size-6 text-muted-foreground" />
-68 |           </div>
-69 |           <p className="text-sm font-bold text-muted-foreground">No orders yet</p>
-70 |           <p className="text-xs text-muted-foreground/60 mt-1">Orders will appear here once customers start purchasing.</p>
-71 |         </div>
-72 |       </motion.div>
-73 |     </div>
-74 |   );
-75 | }
-76 |
+  1 | "use client";
+  2 | 
+  3 | import React from "react";
+  4 | import { motion } from "framer-motion";
+  5 | import {
+  6 |   TrendingUp, TrendingDown, DollarSign, ShoppingBag,
+  7 |   Users, ShoppingCart, ArrowUpRight, Activity,
+  8 | } from "lucide-react";
+  9 | import { formatCurrency } from "@/lib/utils";
+ 10 | 
+ 11 | const STATS = [
+ 12 |   {
+ 13 |     label: "Total Revenue",
+ 14 |     value: formatCurrency(48250),
+ 15 |     change: "+12.5%",
+ 16 |     trend: "up",
+ 17 |     icon: DollarSign,
+ 18 |     color: "text-emerald-500",
+ 19 |     bg: "bg-emerald-500/10",
+ 20 |   },
+ 21 |   {
+ 22 |     label: "Total Orders",
+ 23 |     value: "1,284",
+ 24 |     change: "+8.2%",
+ 25 |     trend: "up",
+ 26 |     icon: ShoppingCart,
+ 27 |     color: "text-blue-500",
+ 28 |     bg: "bg-blue-500/10",
+ 29 |   },
+ 30 |   {
+ 31 |     label: "Active Products",
+ 32 |     value: "64",
+ 33 |     change: "+3",
+ 34 |     trend: "up",
+ 35 |     icon: ShoppingBag,
+ 36 |     color: "text-violet-500",
+ 37 |     bg: "bg-violet-500/10",
+ 38 |   },
+ 39 |   {
+ 40 |     label: "Total Users",
+ 41 |     value: "3,921",
+ 42 |     change: "-1.8%",
+ 43 |     trend: "down",
+ 44 |     icon: Users,
+ 45 |     color: "text-amber-500",
+ 46 |     bg: "bg-amber-500/10",
+ 47 |   },
+ 48 | ];
+ 49 | 
+ 50 | const RECENT_ORDERS = [
+ 51 |   { id: "#SR-1024", customer: "Arjun M.", product: "AI Content Pack", amount: formatCurrency(49), status: "Completed", date: "May 9, 2026" },
+ 52 |   { id: "#SR-1023", customer: "Priya S.", product: "React Dashboard Kit", amount: formatCurrency(129), status: "Processing", date: "May 9, 2026" },
+ 53 |   { id: "#SR-1022", customer: "Liam T.", product: "Custom Dev – MVP", amount: formatCurrency(2500), status: "Completed", date: "May 8, 2026" },
+ 54 |   { id: "#SR-1021", customer: "Sara K.", product: "Brand Identity Pack", amount: formatCurrency(89), status: "Refunded", date: "May 8, 2026" },
+ 55 |   { id: "#SR-1020", customer: "Noah R.", product: "UI Components Bundle", amount: formatCurrency(59), status: "Completed", date: "May 7, 2026" },
+ 56 | ];
+ 57 | 
+ 58 | const STATUS_STYLE: Record<string, string> = {
+ 59 |   Completed: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+ 60 |   Processing: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+ 61 |   Refunded: "bg-red-500/10 text-red-600 dark:text-red-400",
+ 62 | };
+ 63 | 
+ 64 | export default function OverviewPage() {
+ 65 |   return (
+ 66 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 67 |       {/* Header */}
+ 68 |       <motion.div
+ 69 |         initial={{ opacity: 0, y: -10 }}
+ 70 |         animate={{ opacity: 1, y: 0 }}
+ 71 |         className="mb-8"
+ 72 |       >
+ 73 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 74 |           <Activity className="size-4" />
+ 75 |           <span>Dashboard</span>
+ 76 |         </div>
+ 77 |         <h1 className="text-3xl font-black tracking-tighter uppercase">
+ 78 |           Overview
+ 79 |         </h1>
+ 80 |         <p className="text-muted-foreground font-medium text-sm mt-1">
+ 81 |           Welcome back. Here&apos;s what&apos;s happening with Solo Risk today.
+ 82 |         </p>
+ 83 |       </motion.div>
+ 84 | 
+ 85 |       {/* Stats Grid */}
+ 86 |       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+ 87 |         {STATS.map((stat, idx) => (
+ 88 |           <motion.div
+ 89 |             key={stat.label}
+ 90 |             initial={{ opacity: 0, y: 20 }}
+ 91 |             animate={{ opacity: 1, y: 0 }}
+ 92 |             transition={{ delay: idx * 0.07 }}
+ 93 |             className="bg-card border border-border/60 rounded-2xl p-5 hover:border-primary/30 hover:shadow-md transition-all duration-300 group"
+ 94 |           >
+ 95 |             <div className="flex items-start justify-between mb-4">
+ 96 |               <div className={`size-10 rounded-xl ${stat.bg} flex items-center justify-center`}>
+ 97 |                 <stat.icon className={`size-5 ${stat.color}`} />
+ 98 |               </div>
+ 99 |               <div className={`flex items-center gap-1 text-xs font-bold px-2 py-1 rounded-full ${
+100 |                 stat.trend === "up"
+101 |                   ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+102 |                   : "bg-red-500/10 text-red-600 dark:text-red-400"
+103 |               }`}>
+104 |                 {stat.trend === "up"
+105 |                   ? <TrendingUp className="size-3" />
+106 |                   : <TrendingDown className="size-3" />
+107 |                 }
+108 |                 {stat.change}
+109 |               </div>
+110 |             </div>
+111 |             <div className="text-2xl font-black tracking-tight mb-1">{stat.value}</div>
+112 |             <div className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{stat.label}</div>
+113 |           </motion.div>
+114 |         ))}
+115 |       </div>
+116 | 
+117 |       {/* Recent Orders Table */}
+118 |       <motion.div
+119 |         initial={{ opacity: 0, y: 20 }}
+120 |         animate={{ opacity: 1, y: 0 }}
+121 |         transition={{ delay: 0.35 }}
+122 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+123 |       >
+124 |         <div className="flex items-center justify-between px-6 py-4 border-b border-border/40">
+125 |           <h2 className="text-sm font-black uppercase tracking-widest">Recent Orders</h2>
+126 |           <button className="flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+127 |             View All <ArrowUpRight className="size-3" />
+128 |           </button>
+129 |         </div>
+130 |         <div className="overflow-x-auto">
+131 |           <table className="w-full text-sm">
+132 |             <thead>
+133 |               <tr className="border-b border-border/20">
+134 |                 {["Order ID", "Customer", "Product", "Amount", "Status", "Date"].map((h) => (
+135 |                   <th key={h} className="text-left px-6 py-3 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+136 |                     {h}
+137 |                   </th>
+138 |                 ))}
+139 |               </tr>
+140 |             </thead>
+141 |             <tbody>
+142 |               {RECENT_ORDERS.map((order, idx) => (
+143 |                 <motion.tr
+144 |                   key={order.id}
+145 |                   initial={{ opacity: 0 }}
+146 |                   animate={{ opacity: 1 }}
+147 |                   transition={{ delay: 0.4 + idx * 0.05 }}
+148 |                   className="border-b border-border/10 hover:bg-secondary/10 transition-colors"
+149 |                 >
+150 |                   <td className="px-6 py-4 font-mono text-xs font-bold text-primary">{order.id}</td>
+151 |                   <td className="px-6 py-4 font-semibold">{order.customer}</td>
+152 |                   <td className="px-6 py-4 text-muted-foreground">{order.product}</td>
+153 |                   <td className="px-6 py-4 font-bold">{order.amount}</td>
+154 |                   <td className="px-6 py-4">
+155 |                     <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${STATUS_STYLE[order.status]}`}>
+156 |                       {order.status}
+157 |                     </span>
+158 |                   </td>
+159 |                   <td className="px-6 py-4 text-muted-foreground text-xs">{order.date}</td>
+160 |                 </motion.tr>
+161 |               ))}
+162 |             </tbody>
+163 |           </table>
+164 |         </div>
+165 |       </motion.div>
+166 |     </div>
+167 |   );
+168 | }
+169 |
 ```
 
 ### File: `apps/admin/app/globals.css`
 
-> 135 lines | 4.7 KB
+> 103 lines | 3.7 KB
 
 ```css
   1 | @import "tailwindcss";
@@ -823,177 +755,138 @@ solorisk/
   3 | 
   4 | @custom-variant dark (&:is(.dark *));
   5 | 
-  6 | @theme inline {
-  7 |     --font-heading: var(--font-sans);
-  8 |     --font-sans: var(--font-sans);
-  9 |     --color-sidebar-ring: var(--sidebar-ring);
- 10 |     --color-sidebar-border: var(--sidebar-border);
- 11 |     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
- 12 |     --color-sidebar-accent: var(--sidebar-accent);
- 13 |     --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
- 14 |     --color-sidebar-primary: var(--sidebar-primary);
- 15 |     --color-sidebar-foreground: var(--sidebar-foreground);
- 16 |     --color-sidebar: var(--sidebar);
- 17 |     --color-chart-5: var(--chart-5);
- 18 |     --color-chart-4: var(--chart-4);
- 19 |     --color-chart-3: var(--chart-3);
- 20 |     --color-chart-2: var(--chart-2);
- 21 |     --color-chart-1: var(--chart-1);
- 22 |     --color-ring: var(--ring);
- 23 |     --color-input: var(--input);
- 24 |     --color-border: var(--border);
- 25 |     --color-destructive: var(--destructive);
- 26 |     --color-accent-foreground: var(--accent-foreground);
- 27 |     --color-accent: var(--accent);
- 28 |     --color-muted-foreground: var(--muted-foreground);
- 29 |     --color-muted: var(--muted);
- 30 |     --color-secondary-foreground: var(--secondary-foreground);
- 31 |     --color-secondary: var(--secondary);
- 32 |     --color-primary-foreground: var(--primary-foreground);
- 33 |     --color-primary: var(--primary);
- 34 |     --color-popover-foreground: var(--popover-foreground);
- 35 |     --color-popover: var(--popover);
- 36 |     --color-card-foreground: var(--card-foreground);
- 37 |     --color-card: var(--card);
- 38 |     --color-foreground: var(--foreground);
- 39 |     --color-background: var(--background);
- 40 |     --radius-sm: calc(var(--radius) * 0.6);
- 41 |     --radius-md: calc(var(--radius) * 0.8);
- 42 |     --radius-lg: var(--radius);
- 43 |     --radius-xl: calc(var(--radius) * 1.4);
- 44 |     --radius-2xl: calc(var(--radius) * 1.8);
- 45 |     --radius-3xl: calc(var(--radius) * 2.2);
- 46 |     --radius-4xl: calc(var(--radius) * 2.6);
- 47 | }
- 48 | 
- 49 | :root {
- 50 |     --background: oklch(1 0 0);
- 51 |     --foreground: oklch(0.145 0 0);
- 52 |     --card: oklch(1 0 0);
- 53 |     --card-foreground: oklch(0.145 0 0);
- 54 |     --popover: oklch(1 0 0);
- 55 |     --popover-foreground: oklch(0.145 0 0);
- 56 |     --primary: oklch(0.205 0 0);
- 57 |     --primary-foreground: oklch(0.985 0 0);
- 58 |     --secondary: oklch(0.97 0 0);
- 59 |     --secondary-foreground: oklch(0.205 0 0);
- 60 |     --muted: oklch(0.97 0 0);
- 61 |     --muted-foreground: oklch(0.556 0 0);
- 62 |     --accent: oklch(0.97 0 0);
- 63 |     --accent-foreground: oklch(0.205 0 0);
- 64 |     --destructive: oklch(0.577 0.245 27.325);
- 65 |     --border: oklch(0.922 0 0);
- 66 |     --input: oklch(0.922 0 0);
- 67 |     --ring: oklch(0.708 0 0);
- 68 |     --chart-1: oklch(0.87 0 0);
- 69 |     --chart-2: oklch(0.556 0 0);
- 70 |     --chart-3: oklch(0.439 0 0);
- 71 |     --chart-4: oklch(0.371 0 0);
- 72 |     --chart-5: oklch(0.269 0 0);
- 73 |     --radius: 0.625rem;
- 74 |     --sidebar: oklch(0.985 0 0);
- 75 |     --sidebar-foreground: oklch(0.145 0 0);
- 76 |     --sidebar-primary: oklch(0.205 0 0);
- 77 |     --sidebar-primary-foreground: oklch(0.985 0 0);
- 78 |     --sidebar-accent: oklch(0.97 0 0);
- 79 |     --sidebar-accent-foreground: oklch(0.205 0 0);
- 80 |     --sidebar-border: oklch(0.922 0 0);
- 81 |     --sidebar-ring: oklch(0.708 0 0);
- 82 | }
- 83 | 
- 84 | .dark {
- 85 |     --background: oklch(0.145 0 0);
- 86 |     --foreground: oklch(0.985 0 0);
- 87 |     --card: oklch(0.205 0 0);
- 88 |     --card-foreground: oklch(0.985 0 0);
- 89 |     --popover: oklch(0.205 0 0);
- 90 |     --popover-foreground: oklch(0.985 0 0);
- 91 |     --primary: oklch(0.922 0 0);
- 92 |     --primary-foreground: oklch(0.205 0 0);
- 93 |     --secondary: oklch(0.269 0 0);
- 94 |     --secondary-foreground: oklch(0.985 0 0);
- 95 |     --muted: oklch(0.269 0 0);
- 96 |     --muted-foreground: oklch(0.708 0 0);
- 97 |     --accent: oklch(0.269 0 0);
- 98 |     --accent-foreground: oklch(0.985 0 0);
- 99 |     --destructive: oklch(0.704 0.191 22.216);
-100 |     --border: oklch(1 0 0 / 10%);
-101 |     --input: oklch(1 0 0 / 15%);
-102 |     --ring: oklch(0.556 0 0);
-103 |     --chart-1: oklch(0.87 0 0);
-104 |     --chart-2: oklch(0.556 0 0);
-105 |     --chart-3: oklch(0.439 0 0);
-106 |     --chart-4: oklch(0.371 0 0);
-107 |     --chart-5: oklch(0.269 0 0);
-108 |     --sidebar: oklch(0.205 0 0);
-109 |     --sidebar-foreground: oklch(0.985 0 0);
-110 |     --sidebar-primary: oklch(0.488 0.243 264.376);
-111 |     --sidebar-primary-foreground: oklch(0.985 0 0);
-112 |     --sidebar-accent: oklch(0.269 0 0);
-113 |     --sidebar-accent-foreground: oklch(0.985 0 0);
-114 |     --sidebar-border: oklch(1 0 0 / 10%);
-115 |     --sidebar-ring: oklch(0.556 0 0);
-116 | }
-117 | 
-118 | @layer base {
-119 |   * {
-120 |     @apply border-border outline-ring/50;
-121 |   }
-122 |   body {
-123 |     @apply bg-background text-foreground;
-124 |   }
-125 |   html {
-126 |     @apply font-sans;
-127 |   }
-128 | }
-129 | 
-130 | /* Scrollbar */
-131 | ::-webkit-scrollbar { width: 6px; height: 6px; }
-132 | ::-webkit-scrollbar-track { background: transparent; }
-133 | ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
-134 | ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
-135 |
+  6 | :root {
+  7 |   --radius: 0.75rem;
+  8 |   --background: oklch(0.985 0 0);
+  9 |   --foreground: oklch(0.141 0.005 285.823);
+ 10 |   --card: oklch(1 0 0);
+ 11 |   --card-foreground: oklch(0.141 0.005 285.823);
+ 12 |   --popover: oklch(1 0 0);
+ 13 |   --popover-foreground: oklch(0.141 0.005 285.823);
+ 14 |   --primary: oklch(0.546 0.245 262.881);
+ 15 |   --primary-foreground: oklch(0.985 0.002 247.858);
+ 16 |   --secondary: oklch(0.967 0.001 286.375);
+ 17 |   --secondary-foreground: oklch(0.21 0.006 285.885);
+ 18 |   --muted: oklch(0.967 0.001 286.375);
+ 19 |   --muted-foreground: oklch(0.552 0.014 285.938);
+ 20 |   --accent: oklch(0.967 0.001 286.375);
+ 21 |   --accent-foreground: oklch(0.21 0.006 285.885);
+ 22 |   --destructive: oklch(0.577 0.245 27.325);
+ 23 |   --border: oklch(0.92 0.004 286.32);
+ 24 |   --input: oklch(0.92 0.004 286.32);
+ 25 |   --ring: oklch(0.546 0.245 262.881);
+ 26 |   --sidebar: oklch(0.97 0.003 264.542);
+ 27 |   --sidebar-foreground: oklch(0.141 0.005 285.823);
+ 28 |   --sidebar-primary: oklch(0.546 0.245 262.881);
+ 29 |   --sidebar-border: oklch(0.92 0.004 286.32);
+ 30 | }
+ 31 | 
+ 32 | .dark {
+ 33 |   --background: oklch(0.141 0.005 285.823);
+ 34 |   --foreground: oklch(0.985 0 0);
+ 35 |   --card: oklch(0.168 0.007 285.823);
+ 36 |   --card-foreground: oklch(0.985 0 0);
+ 37 |   --popover: oklch(0.168 0.007 285.823);
+ 38 |   --popover-foreground: oklch(0.985 0 0);
+ 39 |   --primary: oklch(0.623 0.214 259.815);
+ 40 |   --primary-foreground: oklch(0.985 0.002 247.858);
+ 41 |   --secondary: oklch(0.209 0.007 285.885);
+ 42 |   --secondary-foreground: oklch(0.985 0 0);
+ 43 |   --muted: oklch(0.209 0.007 285.885);
+ 44 |   --muted-foreground: oklch(0.711 0.012 285.938);
+ 45 |   --accent: oklch(0.209 0.007 285.885);
+ 46 |   --accent-foreground: oklch(0.985 0 0);
+ 47 |   --destructive: oklch(0.704 0.191 22.216);
+ 48 |   --border: oklch(0.25 0.007 285.885);
+ 49 |   --input: oklch(0.25 0.007 285.885);
+ 50 |   --ring: oklch(0.623 0.214 259.815);
+ 51 |   --sidebar: oklch(0.168 0.007 285.823);
+ 52 |   --sidebar-foreground: oklch(0.985 0 0);
+ 53 |   --sidebar-primary: oklch(0.623 0.214 259.815);
+ 54 |   --sidebar-border: oklch(0.25 0.007 285.885);
+ 55 | }
+ 56 | 
+ 57 | @theme inline {
+ 58 |   --color-background: var(--background);
+ 59 |   --color-foreground: var(--foreground);
+ 60 |   --color-card: var(--card);
+ 61 |   --color-card-foreground: var(--card-foreground);
+ 62 |   --color-popover: var(--popover);
+ 63 |   --color-popover-foreground: var(--popover-foreground);
+ 64 |   --color-primary: var(--primary);
+ 65 |   --color-primary-foreground: var(--primary-foreground);
+ 66 |   --color-secondary: var(--secondary);
+ 67 |   --color-secondary-foreground: var(--secondary-foreground);
+ 68 |   --color-muted: var(--muted);
+ 69 |   --color-muted-foreground: var(--muted-foreground);
+ 70 |   --color-accent: var(--accent);
+ 71 |   --color-accent-foreground: var(--accent-foreground);
+ 72 |   --color-destructive: var(--destructive);
+ 73 |   --color-border: var(--border);
+ 74 |   --color-input: var(--input);
+ 75 |   --color-ring: var(--ring);
+ 76 |   --color-sidebar: var(--sidebar);
+ 77 |   --color-sidebar-foreground: var(--sidebar-foreground);
+ 78 |   --color-sidebar-primary: var(--sidebar-primary);
+ 79 |   --color-sidebar-border: var(--sidebar-border);
+ 80 |   --radius-sm: calc(var(--radius) - 4px);
+ 81 |   --radius-md: calc(var(--radius) - 2px);
+ 82 |   --radius-lg: var(--radius);
+ 83 |   --radius-xl: calc(var(--radius) + 4px);
+ 84 | }
+ 85 | 
+ 86 | * {
+ 87 |   border-color: var(--border);
+ 88 | }
+ 89 | 
+ 90 | body {
+ 91 |   background-color: var(--background);
+ 92 |   color: var(--foreground);
+ 93 |   font-family: system-ui, -apple-system, sans-serif;
+ 94 |   -webkit-font-smoothing: antialiased;
+ 95 |   -moz-osx-font-smoothing: grayscale;
+ 96 | }
+ 97 | 
+ 98 | /* Scrollbar */
+ 99 | ::-webkit-scrollbar { width: 6px; height: 6px; }
+100 | ::-webkit-scrollbar-track { background: transparent; }
+101 | ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+102 | ::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+103 |
 ```
 
 ### File: `apps/admin/app/layout.tsx`
 
-> 29 lines | 0.8 KB
+> 22 lines | 0.5 KB
 
 ```tsx
  1 | import type { Metadata } from "next";
  2 | import "./globals.css";
- 3 | import { Geist } from "next/font/google";
- 4 | import { cn } from "@/lib/utils";
- 5 | import { ThemeProvider } from "@/components/theme-provider";
- 6 | 
- 7 | const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+ 3 | 
+ 4 | export const metadata: Metadata = {
+ 5 |   title: "Solo Risk Admin",
+ 6 |   description: "Solo Risk Admin Dashboard",
+ 7 | };
  8 | 
- 9 | export const metadata: Metadata = {
-10 |   title: "Solo Risk Admin",
-11 |   description: "Solo Risk Admin Dashboard",
-12 | };
-13 | 
-14 | export default function RootLayout({
-15 |   children,
-16 | }: {
-17 |   children: React.ReactNode;
-18 | }) {
-19 |   return (
-20 |     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
-21 |       <body suppressHydrationWarning className="antialiased">
-22 |         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-23 |           {children}
-24 |         </ThemeProvider>
-25 |       </body>
-26 |     </html>
-27 |   );
-28 | }
-29 |
+ 9 | export default function RootLayout({
+10 |   children,
+11 | }: {
+12 |   children: React.ReactNode;
+13 | }) {
+14 |   return (
+15 |     <html lang="en" suppressHydrationWarning>
+16 |       <body suppressHydrationWarning className="antialiased bg-background text-foreground">
+17 |         {children}
+18 |       </body>
+19 |     </html>
+20 |   );
+21 | }
+22 |
 ```
 
 ### File: `apps/admin/components/sidebar.tsx`
 
-> 161 lines | 6.1 KB
+> 154 lines | 5.7 KB
 
 ```tsx
   1 | "use client";
@@ -1016,219 +909,140 @@ solorisk/
  18 | } from "lucide-react";
  19 | import { cn } from "@/lib/utils";
  20 | import { motion, AnimatePresence } from "motion/react";
- 21 | import { ThemeToggle } from "@/components/theme-toggle";
- 22 | 
- 23 | const NAV_ITEMS = [
- 24 |   { label: "Overview", href: "/", icon: LayoutDashboard },
- 25 |   { label: "Products", href: "/products", icon: ShoppingBag },
- 26 |   { label: "Orders", href: "/orders", icon: ShoppingCart },
- 27 |   { label: "Users", href: "/users", icon: Users },
- 28 |   { label: "Analytics", href: "/analytics", icon: BarChart3 },
- 29 |   { label: "Settings", href: "/settings", icon: Settings },
- 30 | ];
- 31 | 
- 32 | export function AdminSidebar() {
- 33 |   const pathname = usePathname();
- 34 |   const [collapsed, setCollapsed] = useState(false);
- 35 |   const [mobileOpen, setMobileOpen] = useState(false);
- 36 | 
- 37 |   const SidebarContent = () => (
- 38 |     <div className="flex flex-col h-full">
- 39 |       {/* Logo */}
- 40 |       <div className={cn(
- 41 |         "flex items-center gap-3 px-6 py-6 border-b border-sidebar-border",
- 42 |         collapsed && "px-4 justify-center"
- 43 |       )}>
- 44 |         <div className="size-8 rounded-xl bg-primary flex items-center justify-center shrink-0">
- 45 |           <Zap className="size-4 text-primary-foreground" />
- 46 |         </div>
- 47 |         {!collapsed && (
- 48 |           <div>
- 49 |             <div className="text-sm font-black tracking-tighter uppercase text-sidebar-foreground">Solo Risk</div>
- 50 |             <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Admin</div>
- 51 |           </div>
- 52 |         )}
- 53 |       </div>
- 54 | 
- 55 |       {/* Nav */}
- 56 |       <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
- 57 |         {NAV_ITEMS.map((item) => {
- 58 |           const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
- 59 |           return (
- 60 |             <Link
- 61 |               key={item.href}
- 62 |               href={item.href}
- 63 |               onClick={() => setMobileOpen(false)}
- 64 |               className={cn(
- 65 |                 "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 group relative",
- 66 |                 isActive
- 67 |                   ? "bg-primary text-primary-foreground shadow-lg shadow-primary/10"
- 68 |                   : "text-sidebar-foreground hover:bg-secondary/50 hover:text-foreground"
- 69 |               )}
- 70 |             >
- 71 |               <item.icon className={cn("size-4 shrink-0", collapsed && "size-5")} />
- 72 |               {!collapsed && <span className="flex-1">{item.label}</span>}
- 73 |               {!collapsed && isActive && <ChevronRight className="size-3 opacity-70" />}
- 74 |               {collapsed && (
- 75 |                 <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
- 76 |                   {item.label}
- 77 |                 </div>
- 78 |               )}
- 79 |             </Link>
- 80 |           );
- 81 |         })}
- 82 |       </nav>
- 83 | 
- 84 |       {/* Bottom */}
- 85 |       <div className={cn("px-3 pb-6 space-y-1 border-t border-sidebar-border pt-4")}>
- 86 |         {/* Theme Toggle */}
- 87 |         <ThemeToggle collapsed={collapsed} />
- 88 | 
- 89 |         {/* Collapse toggle (desktop only) */}
- 90 |         <button
- 91 |           onClick={() => setCollapsed(!collapsed)}
- 92 |           className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full relative group"
- 93 |         >
- 94 |           <Menu className="size-4 shrink-0" />
- 95 |           {!collapsed && <span>Collapse</span>}
- 96 |           {collapsed && (
- 97 |             <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
- 98 |               Expand
- 99 |             </div>
-100 |           )}
-101 |         </button>
-102 | 
-103 |         <button className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all w-full">
-104 |           <LogOut className="size-4 shrink-0" />
-105 |           {!collapsed && <span>Sign Out</span>}
-106 |         </button>
-107 |       </div>
-108 |     </div>
-109 |   );
-110 | 
-111 |   return (
-112 |     <>
-113 |       {/* Desktop Sidebar */}
-114 |       <aside className={cn(
-115 |         "hidden md:flex flex-col h-screen sticky top-0 bg-sidebar border-r border-sidebar-border transition-all duration-300 shrink-0",
-116 |         collapsed ? "w-16" : "w-60"
-117 |       )}>
-118 |         <SidebarContent />
-119 |       </aside>
-120 | 
-121 |       {/* Mobile Toggle */}
-122 |       <button
-123 |         onClick={() => setMobileOpen(true)}
-124 |         className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-xl bg-background border border-border shadow-md"
-125 |       >
-126 |         <Menu className="size-5" />
-127 |       </button>
-128 | 
-129 |       {/* Mobile Sidebar */}
-130 |       <AnimatePresence>
-131 |         {mobileOpen && (
-132 |           <>
-133 |             <motion.div
-134 |               initial={{ opacity: 0 }}
-135 |               animate={{ opacity: 1 }}
-136 |               exit={{ opacity: 0 }}
-137 |               onClick={() => setMobileOpen(false)}
-138 |               className="md:hidden fixed inset-0 bg-black/50 z-40"
-139 |             />
-140 |             <motion.aside
-141 |               initial={{ x: -280 }}
-142 |               animate={{ x: 0 }}
-143 |               exit={{ x: -280 }}
-144 |               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-145 |               className="md:hidden fixed left-0 top-0 h-full w-72 bg-sidebar border-r border-sidebar-border z-50"
-146 |             >
-147 |               <button
-148 |                 onClick={() => setMobileOpen(false)}
-149 |                 className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-secondary/50 transition-colors"
-150 |               >
-151 |                 <X className="size-4" />
-152 |               </button>
-153 |               <SidebarContent />
-154 |             </motion.aside>
-155 |           </>
-156 |         )}
-157 |       </AnimatePresence>
-158 |     </>
-159 |   );
-160 | }
-161 |
-```
-
-### File: `apps/admin/components/theme-provider.tsx`
-
-> 12 lines | 0.3 KB
-
-```tsx
- 1 | 'use client';
- 2 | 
- 3 | import * as React from 'react';
- 4 | import { ThemeProvider as NextThemesProvider } from 'next-themes';
- 5 | 
- 6 | export function ThemeProvider({
- 7 |   children,
- 8 |   ...props
- 9 | }: React.ComponentProps<typeof NextThemesProvider>) {
-10 |   return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
-11 | }
-12 |
-```
-
-### File: `apps/admin/components/theme-toggle.tsx`
-
-> 46 lines | 1.7 KB
-
-```tsx
- 1 | 'use client';
- 2 | 
- 3 | import * as React from 'react';
- 4 | import { useTheme } from 'next-themes';
- 5 | import { Sun, Moon } from 'lucide-react';
- 6 | import { motion, AnimatePresence } from 'framer-motion';
- 7 | 
- 8 | export function ThemeToggle({ collapsed = false }: { collapsed?: boolean }) {
- 9 |   const { theme, setTheme } = useTheme();
-10 |   const [mounted, setMounted] = React.useState(false);
-11 | 
-12 |   React.useEffect(() => setMounted(true), []);
-13 |   if (!mounted) return null;
-14 | 
-15 |   const isDark = theme === 'dark';
-16 | 
-17 |   return (
-18 |     <button
-19 |       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-20 |       aria-label="Toggle theme"
-21 |       className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full relative group"
-22 |     >
-23 |       <AnimatePresence mode="wait" initial={false}>
-24 |         <motion.span
-25 |           key={isDark ? 'moon' : 'sun'}
-26 |           initial={{ rotate: -90, opacity: 0 }}
-27 |           animate={{ rotate: 0, opacity: 1 }}
-28 |           exit={{ rotate: 90, opacity: 0 }}
-29 |           transition={{ duration: 0.2 }}
-30 |           className="shrink-0"
-31 |         >
-32 |           {isDark ? <Moon className="size-4" /> : <Sun className="size-4" />}
-33 |         </motion.span>
-34 |       </AnimatePresence>
-35 |       {!collapsed && (
-36 |         <span>{isDark ? 'Dark Mode' : 'Light Mode'}</span>
-37 |       )}
-38 |       {collapsed && (
-39 |         <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
-40 |           Toggle Theme
-41 |         </div>
-42 |       )}
-43 |     </button>
-44 |   );
-45 | }
-46 |
+ 21 | 
+ 22 | const NAV_ITEMS = [
+ 23 |   { label: "Overview", href: "/", icon: LayoutDashboard },
+ 24 |   { label: "Products", href: "/products", icon: ShoppingBag },
+ 25 |   { label: "Orders", href: "/orders", icon: ShoppingCart },
+ 26 |   { label: "Users", href: "/users", icon: Users },
+ 27 |   { label: "Analytics", href: "/analytics", icon: BarChart3 },
+ 28 |   { label: "Settings", href: "/settings", icon: Settings },
+ 29 | ];
+ 30 | 
+ 31 | export function AdminSidebar() {
+ 32 |   const pathname = usePathname();
+ 33 |   const [collapsed, setCollapsed] = useState(false);
+ 34 |   const [mobileOpen, setMobileOpen] = useState(false);
+ 35 | 
+ 36 |   const SidebarContent = () => (
+ 37 |     <div className="flex flex-col h-full">
+ 38 |       {/* Logo */}
+ 39 |       <div className={cn(
+ 40 |         "flex items-center gap-3 px-6 py-6 border-b border-sidebar-border",
+ 41 |         collapsed && "px-4 justify-center"
+ 42 |       )}>
+ 43 |         <div className="size-8 rounded-xl bg-primary flex items-center justify-center shrink-0">
+ 44 |           <Zap className="size-4 text-primary-foreground" />
+ 45 |         </div>
+ 46 |         {!collapsed && (
+ 47 |           <div>
+ 48 |             <div className="text-sm font-black tracking-tighter uppercase text-sidebar-foreground">Solo Risk</div>
+ 49 |             <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Admin</div>
+ 50 |           </div>
+ 51 |         )}
+ 52 |       </div>
+ 53 | 
+ 54 |       {/* Nav */}
+ 55 |       <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
+ 56 |         {NAV_ITEMS.map((item) => {
+ 57 |           const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
+ 58 |           return (
+ 59 |             <Link
+ 60 |               key={item.href}
+ 61 |               href={item.href}
+ 62 |               onClick={() => setMobileOpen(false)}
+ 63 |               className={cn(
+ 64 |                 "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 group relative",
+ 65 |                 isActive
+ 66 |                   ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+ 67 |                   : "text-sidebar-foreground hover:bg-secondary/50 hover:text-foreground"
+ 68 |               )}
+ 69 |             >
+ 70 |               <item.icon className={cn("size-4 shrink-0", collapsed && "size-5")} />
+ 71 |               {!collapsed && (
+ 72 |                 <span className="flex-1">{item.label}</span>
+ 73 |               )}
+ 74 |               {!collapsed && isActive && (
+ 75 |                 <ChevronRight className="size-3 opacity-70" />
+ 76 |               )}
+ 77 |               {collapsed && (
+ 78 |                 <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+ 79 |                   {item.label}
+ 80 |                 </div>
+ 81 |               )}
+ 82 |             </Link>
+ 83 |           );
+ 84 |         })}
+ 85 |       </nav>
+ 86 | 
+ 87 |       {/* Bottom */}
+ 88 |       <div className={cn("px-3 pb-6 space-y-1 border-t border-sidebar-border pt-4", collapsed && "px-3")}>
+ 89 |         <button
+ 90 |           onClick={() => setCollapsed(!collapsed)}
+ 91 |           className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full"
+ 92 |         >
+ 93 |           <Menu className="size-4 shrink-0" />
+ 94 |           {!collapsed && <span>Collapse</span>}
+ 95 |         </button>
+ 96 |         <button className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all w-full">
+ 97 |           <LogOut className="size-4 shrink-0" />
+ 98 |           {!collapsed && <span>Sign Out</span>}
+ 99 |         </button>
+100 |       </div>
+101 |     </div>
+102 |   );
+103 | 
+104 |   return (
+105 |     <>
+106 |       {/* Desktop Sidebar */}
+107 |       <aside className={cn(
+108 |         "hidden md:flex flex-col h-screen sticky top-0 bg-sidebar border-r border-sidebar-border transition-all duration-300 shrink-0",
+109 |         collapsed ? "w-16" : "w-60"
+110 |       )}>
+111 |         <SidebarContent />
+112 |       </aside>
+113 | 
+114 |       {/* Mobile Toggle */}
+115 |       <button
+116 |         onClick={() => setMobileOpen(true)}
+117 |         className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-xl bg-background border border-border shadow-md"
+118 |       >
+119 |         <Menu className="size-5" />
+120 |       </button>
+121 | 
+122 |       {/* Mobile Sidebar */}
+123 |       <AnimatePresence>
+124 |         {mobileOpen && (
+125 |           <>
+126 |             <motion.div
+127 |               initial={{ opacity: 0 }}
+128 |               animate={{ opacity: 1 }}
+129 |               exit={{ opacity: 0 }}
+130 |               onClick={() => setMobileOpen(false)}
+131 |               className="md:hidden fixed inset-0 bg-black/50 z-40"
+132 |             />
+133 |             <motion.aside
+134 |               initial={{ x: -280 }}
+135 |               animate={{ x: 0 }}
+136 |               exit={{ x: -280 }}
+137 |               transition={{ type: "spring", damping: 30, stiffness: 300 }}
+138 |               className="md:hidden fixed left-0 top-0 h-full w-72 bg-sidebar border-r border-sidebar-border z-50"
+139 |             >
+140 |               <button
+141 |                 onClick={() => setMobileOpen(false)}
+142 |                 className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-secondary/50 transition-colors"
+143 |               >
+144 |                 <X className="size-4" />
+145 |               </button>
+146 |               <SidebarContent />
+147 |             </motion.aside>
+148 |           </>
+149 |         )}
+150 |       </AnimatePresence>
+151 |     </>
+152 |   );
+153 | }
+154 |
 ```
 
 ### File: `apps/admin/lib/utils.ts`
@@ -1271,7 +1085,7 @@ solorisk/
 
 ### File: `apps/admin/next.config.ts`
 
-> 16 lines | 0.4 KB
+> 14 lines | 0.3 KB
 
 ```typescript
  1 | import type { NextConfig } from "next";
@@ -1282,14 +1096,12 @@ solorisk/
  6 |     remotePatterns: [
  7 |       { hostname: "images.unsplash.com" },
  8 |       { hostname: "via.placeholder.com" },
- 9 |       { hostname: "lh3.googleusercontent.com" },
-10 |       { hostname: "cvvwgxioeubakkilbkhp.supabase.co" },
-11 |     ],
-12 |   },
-13 | };
-14 | 
-15 | export default nextConfig;
-16 |
+ 9 |     ],
+10 |   },
+11 | };
+12 | 
+13 | export default nextConfig;
+14 |
 ```
 
 ### File: `apps/admin/package.json`
@@ -1319,7 +1131,7 @@ solorisk/
 20 |     "framer-motion": "^12.38.0",
 21 |     "lucide-react": "^1.14.0",
 22 |     "motion": "^12.23.24",
-23 |     "next": "^16.2.6",
+23 |     "next": "^16.2.5",
 24 |     "next-themes": "^0.4.6",
 25 |     "react": "^19.2.1",
 26 |     "react-dom": "^19.2.1",
@@ -1346,7 +1158,7 @@ solorisk/
 
 ### File: `apps/admin/tsconfig.json`
 
-> 26 lines | 0.6 KB
+> 18 lines | 0.3 KB
 
 ```json
  1 | {
@@ -1356,25 +1168,17 @@ solorisk/
  5 |     "paths": {
  6 |       "@/*": ["./*"]
  7 |     },
- 8 |     "plugins": [{ "name": "next" }],
- 9 |     "jsx": "preserve",
-10 |     "target": "ES2017",
-11 |     "lib": ["dom", "dom.iterable", "esnext"],
-12 |     "module": "esnext",
-13 |     "moduleResolution": "bundler",
-14 |     "strict": true,
-15 |     "skipLibCheck": true,
-16 |     "noEmit": true,
-17 |     "incremental": true
-18 |   },
-19 |   "include": [
-20 |     "**/*.ts",
-21 |     "**/*.tsx",
-22 |     ".next/types/**/*.ts"
-23 |   ],
-24 |   "exclude": ["node_modules"]
-25 | }
-26 |
+ 8 |     "plugins": [{ "name": "next" }]
+ 9 |   },
+10 |   "include": [
+11 |     "next-env.d.ts",
+12 |     "**/*.ts",
+13 |     "**/*.tsx",
+14 |     ".next/types/**/*.ts"
+15 |   ],
+16 |   "exclude": ["node_modules"]
+17 | }
+18 |
 ```
 
 ### File: `apps/web/app/about/page.tsx`
@@ -1563,196 +1367,6 @@ solorisk/
 126 |   );
 127 | }
 128 |
-```
-
-### File: `apps/web/app/auth/callback/route.ts`
-
-> 31 lines | 1.2 KB
-
-```typescript
- 1 | import { NextResponse } from 'next/server'
- 2 | // The client you created in Step 1
- 3 | import { createClient } from '@/lib/supabase/server'
- 4 | 
- 5 | export async function GET(request: Request) {
- 6 |   const { searchParams, origin } = new URL(request.url)
- 7 |   const code = searchParams.get('code')
- 8 |   // if "next" is in search params, use it as the redirection URL
- 9 |   const next = searchParams.get('next') ?? '/'
-10 | 
-11 |   if (code) {
-12 |     const supabase = await createClient()
-13 |     const { error } = await supabase.auth.exchangeCodeForSession(code)
-14 |     if (!error) {
-15 |       const forwardedHost = request.headers.get('x-forwarded-host') // confirmation_url is processed server-side
-16 |       const isLocalEnv = process.env.NODE_ENV === 'development'
-17 |       if (isLocalEnv) {
-18 |         // we can be sure that origin is http://localhost:3000
-19 |         return NextResponse.redirect(`${origin}${next}`)
-20 |       } else if (forwardedHost) {
-21 |         return NextResponse.redirect(`https://${forwardedHost}${next}`)
-22 |       } else {
-23 |         return NextResponse.redirect(`${origin}${next}`)
-24 |       }
-25 |     }
-26 |   }
-27 | 
-28 |   // return the user to an error page with instructions
-29 |   return NextResponse.redirect(`${origin}/login?error=Could not authenticate user`)
-30 | }
-31 |
-```
-
-### File: `apps/web/app/auth/reset-password/page.tsx`
-
-> 145 lines | 6.0 KB
-
-```tsx
-  1 | "use client";
-  2 | 
-  3 | import React, { useState } from "react";
-  4 | import { motion } from "framer-motion";
-  5 | import { FiLock, FiArrowRight } from "react-icons/fi";
-  6 | import { Button } from "@/components/ui/button";
-  7 | import { Input } from "@/components/ui/input";
-  8 | import { Label } from "@/components/ui/label";
-  9 | import { useForm } from "react-hook-form";
- 10 | import { zodResolver } from "@hookform/resolvers/zod";
- 11 | import * as z from "zod";
- 12 | import { cn } from "@/lib/utils";
- 13 | import { createClient } from "@/lib/supabase/client";
- 14 | import { useRouter } from "next/navigation";
- 15 | import Link from "next/link";
- 16 | 
- 17 | const resetSchema = z.object({
- 18 |   password: z.string().min(8, "Password must be at least 8 characters"),
- 19 |   confirmPassword: z.string(),
- 20 | }).refine((data) => data.password === data.confirmPassword, {
- 21 |   message: "Passwords don't match",
- 22 |   path: ["confirmPassword"],
- 23 | });
- 24 | 
- 25 | type ResetFormValues = z.infer<typeof resetSchema>;
- 26 | 
- 27 | export default function ResetPasswordPage() {
- 28 |   const [isLoading, setIsLoading] = useState(false);
- 29 |   const [error, setError] = useState<string | null>(null);
- 30 |   const [message, setMessage] = useState<string | null>(null);
- 31 |   const router = useRouter();
- 32 |   const supabase = createClient();
- 33 | 
- 34 |   const form = useForm<ResetFormValues>({
- 35 |     resolver: zodResolver(resetSchema),
- 36 |   });
- 37 | 
- 38 |   const onSubmit = async (data: ResetFormValues) => {
- 39 |     setIsLoading(true);
- 40 |     setError(null);
- 41 |     setMessage(null);
- 42 |     try {
- 43 |       const { error } = await supabase.auth.updateUser({
- 44 |         password: data.password,
- 45 |       });
- 46 | 
- 47 |       if (error) throw error;
- 48 | 
- 49 |       setMessage("Password has been reset successfully. Redirecting to login...");
- 50 |       setTimeout(() => {
- 51 |         router.push("/login");
- 52 |       }, 2000);
- 53 |     } catch (err: any) {
- 54 |       setError(err.message || "An error occurred");
- 55 |     } finally {
- 56 |       setIsLoading(false);
- 57 |     }
- 58 |   };
- 59 | 
- 60 |   return (
- 61 |     <main className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden pt-20">
- 62 |       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
- 63 |       
- 64 |       <motion.div
- 65 |         initial={{ opacity: 0, scale: 0.95 }}
- 66 |         animate={{ opacity: 1, scale: 1 }}
- 67 |         className="w-full max-w-lg"
- 68 |       >
- 69 |         <div className="bg-background border border-border/40 rounded-[2.5rem] shadow-2xl p-8 md:p-12">
- 70 |           <div className="text-center mb-10">
- 71 |             <Link href="/" className="inline-block text-2xl font-black tracking-tighter mb-4">SOLO RISK</Link>
- 72 |             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Reset Password</h1>
- 73 |             <p className="text-muted-foreground font-medium">Enter your new password below.</p>
- 74 |           </div>
- 75 | 
- 76 |           {error && (
- 77 |             <div className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-widest text-center">
- 78 |               {error}
- 79 |             </div>
- 80 |           )}
- 81 | 
- 82 |           {message && (
- 83 |             <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-[10px] font-black uppercase tracking-widest text-center">
- 84 |               {message}
- 85 |             </div>
- 86 |           )}
- 87 | 
- 88 |           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
- 89 |             <div className="space-y-1.5">
- 90 |               <Label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">New Password</Label>
- 91 |               <div className="relative">
- 92 |                 <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
- 93 |                 <Input 
- 94 |                   type="password" 
- 95 |                   placeholder="••••••••" 
- 96 |                   className={cn(
- 97 |                     "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm focus:ring-2 focus:ring-primary/20",
- 98 |                     form.formState.errors.password && "border-destructive/50 bg-destructive/5"
- 99 |                   )}
-100 |                   {...form.register("password")}
-101 |                 />
-102 |               </div>
-103 |               {form.formState.errors.password && (
-104 |                 <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-105 |                   {form.formState.errors.password.message}
-106 |                 </p>
-107 |               )}
-108 |             </div>
-109 | 
-110 |             <div className="space-y-1.5">
-111 |               <Label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Confirm Password</Label>
-112 |               <div className="relative">
-113 |                 <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-114 |                 <Input 
-115 |                   type="password" 
-116 |                   placeholder="••••••••" 
-117 |                   className={cn(
-118 |                     "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm focus:ring-2 focus:ring-primary/20",
-119 |                     form.formState.errors.confirmPassword && "border-destructive/50 bg-destructive/5"
-120 |                   )}
-121 |                   {...form.register("confirmPassword")}
-122 |                 />
-123 |               </div>
-124 |               {form.formState.errors.confirmPassword && (
-125 |                 <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-126 |                   {form.formState.errors.confirmPassword.message}
-127 |                 </p>
-128 |               )}
-129 |             </div>
-130 | 
-131 |             <Button 
-132 |               type="submit" 
-133 |               className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-134 |               disabled={isLoading}
-135 |             >
-136 |               {isLoading ? "Updating..." : "Reset Password"}
-137 |               {!isLoading && <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />}
-138 |             </Button>
-139 |           </form>
-140 |         </div>
-141 |       </motion.div>
-142 |     </main>
-143 |   );
-144 | }
-145 |
 ```
 
 ### File: `apps/web/app/cart/page.tsx`
@@ -1984,12 +1598,12 @@ solorisk/
 
 ### File: `apps/web/app/login/page.tsx`
 
-> 463 lines | 21.1 KB
+> 327 lines | 16.5 KB
 
 ```tsx
   1 | "use client";
   2 | 
-  3 | import React, { useState, useEffect } from "react";
+  3 | import React, { useState } from "react";
   4 | import { motion, AnimatePresence } from "motion/react";
   5 | import { X } from "lucide-react";
   6 | import { FiMail, FiLock, FiUser, FiArrowRight, FiSearch } from "react-icons/fi";
@@ -2006,450 +1620,314 @@ solorisk/
  17 | import { useUser } from "@/lib/user-context";
  18 | import { useRouter } from "next/navigation";
  19 | 
- 20 | import { createClient } from "@/lib/supabase/client";
- 21 | import { useSearchParams } from "next/navigation";
- 22 | 
- 23 | const loginSchema = z.object({
- 24 |   email: z.string().email("Invalid email address"),
- 25 |   password: z.string().min(8, "Password must be at least 8 characters"),
- 26 | });
- 27 | 
- 28 | const signupSchema = z.object({
- 29 |   firstName: z.string().min(2, "Required"),
- 30 |   lastName: z.string().min(1, "Required"),
- 31 |   email: z.string().email("Invalid email address"),
- 32 |   password: z.string().min(8, "Password must be at least 8 characters"),
- 33 | });
+ 20 | const loginSchema = z.object({
+ 21 |   email: z.string().email("Invalid email address"),
+ 22 |   password: z.string().min(8, "Password must be at least 8 characters"),
+ 23 | });
+ 24 | 
+ 25 | const signupSchema = z.object({
+ 26 |   firstName: z.string().min(2, "Required"),
+ 27 |   lastName: z.string().min(1, "Required"),
+ 28 |   email: z.string().email("Invalid email address"),
+ 29 |   password: z.string().min(8, "Password must be at least 8 characters"),
+ 30 | });
+ 31 | 
+ 32 | type LoginFormValues = z.infer<typeof loginSchema>;
+ 33 | type SignupFormValues = z.infer<typeof signupSchema>;
  34 | 
- 35 | type LoginFormValues = z.infer<typeof loginSchema>;
- 36 | type SignupFormValues = z.infer<typeof signupSchema>;
- 37 | 
- 38 | export default function LoginPage() {
- 39 |   const [activeTab, setActiveTab] = useState("login");
- 40 |   const [isLoading, setIsLoading] = useState(false);
- 41 |   const [error, setError] = useState<string | null>(null);
- 42 |   const [message, setMessage] = useState<string | null>(null);
- 43 |   const router = useRouter();
- 44 |   const searchParams = useSearchParams();
- 45 |   const supabase = createClient();
- 46 | 
- 47 |   // Check for errors in URL (e.g. from callback)
- 48 |   useEffect(() => {
- 49 |     const urlError = searchParams.get('error');
- 50 |     if (urlError) setError(urlError);
- 51 |     
- 52 |     const urlMsg = searchParams.get('message');
- 53 |     if (urlMsg) setMessage(urlMsg);
- 54 |   }, [searchParams]);
- 55 | 
- 56 |   const loginForm = useForm<LoginFormValues>({
- 57 |     resolver: zodResolver(loginSchema),
- 58 |   });
- 59 | 
- 60 |   const signupForm = useForm<SignupFormValues>({
- 61 |     resolver: zodResolver(signupSchema),
- 62 |   });
- 63 | 
- 64 |   const onLoginSubmit = async (data: LoginFormValues) => {
- 65 |     setIsLoading(true);
- 66 |     setError(null);
- 67 |     try {
- 68 |       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
- 69 |         email: data.email,
- 70 |         password: data.password,
- 71 |       });
+ 35 | export default function LoginPage() {
+ 36 |   const [activeTab, setActiveTab] = useState("login");
+ 37 |   const [isLoading, setIsLoading] = useState(false);
+ 38 |   const { login } = useUser();
+ 39 |   const router = useRouter();
+ 40 | 
+ 41 |   const loginForm = useForm<LoginFormValues>({
+ 42 |     resolver: zodResolver(loginSchema),
+ 43 |   });
+ 44 | 
+ 45 |   const signupForm = useForm<SignupFormValues>({
+ 46 |     resolver: zodResolver(signupSchema),
+ 47 |   });
+ 48 | 
+ 49 |   const onLoginSubmit = async (data: LoginFormValues) => {
+ 50 |     setIsLoading(true);
+ 51 |     // Simulate API call
+ 52 |     await new Promise(resolve => setTimeout(resolve, 1500));
+ 53 |     login(data.email, "User");
+ 54 |     router.push("/");
+ 55 |   };
+ 56 | 
+ 57 |   const onSignupSubmit = async (data: SignupFormValues) => {
+ 58 |     setIsLoading(true);
+ 59 |     // Simulate API call
+ 60 |     await new Promise(resolve => setTimeout(resolve, 1500));
+ 61 |     login(data.email, `${data.firstName} ${data.lastName}`);
+ 62 |     router.push("/");
+ 63 |   };
+ 64 | 
+ 65 |   const handleGoogleLogin = async () => {
+ 66 |     setIsLoading(true);
+ 67 |     // Simulate Google OAuth
+ 68 |     await new Promise(resolve => setTimeout(resolve, 2000));
+ 69 |     login("demo@google.com", "Google User");
+ 70 |     router.push("/");
+ 71 |   };
  72 | 
- 73 |       if (authError) throw authError;
- 74 | 
- 75 |       // Fetch profile to check role
- 76 |       const { data: profileData } = await supabase
- 77 |         .from('profiles')
- 78 |         .select('role')
- 79 |         .eq('id', authData.user.id)
- 80 |         .single();
- 81 | 
- 82 |       if (profileData?.role === 'admin') {
- 83 |         router.push('/admin');
- 84 |       } else {
- 85 |         router.push('/profile');
- 86 |       }
- 87 |     } catch (err: any) {
- 88 |       setError(err.message || "An error occurred during login");
- 89 |     } finally {
- 90 |       setIsLoading(false);
- 91 |     }
- 92 |   };
- 93 | 
- 94 |   const onSignupSubmit = async (data: SignupFormValues) => {
- 95 |     setIsLoading(true);
- 96 |     setError(null);
- 97 |     try {
- 98 |       const { data: authData, error: authError } = await supabase.auth.signUp({
- 99 |         email: data.email,
-100 |         password: data.password,
-101 |         options: {
-102 |           data: {
-103 |             full_name: `${data.firstName} ${data.lastName}`,
-104 |           }
-105 |         }
-106 |       });
-107 | 
-108 |       if (authError) throw authError;
-109 |       
-110 |       if (authData.session) {
-111 |         router.push('/profile');
-112 |       } else {
-113 |         setError("Please check your email to confirm your account.");
-114 |       }
-115 |     } catch (err: any) {
-116 |       setError(err.message || "An error occurred during signup");
-117 |     } finally {
-118 |       setIsLoading(false);
-119 |     }
-120 |   };
-121 | 
-122 |   const handleGoogleLogin = async () => {
-123 |     setIsLoading(true);
-124 |     setError(null);
-125 |     try {
-126 |       const { error } = await supabase.auth.signInWithOAuth({
-127 |         provider: 'google',
-128 |         options: {
-129 |           redirectTo: `${window.location.origin}/auth/callback`,
-130 |         }
-131 |       });
-132 |       if (error) throw error;
-133 |     } catch (err: any) {
-134 |       setError(err.message || "An error occurred during Google login");
-135 |       setIsLoading(false);
-136 |     }
-137 |   };
-138 | 
-139 |   const handleForgotPassword = async () => {
-140 |     const email = loginForm.getValues("email");
-141 |     if (!email) {
-142 |       setError("Please enter your email address first.");
-143 |       return;
-144 |     }
-145 |     
-146 |     setIsLoading(true);
-147 |     setError(null);
-148 |     setMessage(null);
-149 |     try {
-150 |       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-151 |         redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
-152 |       });
-153 |       if (error) throw error;
-154 |       setMessage("Password reset link has been sent to your email.");
-155 |     } catch (err: any) {
-156 |       setError(err.message || "An error occurred");
-157 |     } finally {
-158 |       setIsLoading(false);
-159 |     }
-160 |   };
-161 | 
-162 |   return (
-163 |     <main className="min-h-screen bg-background flex flex-col items-center justify-start md:justify-center p-6 relative overflow-y-auto pt-28 pb-12">
-164 |       {/* Decorative background */}
-165 |       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
-166 |       
-167 |       <motion.div
-168 |         initial={{ opacity: 0, scale: 0.95 }}
-169 |         animate={{ opacity: 1, scale: 1 }}
-170 |         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-171 |         className="w-full max-w-lg"
-172 |       >
-173 |         <div className="bg-background border border-border/40 rounded-[2.5rem] shadow-2xl p-8 md:p-12 relative overflow-hidden">
-174 |           {/* Close Button */}
-175 |           <Link 
-176 |             href="/" 
-177 |             className="absolute top-6 right-6 p-2 rounded-full hover:bg-secondary/20 transition-colors text-muted-foreground hover:text-foreground z-10"
-178 |           >
-179 |             <X className="size-6" />
-180 |           </Link>
-181 |           <div className="text-center mb-10">
-182 |             <Link href="/" className="inline-block text-2xl font-black tracking-tighter mb-4">SOLO RISK</Link>
-183 |             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Welcome Back</h1>
-184 |             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
-185 |           </div>
-186 | 
-187 |           {error && (
-188 |             <motion.div 
-189 |               initial={{ opacity: 0, height: 0 }}
-190 |               animate={{ opacity: 1, height: 'auto' }}
-191 |               className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-widest text-center"
-192 |             >
-193 |               {error}
-194 |             </motion.div>
-195 |           )}
-196 | 
-197 |           {message && (
-198 |             <motion.div 
-199 |               initial={{ opacity: 0, height: 0 }}
-200 |               animate={{ opacity: 1, height: 'auto' }}
-201 |               className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest text-center"
-202 |             >
-203 |               {message}
-204 |             </motion.div>
-205 |           )}
-206 | 
-207 |           <div className="mb-8">
-208 |             <Button 
-209 |               onClick={handleGoogleLogin}
-210 |               variant="outline" 
-211 |               className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
-212 |               disabled={isLoading}
-213 |             >
-214 |               {isLoading ? (
-215 |                 <motion.div
-216 |                   animate={{ rotate: 360 }}
-217 |                   transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-218 |                   className="size-4 border-b-2 border-foreground rounded-full"
-219 |                 />
-220 |               ) : (
-221 |                 <>
-222 |                   <FcGoogle className="size-5" />
-223 |                   <span className="text-sm">Continue with Google</span>
-224 |                 </>
-225 |               )}
-226 |             </Button>
-227 | 
-228 |             <div className="relative mt-8">
-229 |               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
-230 |               <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with email</span>
-231 |             </div>
-232 |           </div>
-233 | 
-234 |           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col items-stretch">
-235 |             <TabsList 
-236 |               className="grid w-full grid-cols-2 h-12 rounded-xl bg-secondary/20 p-1 mb-8"
-237 |             >
-238 |               <TabsTrigger 
-239 |                 value="login" 
-240 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
-241 |               >
-242 |                 Login
-243 |               </TabsTrigger>
-244 |               <TabsTrigger 
-245 |                 value="signup" 
-246 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
-247 |               >
-248 |                 Signup
-249 |               </TabsTrigger>
-250 |             </TabsList>
-251 | 
-252 |             <AnimatePresence mode="wait" initial={false}>
-253 |               <motion.div
-254 |                 key={activeTab}
-255 |                 initial={{ opacity: 0, y: 10 }}
-256 |                 animate={{ opacity: 1, y: 0 }}
-257 |                 exit={{ opacity: 0, y: -10 }}
-258 |                 transition={{ duration: 0.2, ease: "easeOut" }}
-259 |                 className="w-full"
-260 |               >
-261 |                 {activeTab === "login" ? (
-262 |                   <div className="w-full">
-263 |                     <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-5">
-264 |                       <div className="space-y-1.5">
-265 |                         <Label htmlFor="login-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
-266 |                         <div className="relative">
-267 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-268 |                           <Input 
-269 |                             id="login-email"
-270 |                             type="email"
-271 |                             placeholder="name@example.com" 
-272 |                             className={cn(
-273 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-274 |                               loginForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
-275 |                             )}
-276 |                             {...loginForm.register("email")}
-277 |                           />
-278 |                         </div>
-279 |                         {loginForm.formState.errors.email && (
-280 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-281 |                             {loginForm.formState.errors.email.message}
-282 |                           </p>
-283 |                         )}
-284 |                       </div>
-285 |                       <div className="space-y-1.5">
-286 |                         <div className="flex justify-between items-center px-1">
-287 |                           <Label htmlFor="login-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Password</Label>
-288 |                           <button 
-289 |                             type="button" 
-290 |                             onClick={handleForgotPassword}
-291 |                             className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline"
-292 |                             disabled={isLoading}
-293 |                           >
-294 |                             Forgot?
-295 |                           </button>
-296 |                         </div>
-297 |                         <div className="relative">
-298 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-299 |                           <Input 
-300 |                             id="login-password"
-301 |                             type="password" 
-302 |                             placeholder="••••••••" 
-303 |                             className={cn(
-304 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-305 |                               loginForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
-306 |                             )}
-307 |                             {...loginForm.register("password")}
-308 |                           />
-309 |                         </div>
-310 |                         {loginForm.formState.errors.password && (
-311 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-312 |                             {loginForm.formState.errors.password.message}
-313 |                           </p>
-314 |                         )}
-315 |                       </div>
-316 |                       <Button 
-317 |                         type="submit" 
-318 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-319 |                         disabled={isLoading}
-320 |                       >
-321 |                         {isLoading ? (
-322 |                           <motion.div
-323 |                             animate={{ rotate: 360 }}
-324 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-325 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
-326 |                           />
-327 |                         ) : (
-328 |                           <>
-329 |                             Sign In
-330 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-331 |                           </>
-332 |                         )}
-333 |                       </Button>
-334 |                       <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
-335 |                         Don&apos;t have an account?{" "}
-336 |                         <button 
-337 |                           type="button" 
-338 |                           onClick={() => setActiveTab("signup")}
-339 |                           className="text-primary hover:underline"
-340 |                         >
-341 |                           Sign Up
-342 |                         </button>
-343 |                       </p>
-344 |                     </form>
-345 |                   </div>
-346 |                 ) : (
-347 |                   <div className="w-full">
-348 |                     <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
-349 |                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-350 |                         <div className="space-y-1.5">
-351 |                           <Label htmlFor="signup-first-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">First Name</Label>
-352 |                           <div className="relative">
-353 |                             <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-354 |                             <Input 
-355 |                               id="signup-first-name"
-356 |                               placeholder="John" 
-357 |                               className={cn(
-358 |                                 "h-12 pl-11 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-359 |                                 signupForm.formState.errors.firstName && "border-destructive/50 bg-destructive/5"
-360 |                               )}
-361 |                               {...signupForm.register("firstName")}
-362 |                             />
-363 |                           </div>
-364 |                         </div>
-365 |                         <div className="space-y-1.5">
-366 |                           <Label htmlFor="signup-last-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Last Name</Label>
-367 |                           <Input 
-368 |                             id="signup-last-name"
-369 |                             placeholder="Doe" 
-370 |                             className={cn(
-371 |                               "h-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-372 |                               signupForm.formState.errors.lastName && "border-destructive/50 bg-destructive/5"
-373 |                             )}
-374 |                             {...signupForm.register("lastName")}
-375 |                           />
-376 |                         </div>
-377 |                       </div>
-378 |                       <div className="space-y-1.5">
-379 |                         <Label htmlFor="signup-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
-380 |                         <div className="relative">
-381 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-382 |                           <Input 
-383 |                             id="signup-email"
-384 |                             type="email"
-385 |                             placeholder="name@example.com" 
-386 |                             className={cn(
-387 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-388 |                               signupForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
-389 |                             )}
-390 |                             {...signupForm.register("email")}
-391 |                           />
-392 |                         </div>
-393 |                         {signupForm.formState.errors.email && (
-394 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-395 |                             {signupForm.formState.errors.email.message}
-396 |                           </p>
-397 |                         )}
-398 |                       </div>
-399 |                       <div className="space-y-1.5">
-400 |                         <Label htmlFor="signup-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Password</Label>
-401 |                         <div className="relative">
-402 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-403 |                           <Input 
-404 |                             id="signup-password"
-405 |                             type="password" 
-406 |                             placeholder="••••••••" 
-407 |                             className={cn(
-408 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-409 |                               signupForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
-410 |                             )}
-411 |                             {...signupForm.register("password")}
-412 |                           />
-413 |                         </div>
-414 |                         {signupForm.formState.errors.password && (
-415 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-416 |                             {signupForm.formState.errors.password.message}
-417 |                           </p>
-418 |                         )}
-419 |                       </div>
-420 |                       <Button 
-421 |                         type="submit" 
-422 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-423 |                         disabled={isLoading}
-424 |                       >
-425 |                         {isLoading ? (
-426 |                           <motion.div
-427 |                             animate={{ rotate: 360 }}
-428 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-429 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
-430 |                           />
-431 |                         ) : (
-432 |                           <>
-433 |                             Create Account
-434 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-435 |                           </>
-436 |                         )}
-437 |                       </Button>
-438 |                       <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
-439 |                         Already have an account?{" "}
-440 |                         <button 
-441 |                           type="button" 
-442 |                           onClick={() => setActiveTab("login")}
-443 |                           className="text-primary hover:underline"
-444 |                         >
-445 |                           Log In
-446 |                         </button>
-447 |                       </p>
-448 |                     </form>
-449 |                   </div>
-450 |                 )}
-451 |               </motion.div>
-452 |             </AnimatePresence>
-453 |           </Tabs>
-454 | 
-455 |           <p className="mt-10 text-center text-xs font-medium text-muted-foreground">
-456 |             By continuing, you agree to Solo Risk&apos;s <Link href="#" className="text-foreground hover:underline">Terms of Service</Link> and <Link href="#" className="text-foreground hover:underline">Privacy Policy</Link>.
-457 |           </p>
-458 |         </div>
-459 |       </motion.div>
-460 |     </main>
-461 |   );
-462 | }
-463 |
+ 73 |   return (
+ 74 |     <main className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden pt-20">
+ 75 |       {/* Decorative background */}
+ 76 |       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
+ 77 |       
+ 78 |       <motion.div
+ 79 |         initial={{ opacity: 0, scale: 0.95 }}
+ 80 |         animate={{ opacity: 1, scale: 1 }}
+ 81 |         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+ 82 |         className="w-full max-w-lg"
+ 83 |       >
+ 84 |         <div className="bg-background border border-border/40 rounded-[2.5rem] shadow-2xl p-8 md:p-12 relative overflow-hidden">
+ 85 |           {/* Close Button */}
+ 86 |           <Link 
+ 87 |             href="/" 
+ 88 |             className="absolute top-6 right-6 p-2 rounded-full hover:bg-secondary/20 transition-colors text-muted-foreground hover:text-foreground z-10"
+ 89 |           >
+ 90 |             <X className="size-6" />
+ 91 |           </Link>
+ 92 |           <div className="text-center mb-10">
+ 93 |             <Link href="/" className="inline-block text-2xl font-black tracking-tighter mb-4">SOLO RISK</Link>
+ 94 |             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Welcome Back</h1>
+ 95 |             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
+ 96 |           </div>
+ 97 | 
+ 98 |           <div className="mb-8">
+ 99 |             <Button 
+100 |               onClick={handleGoogleLogin}
+101 |               variant="outline" 
+102 |               className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
+103 |               disabled={isLoading}
+104 |             >
+105 |               {isLoading ? (
+106 |                 <motion.div
+107 |                   animate={{ rotate: 360 }}
+108 |                   transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+109 |                   className="size-4 border-b-2 border-foreground rounded-full"
+110 |                 />
+111 |               ) : (
+112 |                 <>
+113 |                   <FcGoogle className="size-5" />
+114 |                   <span className="text-sm">Continue with Google</span>
+115 |                 </>
+116 |               )}
+117 |             </Button>
+118 | 
+119 |             <div className="relative mt-8">
+120 |               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
+121 |               <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with email</span>
+122 |             </div>
+123 |           </div>
+124 | 
+125 |           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col items-stretch">
+126 |             <TabsList 
+127 |               className="grid w-full grid-cols-2 h-12 rounded-xl bg-secondary/20 p-1 mb-8"
+128 |             >
+129 |               <TabsTrigger 
+130 |                 value="login" 
+131 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
+132 |               >
+133 |                 Login
+134 |               </TabsTrigger>
+135 |               <TabsTrigger 
+136 |                 value="signup" 
+137 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
+138 |               >
+139 |                 Signup
+140 |               </TabsTrigger>
+141 |             </TabsList>
+142 | 
+143 |             <AnimatePresence mode="wait" initial={false}>
+144 |               <motion.div
+145 |                 key={activeTab}
+146 |                 initial={{ opacity: 0, y: 10 }}
+147 |                 animate={{ opacity: 1, y: 0 }}
+148 |                 exit={{ opacity: 0, y: -10 }}
+149 |                 transition={{ duration: 0.2, ease: "easeOut" }}
+150 |                 className="w-full"
+151 |               >
+152 |                 {activeTab === "login" ? (
+153 |                   <div className="w-full">
+154 |                     <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-5">
+155 |                       <div className="space-y-1.5">
+156 |                         <Label htmlFor="login-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
+157 |                         <div className="relative">
+158 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+159 |                           <Input 
+160 |                             id="login-email"
+161 |                             type="email"
+162 |                             placeholder="name@example.com" 
+163 |                             className={cn(
+164 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+165 |                               loginForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
+166 |                             )}
+167 |                             {...loginForm.register("email")}
+168 |                           />
+169 |                         </div>
+170 |                         {loginForm.formState.errors.email && (
+171 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+172 |                             {loginForm.formState.errors.email.message}
+173 |                           </p>
+174 |                         )}
+175 |                       </div>
+176 |                       <div className="space-y-1.5">
+177 |                         <div className="flex justify-between items-center px-1">
+178 |                           <Label htmlFor="login-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Password</Label>
+179 |                           <button type="button" className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline">Forgot?</button>
+180 |                         </div>
+181 |                         <div className="relative">
+182 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+183 |                           <Input 
+184 |                             id="login-password"
+185 |                             type="password" 
+186 |                             placeholder="••••••••" 
+187 |                             className={cn(
+188 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+189 |                               loginForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
+190 |                             )}
+191 |                             {...loginForm.register("password")}
+192 |                           />
+193 |                         </div>
+194 |                         {loginForm.formState.errors.password && (
+195 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+196 |                             {loginForm.formState.errors.password.message}
+197 |                           </p>
+198 |                         )}
+199 |                       </div>
+200 |                       <Button 
+201 |                         type="submit" 
+202 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
+203 |                         disabled={isLoading}
+204 |                       >
+205 |                         {isLoading ? (
+206 |                           <motion.div
+207 |                             animate={{ rotate: 360 }}
+208 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+209 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
+210 |                           />
+211 |                         ) : (
+212 |                           <>
+213 |                             Sign In
+214 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+215 |                           </>
+216 |                         )}
+217 |                       </Button>
+218 |                     </form>
+219 |                   </div>
+220 |                 ) : (
+221 |                   <div className="w-full">
+222 |                     <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
+223 |                       <div className="grid grid-cols-2 gap-3">
+224 |                         <div className="space-y-1.5">
+225 |                           <Label htmlFor="signup-first-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">First Name</Label>
+226 |                           <div className="relative">
+227 |                             <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+228 |                             <Input 
+229 |                               id="signup-first-name"
+230 |                               placeholder="John" 
+231 |                               className={cn(
+232 |                                 "h-12 pl-11 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+233 |                                 signupForm.formState.errors.firstName && "border-destructive/50 bg-destructive/5"
+234 |                               )}
+235 |                               {...signupForm.register("firstName")}
+236 |                             />
+237 |                           </div>
+238 |                         </div>
+239 |                         <div className="space-y-1.5">
+240 |                           <Label htmlFor="signup-last-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Last Name</Label>
+241 |                           <Input 
+242 |                             id="signup-last-name"
+243 |                             placeholder="Doe" 
+244 |                             className={cn(
+245 |                               "h-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+246 |                               signupForm.formState.errors.lastName && "border-destructive/50 bg-destructive/5"
+247 |                             )}
+248 |                             {...signupForm.register("lastName")}
+249 |                           />
+250 |                         </div>
+251 |                       </div>
+252 |                       <div className="space-y-1.5">
+253 |                         <Label htmlFor="signup-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
+254 |                         <div className="relative">
+255 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+256 |                           <Input 
+257 |                             id="signup-email"
+258 |                             type="email"
+259 |                             placeholder="name@example.com" 
+260 |                             className={cn(
+261 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+262 |                               signupForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
+263 |                             )}
+264 |                             {...signupForm.register("email")}
+265 |                           />
+266 |                         </div>
+267 |                         {signupForm.formState.errors.email && (
+268 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+269 |                             {signupForm.formState.errors.email.message}
+270 |                           </p>
+271 |                         )}
+272 |                       </div>
+273 |                       <div className="space-y-1.5">
+274 |                         <Label htmlFor="signup-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Password</Label>
+275 |                         <div className="relative">
+276 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+277 |                           <Input 
+278 |                             id="signup-password"
+279 |                             type="password" 
+280 |                             placeholder="••••••••" 
+281 |                             className={cn(
+282 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+283 |                               signupForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
+284 |                             )}
+285 |                             {...signupForm.register("password")}
+286 |                           />
+287 |                         </div>
+288 |                         {signupForm.formState.errors.password && (
+289 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+290 |                             {signupForm.formState.errors.password.message}
+291 |                           </p>
+292 |                         )}
+293 |                       </div>
+294 |                       <Button 
+295 |                         type="submit" 
+296 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
+297 |                         disabled={isLoading}
+298 |                       >
+299 |                         {isLoading ? (
+300 |                           <motion.div
+301 |                             animate={{ rotate: 360 }}
+302 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+303 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
+304 |                           />
+305 |                         ) : (
+306 |                           <>
+307 |                             Create Account
+308 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+309 |                           </>
+310 |                         )}
+311 |                       </Button>
+312 |                     </form>
+313 |                   </div>
+314 |                 )}
+315 |               </motion.div>
+316 |             </AnimatePresence>
+317 |           </Tabs>
+318 | 
+319 |           <p className="mt-10 text-center text-xs font-medium text-muted-foreground">
+320 |             By continuing, you agree to Solo Risk&apos;s <Link href="#" className="text-foreground hover:underline">Terms of Service</Link> and <Link href="#" className="text-foreground hover:underline">Privacy Policy</Link>.
+321 |           </p>
+322 |         </div>
+323 |       </motion.div>
+324 |     </main>
+325 |   );
+326 | }
+327 |
 ```
 
 ### File: `apps/web/app/order/confirmation/page.tsx`
@@ -2962,343 +2440,184 @@ solorisk/
 
 ### File: `apps/web/app/profile/page.tsx`
 
-> 334 lines | 15.6 KB
+> 175 lines | 8.1 KB
 
 ```tsx
   1 | "use client";
   2 | 
-  3 | import React, { useState } from "react";
-  4 | import { motion } from "framer-motion";
-  5 | import { 
-  6 |   User, 
-  7 |   Mail, 
-  8 |   Package, 
-  9 |   Settings, 
- 10 |   LogOut, 
- 11 |   Shield, 
- 12 |   ShoppingBag,
- 13 |   ExternalLink,
- 14 |   Lock,
- 15 |   ArrowRight,
- 16 |   ArrowLeft
- 17 | } from "lucide-react";
- 18 | import { useAuth } from "@/lib/auth-provider";
- 19 | import { Button } from "@/components/ui/button";
- 20 | import { cn, formatDate, formatCurrency } from "@/lib/utils";
- 21 | import Image from "next/image";
- 22 | import Link from "next/link";
- 23 | 
- 24 | // Mock data for initial UI - will be replaced with real Supabase calls later
- 25 | const MOCK_ORDERS = [
- 26 |   {
- 27 |     id: "ORD-7291",
- 28 |     date: "2026-04-12",
- 29 |     amount: 149.00,
- 30 |     status: "Completed",
- 31 |     items: ["AI Content Pack Pro", "React Dashboard Template"]
- 32 |   },
- 33 |   {
- 34 |     id: "ORD-6820",
- 35 |     date: "2026-03-28",
- 36 |     amount: 59.00,
- 37 |     status: "Completed",
- 38 |     items: ["Custom Icon Set"]
- 39 |   }
- 40 | ];
- 41 | 
- 42 | export default function ProfilePage() {
- 43 |   const { user, profile, role, signOut, isLoading } = useAuth();
- 44 |   const [activeTab, setActiveTab] = useState("overview");
- 45 | 
- 46 |   if (isLoading) {
- 47 |     return (
- 48 |       <div className="min-h-screen flex items-center justify-center">
- 49 |         <motion.div 
- 50 |           animate={{ rotate: 360 }}
- 51 |           transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
- 52 |           className="size-8 border-b-2 border-primary rounded-full"
- 53 |         />
- 54 |       </div>
- 55 |     );
- 56 |   }
- 57 | 
- 58 |   if (!user) {
- 59 |     return (
- 60 |       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
- 61 |         <div className="size-20 rounded-3xl bg-secondary/20 flex items-center justify-center mb-6">
- 62 |           <Shield className="size-10 text-muted-foreground" />
- 63 |         </div>
- 64 |         <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Access Denied</h1>
- 65 |         <p className="text-muted-foreground mb-8 max-w-sm">Please sign in to view your profile and purchase history.</p>
- 66 |         <Link href="/login">
- 67 |           <Button className="rounded-xl px-8 h-12 font-bold uppercase tracking-widest gap-2">
- 68 |             Sign In <ArrowRight className="size-4" />
- 69 |           </Button>
- 70 |         </Link>
- 71 |       </div>
- 72 |     );
- 73 |   }
- 74 | 
- 75 |   return (
- 76 |     <main className="min-h-screen bg-background pt-32 pb-20">
- 77 |       <div className="container mx-auto px-4 md:px-6">
- 78 |         <motion.div
- 79 |           initial={{ opacity: 0, x: -10 }}
- 80 |           animate={{ opacity: 1, x: 0 }}
- 81 |           className="mb-8"
- 82 |         >
- 83 |           <Link 
- 84 |             href="/" 
- 85 |             className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors group"
- 86 |           >
- 87 |             <ArrowLeft className="size-4 group-hover:-translate-x-1 transition-transform" />
- 88 |             Back to Marketplace
- 89 |           </Link>
- 90 |         </motion.div>
- 91 |         
- 92 |         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
- 93 |           
- 94 |           {/* Sidebar / User Info */}
- 95 |           <motion.div 
- 96 |             initial={{ opacity: 0, x: -20 }}
- 97 |             animate={{ opacity: 1, x: 0 }}
- 98 |             className="lg:col-span-4 space-y-6"
- 99 |           >
-100 |             <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 shadow-xl">
-101 |               <div className="flex flex-col items-center text-center mb-8">
-102 |                 <div className="relative mb-4">
-103 |                   <div className="size-24 rounded-3xl bg-primary/10 flex items-center justify-center overflow-hidden border-2 border-primary/20">
-104 |                     {profile?.avatar_url ? (
-105 |                       <Image 
-106 |                         src={profile.avatar_url} 
-107 |                         alt={profile.full_name || 'User'} 
-108 |                         width={96} 
-109 |                         height={96}
-110 |                         className="object-cover"
-111 |                       />
-112 |                     ) : (
-113 |                       <User className="size-10 text-primary" />
-114 |                     )}
-115 |                   </div>
-116 |                   {role === 'admin' && (
-117 |                     <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
-118 |                       Admin
-119 |                     </div>
-120 |                   )}
-121 |                 </div>
-122 |                 <h2 className="text-2xl font-black tracking-tighter uppercase mb-1">
-123 |                   {profile?.full_name || "New Explorer"}
-124 |                 </h2>
-125 |                 <p className="text-sm text-muted-foreground font-medium flex items-center gap-1.5">
-126 |                   <Mail className="size-3" /> {user.email}
-127 |                 </p>
-128 |                 <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-widest mt-4">
-129 |                   Joined {formatDate(profile?.created_at || new Date().toISOString())}
-130 |                 </p>
-131 |               </div>
-132 | 
-133 |               <nav className="space-y-1">
-134 |                 {[
-135 |                   { id: "overview", label: "Overview", icon: User },
-136 |                   { id: "orders", label: "Purchase History", icon: ShoppingBag },
-137 |                   { id: "settings", label: "Account Settings", icon: Settings },
-138 |                 ].map((tab) => (
-139 |                   <button
-140 |                     key={tab.id}
-141 |                     onClick={() => setActiveTab(tab.id)}
-142 |                     className={cn(
-143 |                       "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all",
-144 |                       activeTab === tab.id 
-145 |                         ? "bg-primary text-primary-foreground shadow-md"
-146 |                         : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
-147 |                     )}
-148 |                   >
-149 |                     <tab.icon className="size-4" />
-150 |                     {tab.label}
-151 |                   </button>
-152 |                 ))}
-153 |                 <button 
-154 |                   onClick={() => signOut()}
-155 |                   className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-destructive hover:bg-destructive/10 transition-all mt-4"
-156 |                 >
-157 |                   <LogOut className="size-4" />
-158 |                   Logout
-159 |                 </button>
-160 |               </nav>
-161 |             </div>
-162 | 
-163 |             {role === 'admin' && (
-164 |               <Link href="/admin" className="block">
-165 |                 <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 hover:bg-primary/10 transition-colors group">
-166 |                   <div className="flex items-center justify-between mb-2">
-167 |                     <Shield className="size-5 text-primary" />
-168 |                     <ExternalLink className="size-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
-169 |                   </div>
-170 |                   <h3 className="font-black text-sm uppercase tracking-widest text-primary">Admin Dashboard</h3>
-171 |                   <p className="text-xs text-primary/70 mt-1">Manage products, orders, and users.</p>
-172 |                 </div>
-173 |               </Link>
-174 |             )}
-175 |           </motion.div>
-176 | 
-177 |           {/* Main Content Area */}
-178 |           <motion.div 
-179 |             key={activeTab}
-180 |             initial={{ opacity: 0, y: 20 }}
-181 |             animate={{ opacity: 1, y: 0 }}
-182 |             className="lg:col-span-8"
-183 |           >
-184 |             {activeTab === "overview" && (
-185 |               <div className="space-y-8">
-186 |                 <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-187 |                   <h3 className="text-xl font-black uppercase tracking-tighter mb-6">Profile Overview</h3>
-188 |                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-189 |                     <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
-190 |                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Full Name</p>
-191 |                       <p className="font-bold">{profile?.full_name || "Not set"}</p>
-192 |                     </div>
-193 |                     <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
-194 |                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Email Address</p>
-195 |                       <p className="font-bold">{user.email}</p>
-196 |                     </div>
-197 |                   </div>
-198 |                 </div>
-199 | 
-200 |                 <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-201 |                   <div className="flex items-center justify-between mb-6">
-202 |                     <h3 className="text-xl font-black uppercase tracking-tighter">Recent Orders</h3>
-203 |                     <button 
-204 |                       onClick={() => setActiveTab("orders")}
-205 |                       className="text-xs font-black uppercase tracking-widest text-primary hover:underline"
-206 |                     >
-207 |                       View All
-208 |                     </button>
-209 |                   </div>
-210 |                   <div className="space-y-4">
-211 |                     {MOCK_ORDERS.length > 0 ? (
-212 |                       MOCK_ORDERS.map((order) => (
-213 |                         <div key={order.id} className="flex items-center justify-between p-4 rounded-2xl border border-border/40 hover:bg-secondary/10 transition-colors">
-214 |                           <div className="flex items-center gap-4">
-215 |                             <div className="size-10 rounded-xl bg-secondary/40 flex items-center justify-center">
-216 |                               <Package className="size-5 text-muted-foreground" />
-217 |                             </div>
-218 |                             <div>
-219 |                               <p className="text-sm font-bold">{order.id}</p>
-220 |                               <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{formatDate(order.date)}</p>
-221 |                             </div>
-222 |                           </div>
-223 |                           <div className="text-right">
-224 |                             <p className="text-sm font-black">{formatCurrency(order.amount)}</p>
-225 |                             <span className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600">
-226 |                               {order.status}
-227 |                             </span>
-228 |                           </div>
-229 |                         </div>
-230 |                       ))
-231 |                     ) : (
-232 |                       <div className="text-center py-10 opacity-50">
-233 |                         <ShoppingBag className="size-10 mx-auto mb-2 opacity-20" />
-234 |                         <p className="text-sm font-bold">No orders yet</p>
-235 |                       </div>
-236 |                     )}
-237 |                   </div>
-238 |                 </div>
-239 |               </div>
-240 |             )}
-241 | 
-242 |             {activeTab === "orders" && (
-243 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-244 |                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Full Purchase History</h3>
-245 |                 <div className="space-y-6">
-246 |                   {MOCK_ORDERS.map((order) => (
-247 |                     <div key={order.id} className="p-6 rounded-[1.5rem] border border-border/40 space-y-4">
-248 |                       <div className="flex items-center justify-between">
-249 |                         <div>
-250 |                           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Order ID</p>
-251 |                           <p className="font-black text-lg">{order.id}</p>
-252 |                         </div>
-253 |                         <div className="text-right">
-254 |                           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Date</p>
-255 |                           <p className="font-bold">{formatDate(order.date)}</p>
-256 |                         </div>
-257 |                       </div>
-258 |                       <div className="py-4 border-y border-border/40">
-259 |                         <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Items Purchased</p>
-260 |                         <div className="space-y-2">
-261 |                           {order.items.map((item, i) => (
-262 |                             <div key={i} className="flex items-center gap-2 text-sm font-medium">
-263 |                               <div className="size-1.5 rounded-full bg-primary" />
-264 |                               {item}
-265 |                             </div>
-266 |                           ))}
-267 |                         </div>
-268 |                       </div>
-269 |                       <div className="flex items-center justify-between pt-2">
-270 |                         <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-[10px] font-black uppercase tracking-widest">
-271 |                           {order.status}
-272 |                         </span>
-273 |                         <div className="flex items-center gap-4">
-274 |                           <p className="text-lg font-black">{formatCurrency(order.amount)}</p>
-275 |                           <Button variant="outline" size="sm" className="rounded-xl font-bold uppercase tracking-tighter text-[10px] h-9">
-276 |                             Invoice
-277 |                           </Button>
-278 |                         </div>
-279 |                       </div>
-280 |                     </div>
-281 |                   ))}
-282 |                 </div>
-283 |               </div>
-284 |             )}
-285 | 
-286 |             {activeTab === "settings" && (
-287 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl space-y-10">
-288 |                 <div>
-289 |                   <h3 className="text-xl font-black uppercase tracking-tighter mb-6">Security Settings</h3>
-290 |                   <div className="p-6 rounded-2xl bg-secondary/10 border border-border/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
-291 |                     <div className="flex items-center gap-4">
-292 |                       <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center">
-293 |                         <Lock className="size-6 text-primary" />
-294 |                       </div>
-295 |                       <div>
-296 |                         <p className="font-bold">Password Management</p>
-297 |                         <p className="text-xs text-muted-foreground">Request a password reset link to your email.</p>
-298 |                       </div>
-299 |                     </div>
-300 |                     <Link href="/login?message=Check your email to reset your password">
-301 |                       <Button 
-302 |                         variant="outline" 
-303 |                         className="rounded-xl font-black uppercase tracking-widest text-[10px] px-6"
-304 |                       >
-305 |                         Change Password
-306 |                       </Button>
-307 |                     </Link>
-308 |                   </div>
-309 |                 </div>
-310 | 
-311 |                 <div>
-312 |                   <h3 className="text-xl font-black uppercase tracking-tighter mb-6">Danger Zone</h3>
-313 |                   <div className="p-6 rounded-2xl bg-destructive/5 border border-destructive/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-314 |                     <div>
-315 |                       <p className="font-bold text-destructive">Delete Account</p>
-316 |                       <p className="text-xs text-muted-foreground">Permanently remove your account and all purchase history.</p>
-317 |                     </div>
-318 |                     <Button 
-319 |                       variant="destructive" 
-320 |                       className="rounded-xl font-black uppercase tracking-widest text-[10px] px-6"
-321 |                     >
-322 |                       Delete Forever
-323 |                     </Button>
-324 |                   </div>
-325 |                 </div>
-326 |               </div>
-327 |             )}
-328 |           </motion.div>
-329 |         </div>
-330 |       </div>
-331 |     </main>
-332 |   );
-333 | }
-334 |
+  3 | import React from "react";
+  4 | import { motion } from "motion/react";
+  5 | import { FiUser, FiMail, FiCalendar, FiStar, FiLayers, FiLogOut } from "react-icons/fi";
+  6 | import { useUser } from "@/lib/user-context";
+  7 | import { MOCK_PRODUCTS } from "@/lib/data";
+  8 | import Image from "next/image";
+  9 | import Link from "next/link";
+ 10 | import { Button, buttonVariants } from "@/components/ui/button";
+ 11 | import { useRouter } from "next/navigation";
+ 12 | import { cn } from "@/lib/utils";
+ 13 | 
+ 14 | export default function ProfilePage() {
+ 15 |   const { user, reviews, logout } = useUser();
+ 16 |   const router = useRouter();
+ 17 | 
+ 18 |   if (!user) {
+ 19 |     return (
+ 20 |       <div className="min-h-screen flex flex-col items-center justify-center p-6 pt-32">
+ 21 |         <div className="size-20 rounded-[2rem] bg-secondary/20 flex items-center justify-center mb-8">
+ 22 |           <FiUser className="size-10 text-muted-foreground/40" />
+ 23 |         </div>
+ 24 |         <h1 className="text-4xl font-black uppercase tracking-tighter mb-4">Please Sign In</h1>
+ 25 |         <p className="text-muted-foreground mb-8 font-medium">You need to be logged in to view your profile.</p>
+ 26 |         <Link 
+ 27 |           href="/login" 
+ 28 |           className="h-14 px-8 rounded-2xl bg-foreground text-background font-bold uppercase tracking-tight flex items-center justify-center hover:scale-[1.02] transition-all"
+ 29 |         >
+ 30 |           Login Now
+ 31 |         </Link>
+ 32 |       </div>
+ 33 |     );
+ 34 |   }
+ 35 | 
+ 36 |   const userReviews = reviews.filter(r => r.userName === user.name);
+ 37 | 
+ 38 |   const handleLogout = () => {
+ 39 |     logout();
+ 40 |     router.push("/");
+ 41 |   };
+ 42 | 
+ 43 |   return (
+ 44 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
+ 45 |       <div className="container mx-auto max-w-5xl">
+ 46 |         {/* Profile Header */}
+ 47 |         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-20">
+ 48 |           <motion.div 
+ 49 |             initial={{ opacity: 0, scale: 0.9 }}
+ 50 |             animate={{ opacity: 1, scale: 1 }}
+ 51 |             className="md:col-span-4"
+ 52 |           >
+ 53 |             <div className="aspect-square rounded-[3rem] bg-secondary/20 border border-border/40 overflow-hidden relative group shadow-2xl">
+ 54 |               {user.image ? (
+ 55 |                 <Image 
+ 56 |                   src={user.image} 
+ 57 |                   alt={user.name} 
+ 58 |                   fill 
+ 59 |                   className="object-cover transition-transform duration-500 group-hover:scale-110"
+ 60 |                   referrerPolicy="no-referrer"
+ 61 |                 />
+ 62 |               ) : (
+ 63 |                 <div className="w-full h-full flex items-center justify-center text-foreground/5 font-black text-[10rem]">
+ 64 |                   SR
+ 65 |                 </div>
+ 66 |               )}
+ 67 |             </div>
+ 68 |           </motion.div>
+ 69 | 
+ 70 |           <div className="md:col-span-8 flex flex-col justify-center">
+ 71 |             <motion.div
+ 72 |               initial={{ opacity: 0, y: 20 }}
+ 73 |               animate={{ opacity: 1, y: 0 }}
+ 74 |             >
+ 75 |               <div className="flex items-center gap-4 mb-4">
+ 76 |                 <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest border border-primary/20">
+ 77 |                   Professional Plan
+ 78 |                 </span>
+ 79 |                 <span className="text-muted-foreground font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+ 80 |                   <FiCalendar /> Joined May 2026
+ 81 |                 </span>
+ 82 |               </div>
+ 83 |               <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase mb-6 leading-none">
+ 84 |                 {user.name}
+ 85 |               </h1>
+ 86 |               <div className="flex flex-wrap items-center gap-6 mb-10 pb-10 border-b border-border/40">
+ 87 |                 <div className="flex items-center gap-2 text-muted-foreground font-bold">
+ 88 |                   <FiMail className="text-primary" />
+ 89 |                   {user.email}
+ 90 |                 </div>
+ 91 |                 <div className="flex items-center gap-2 text-muted-foreground font-bold">
+ 92 |                   <FiLayers className="text-primary" />
+ 93 |                   {userReviews.length} Reviews
+ 94 |                 </div>
+ 95 |               </div>
+ 96 | 
+ 97 |               <Button 
+ 98 |                 variant="outline" 
+ 99 |                 onClick={handleLogout}
+100 |                 className="rounded-xl border-destructive/20 text-destructive hover:bg-destructive/5 font-bold gap-2"
+101 |               >
+102 |                 <FiLogOut /> Logout
+103 |               </Button>
+104 |             </motion.div>
+105 |           </div>
+106 |         </div>
+107 | 
+108 |         {/* Reviews Section */}
+109 |         <section>
+110 |           <div className="flex items-end justify-between mb-12">
+111 |             <div>
+112 |               <h2 className="text-3xl font-black uppercase tracking-tighter mb-2">My Reviews</h2>
+113 |               <p className="text-muted-foreground font-medium text-sm italic">Sharing your experience helps the community grow.</p>
+114 |             </div>
+115 |           </div>
+116 | 
+117 |           {userReviews.length === 0 ? (
+118 |             <div className="p-20 border border-border/40 border-dashed rounded-[3rem] text-center flex flex-col items-center">
+119 |               <FiLayers className="size-12 text-muted-foreground/20 mb-4" />
+120 |               <p className="text-muted-foreground font-bold uppercase tracking-widest text-xs mb-8">You haven&apos;t written any reviews yet.</p>
+121 |               <Link href="/product" className={cn(buttonVariants(), "rounded-xl")}>
+122 |                 Explore Assets
+123 |               </Link>
+124 |             </div>
+125 |           ) : (
+126 |             <div className="grid grid-cols-1 gap-6">
+127 |               {userReviews.map((review, idx) => {
+128 |                 const product = MOCK_PRODUCTS.find(p => p.id === review.productId);
+129 |                 return (
+130 |                   <motion.div 
+131 |                     key={`user-review-${idx}`}
+132 |                     initial={{ opacity: 0, scale: 0.98 }}
+133 |                     animate={{ opacity: 1, scale: 1 }}
+134 |                     transition={{ delay: idx * 0.1 }}
+135 |                     className="p-8 border border-border/40 rounded-[2.5rem] bg-secondary/5 hover:bg-secondary/10 transition-colors"
+136 |                   >
+137 |                     <div className="flex justify-between items-start mb-6">
+138 |                       <div className="flex items-center gap-5">
+139 |                         {/* THE RED REQUEST: Show avatar in user profile reviews */}
+140 |                         <div className="size-14 rounded-full overflow-hidden border border-border/40 bg-secondary/20 shadow-lg">
+141 |                           {user.image ? (
+142 |                             <Image src={user.image} alt={user.name} width={56} height={56} referrerPolicy="no-referrer" />
+143 |                           ) : (
+144 |                             <div className="w-full h-full flex items-center justify-center bg-primary/10 text-primary">
+145 |                               <FiUser className="size-6" />
+146 |                             </div>
+147 |                           )}
+148 |                         </div>
+149 |                         <div>
+150 |                           <Link href={`/product/${review.productId}`} className="font-black uppercase tracking-tight hover:text-primary transition-colors block mb-1 underline decoration-primary/20 hover:decoration-primary/60">
+151 |                             {product?.title || "Unknown Asset"}
+152 |                           </Link>
+153 |                           <div className="flex gap-1">
+154 |                             {[...Array(5)].map((_, i) => (
+155 |                               <FiStar key={`star-${idx}-${i}`} className={cn("size-3", i < review.rating ? "text-yellow-500 fill-current" : "text-muted-foreground/20")} />
+156 |                             ))}
+157 |                           </div>
+158 |                         </div>
+159 |                       </div>
+160 |                       <span className="text-[10px] font-black font-mono text-muted-foreground uppercase opacity-40">{review.date}</span>
+161 |                     </div>
+162 |                     <p className="text-muted-foreground text-lg font-medium leading-relaxed italic bg-background/40 p-6 rounded-2xl border border-border/20">
+163 |                       &ldquo;{review.comment}&rdquo;
+164 |                     </p>
+165 |                   </motion.div>
+166 |                 );
+167 |               })}
+168 |             </div>
+169 |           )}
+170 |         </section>
+171 |       </div>
+172 |     </main>
+173 |   );
+174 | }
+175 |
 ```
 
 ### File: `apps/web/app/solution/page.tsx`
@@ -3654,7 +2973,7 @@ solorisk/
 
 ### File: `apps/web/app/layout.tsx`
 
-> 49 lines | 1.8 KB
+> 46 lines | 1.6 KB
 
 ```tsx
  1 | import type {Metadata} from 'next';
@@ -3664,48 +2983,45 @@ solorisk/
  5 | import { cn } from "@/lib/utils";
  6 | 
  7 | import { ThemeProvider } from '@/components/theme-provider';
- 8 | import { AuthProvider } from '@/lib/auth-provider';
- 9 | import { WishlistProvider } from '@/lib/wishlist-context';
-10 | import { UserProvider } from '@/lib/user-context';
-11 | import { TooltipProvider } from '@/components/ui/tooltip';
-12 | import { CartProvider } from '@/lib/cart-context';
-13 | import { CookieConsent } from '@/components/cookie-consent';
-14 | import { Footer } from '@/components/footer';
-15 | 
-16 | const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-17 | 
-18 | export const metadata: Metadata = {
-19 |   title: 'Solo Risk Digital Shop',
-20 |   description: 'Premium digital assets and custom software solutions.',
-21 | };
-22 | 
-23 | export default function RootLayout({children}: {children: React.ReactNode}) {
-24 |   return (
-25 |     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
-26 |       <body suppressHydrationWarning className="antialiased">
-27 |         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-28 |           <AuthProvider>
-29 |             <TooltipProvider>
-30 |               <WishlistProvider>
-31 |                 <UserProvider>
-32 |                   <CartProvider>
-33 |                     <Navbar />
-34 |                     <div className="flex flex-col min-h-screen">
-35 |                       {children}
-36 |                     </div>
-37 |                     <Footer />
-38 |                     <CookieConsent />
-39 |                   </CartProvider>
-40 |                 </UserProvider>
-41 |               </WishlistProvider>
-42 |             </TooltipProvider>
-43 |           </AuthProvider>
-44 |         </ThemeProvider>
-45 |       </body>
-46 |     </html>
-47 |   );
-48 | }
-49 |
+ 8 | import { WishlistProvider } from '@/lib/wishlist-context';
+ 9 | import { UserProvider } from '@/lib/user-context';
+10 | import { TooltipProvider } from '@/components/ui/tooltip';
+11 | import { CartProvider } from '@/lib/cart-context';
+12 | import { CookieConsent } from '@/components/cookie-consent';
+13 | import { Footer } from '@/components/footer';
+14 | 
+15 | const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+16 | 
+17 | export const metadata: Metadata = {
+18 |   title: 'Solo Risk Digital Shop',
+19 |   description: 'Premium digital assets and custom software solutions.',
+20 | };
+21 | 
+22 | export default function RootLayout({children}: {children: React.ReactNode}) {
+23 |   return (
+24 |     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
+25 |       <body suppressHydrationWarning className="antialiased">
+26 |         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+27 |           <TooltipProvider>
+28 |             <WishlistProvider>
+29 |               <UserProvider>
+30 |                 <CartProvider>
+31 |                   <Navbar />
+32 |                   <div className="flex flex-col min-h-screen">
+33 |                     {children}
+34 |                   </div>
+35 |                   <Footer />
+36 |                   <CookieConsent />
+37 |                 </CartProvider>
+38 |               </UserProvider>
+39 |             </WishlistProvider>
+40 |           </TooltipProvider>
+41 |         </ThemeProvider>
+42 |       </body>
+43 |     </html>
+44 |   );
+45 | }
+46 |
 ```
 
 ### File: `apps/web/app/page.tsx`
@@ -4932,7 +4248,7 @@ solorisk/
 
 ### File: `apps/web/components/navbar.tsx`
 
-> 344 lines | 15.7 KB
+> 332 lines | 15.1 KB
 
 ```tsx
   1 | 'use client';
@@ -4947,338 +4263,326 @@ solorisk/
  10 | import { Button, buttonVariants } from '@/components/ui/button';
  11 | import { useCart } from '@/lib/cart-context';
  12 | import { useUser } from '@/lib/user-context';
- 13 | import { useAuth } from '@/lib/auth-provider';
- 14 | import { CATEGORIES } from '@/lib/data';
- 15 | import Image from 'next/image';
- 16 | 
- 17 | const NAV_LINKS = [
- 18 |   { label: 'Home', href: '/' },
- 19 |   { label: 'Products', href: '/product' },
- 20 |   { label: 'Ai Content', href: '/ai-content' },
- 21 |   { label: 'Hire Us', href: '/solution' },
- 22 |   { label: 'About', href: '/about' },
- 23 | ];
- 24 | 
- 25 | export function Navbar() {
- 26 |   const [isOpen, setIsOpen] = useState(false);
- 27 |   const [scrolled, setScrolled] = useState(false);
- 28 |   const [mounted, setMounted] = useState(false);
- 29 |   const { theme, setTheme } = useTheme();
- 30 |   const pathname = usePathname();
- 31 |   const { totalItems } = useCart();
- 32 |   const { user, profile, signOut } = useAuth();
- 33 |   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
- 34 | 
- 35 |   useEffect(() => {
- 36 |     requestAnimationFrame(() => setMounted(true));
- 37 |     const handleScroll = () => setScrolled(window.scrollY > 20);
- 38 |     window.addEventListener('scroll', handleScroll);
- 39 |     return () => window.removeEventListener('scroll', handleScroll);
- 40 |   }, []);
- 41 | 
- 42 |   return (
- 43 |     <nav
- 44 |       className={cn(
- 45 |         'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b',
- 46 |         scrolled
- 47 |           ? 'bg-background/80 backdrop-blur-xl border-border/40 py-3'
- 48 |           : 'bg-transparent border-transparent py-5'
- 49 |       )}
- 50 |     >
- 51 |       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
- 52 |         {/* Logo */}
- 53 |         <Link href="/" className="flex items-center gap-1.5 md:gap-2 group shrink-0">
- 54 |           <div className="size-7 md:size-8 rounded-lg bg-foreground text-background flex items-center justify-center font-bold text-lg md:text-xl group-hover:scale-110 transition-transform">
- 55 |             S
- 56 |           </div>
- 57 |           <span className="font-black tracking-tighter text-lg md:text-xl">SOLO RISK</span>
- 58 |         </Link>
- 59 | 
- 60 |         {/* Desktop Nav */}
- 61 |         <div className="hidden lg:flex items-center gap-1">
- 62 |           {NAV_LINKS.map((link) => (
- 63 |             <div key={`nav-container-${link.href}`} className="relative group/nav-item">
- 64 |               <Link
- 65 |                 href={link.href}
- 66 |                 className={cn(
- 67 |                   'px-4 py-2 text-sm font-medium rounded-full transition-all relative inline-flex items-center gap-1',
- 68 |                   pathname === link.href || (link.label === 'Products' && pathname.startsWith('/product'))
- 69 |                     ? 'text-foreground bg-secondary/20'
- 70 |                     : 'text-muted-foreground hover:text-foreground hover:bg-secondary/10'
- 71 |                 )}
- 72 |               >
- 73 |                 {link.label}
- 74 |                 {(pathname === link.href || (link.label === 'Products' && pathname.startsWith('/product'))) && (
- 75 |                   <motion.div
- 76 |                     layoutId="active-nav"
- 77 |                     className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-foreground"
- 78 |                   />
- 79 |                 )}
- 80 |               </Link>
- 81 | 
- 82 |               {/* Products Dropdown */}
- 83 |               {link.label === 'Products' && (
- 84 |                 <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover/nav-item:opacity-100 group-hover/nav-item:visible transition-all duration-300 translate-y-2 group-hover/nav-item:translate-y-0 z-[60]">
- 85 |                   <div className="w-[600px] bg-background/80 backdrop-blur-2xl border border-border/40 rounded-[2.5rem] shadow-2xl p-8 grid grid-cols-2 gap-8 ring-1 ring-black/5 dark:ring-white/5">
- 86 |                     <div className="flex flex-col gap-6">
- 87 |                       <div className="space-y-1">
- 88 |                         <h3 className="text-[10px] font-black uppercase tracking-widest text-primary">Discover</h3>
- 89 |                         <p className="text-xl font-black tracking-tight uppercase">Categories</p>
- 90 |                       </div>
- 91 |                       <div className="grid gap-2">
- 92 |                         {CATEGORIES.map((cat) => (
- 93 |                           <Link
- 94 |                             key={`nav-cat-${cat.name}`}
- 95 |                             href={`/product?category=${encodeURIComponent(cat.name)}`}
- 96 |                             className="group/cat-item flex flex-col p-4 rounded-2xl hover:bg-secondary/50 transition-all border border-transparent hover:border-border/40"
- 97 |                           >
- 98 |                             <span className="font-bold text-sm group-hover/cat-item:text-primary transition-colors">{cat.name}</span>
- 99 |                             <span className="text-[10px] text-muted-foreground line-clamp-1">{cat.description}</span>
-100 |                           </Link>
-101 |                         ))}
-102 |                       </div>
-103 |                     </div>
-104 |                     
-105 |                     <div className="flex flex-col gap-6 bg-secondary/20 rounded-[1.5rem] p-6 justify-between">
-106 |                       <div className="space-y-4">
-107 |                         <div className="size-12 rounded-2xl bg-foreground text-background flex items-center justify-center font-bold text-2xl">
-108 |                           S
-109 |                         </div>
-110 |                         <div className="space-y-2">
-111 |                           <h4 className="font-black uppercase tracking-tight">Need a Custom Solution?</h4>
-112 |                           <p className="text-xs text-muted-foreground leading-relaxed">
-113 |                             Beyond templates, we build high-performance software tailored to your specific workflow.
-114 |                           </p>
-115 |                         </div>
-116 |                       </div>
-117 |                       <Link 
-118 |                         href="/solution"
-119 |                         className="inline-flex items-center justify-center h-12 px-6 rounded-xl bg-foreground text-background text-xs font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all"
-120 |                       >
-121 |                         View Services
-122 |                       </Link>
-123 |                     </div>
-124 |                   </div>
-125 |                 </div>
-126 |               )}
-127 |             </div>
-128 |           ))}
-129 |         </div>
-130 | 
-131 |         {/* Actions - Combined some on smaller desktop/tablet */}
-132 |         <div className="hidden lg:flex items-center gap-2 lg:gap-3">
-133 |           <div className="flex items-center gap-2">
-134 |             <Button 
-135 |               variant="ghost" 
-136 |               size="icon" 
-137 |               className="rounded-full"
-138 |               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-139 |             >
-140 |               {mounted && (theme === 'dark' ? <FiMoon className="size-5" /> : <FiSun className="size-5" />)}
-141 |               {!mounted && <div className="size-5" />}
-142 |             </Button>
-143 |             <Link 
-144 |               href="/wishlist" 
-145 |               className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full")}
-146 |             >
-147 |               <FiHeart className="size-5" />
-148 |             </Link>
-149 |           </div>
-150 |           <Link 
-151 |             href="/cart" 
-152 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full relative")}
-153 |           >
-154 |             <FiShoppingCart className="size-5" />
-155 |             {mounted && totalItems > 0 && (
-156 |               <span className="absolute -top-1 -right-1 size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center shadow-lg">
-157 |                 {totalItems}
-158 |               </span>
-159 |             )}
-160 |           </Link>
-161 |           
-162 |           {user ? (
-163 |             <div className="relative">
-164 |               <button 
-165 |                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-166 |                 className="size-10 rounded-full border border-border/40 overflow-hidden hover:ring-2 hover:ring-primary/20 transition-all flex items-center justify-center bg-secondary/50"
-167 |               >
-168 |                 {profile?.avatar_url ? (
-169 |                   <Image src={profile.avatar_url} alt={profile.full_name || 'User'} width={40} height={40} referrerPolicy="no-referrer" />
-170 |                 ) : (
-171 |                   <FiUser className="size-5" />
-172 |                 )}
-173 |               </button>
-174 |               
-175 |               <AnimatePresence>
-176 |                 {isUserMenuOpen && (
-177 |                   <>
-178 |                     <motion.div 
-179 |                       initial={{ opacity: 0 }}
-180 |                       animate={{ opacity: 1 }}
-181 |                       exit={{ opacity: 0 }}
-182 |                       className="fixed inset-0 z-40" 
-183 |                       onClick={() => setIsUserMenuOpen(false)}
-184 |                     />
-185 |                     <motion.div
-186 |                       initial={{ opacity: 0, y: 10, scale: 0.95 }}
-187 |                       animate={{ opacity: 1, y: 0, scale: 1 }}
-188 |                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
-189 |                       className="absolute top-full right-0 mt-4 w-56 bg-background/80 backdrop-blur-2xl border border-border/40 rounded-2xl shadow-2xl p-2 z-50 overflow-hidden"
-190 |                     >
-191 |                       <div className="px-3 py-2 border-b border-border/40 mb-1">
-192 |                         <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Account</p>
-193 |                         <p className="font-bold truncate">{profile?.full_name || user.email}</p>
-194 |                       </div>
-195 |                       <Link 
-196 |                         href="/profile"
-197 |                         onClick={() => setIsUserMenuOpen(false)}
-198 |                         className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold hover:bg-secondary/50 rounded-xl transition-colors mb-1"
-199 |                       >
-200 |                         <FiUser /> Profile
-201 |                       </Link>
-202 |                       <button 
-203 |                         onClick={() => { signOut(); setIsUserMenuOpen(false); }}
-204 |                         className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-destructive hover:bg-destructive/5 rounded-xl transition-colors"
-205 |                       >
-206 |                         <FiLogOut /> Logout
-207 |                       </button>
-208 |                     </motion.div>
-209 |                   </>
-210 |                 )}
-211 |               </AnimatePresence>
-212 |             </div>
-213 |           ) : (
-214 |             <Link 
-215 |               href="/login" 
-216 |               className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full")}
-217 |             >
-218 |               <FiUser className="size-5" />
-219 |             </Link>
-220 |           )}
-221 |         </div>
-222 | 
-223 |         {/* Mobile Toggle & Actions */}
-224 |         <div className="flex items-center gap-2 lg:hidden">
-225 |           <Button 
-226 |             variant="ghost" 
-227 |             size="icon" 
-228 |             className="rounded-full hidden md:flex"
-229 |             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-230 |           >
-231 |             {mounted && (theme === 'dark' ? <FiSun className="size-5" /> : <FiMoon className="size-5" />)}
-232 |             {!mounted && <div className="size-5" />}
-233 |           </Button>
-234 |           <Link 
-235 |             href="/login" 
-236 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full bg-secondary/20")}
-237 |           >
-238 |             <FiUser className="size-5" />
-239 |           </Link>
-240 |           <Link 
-241 |             href="/cart" 
-242 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full relative bg-secondary/20")}
-243 |           >
-244 |             <FiShoppingCart className="size-5" />
-245 |             {mounted && totalItems > 0 && (
-246 |               <span className="absolute -top-1 -right-1 size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center shadow-lg">
-247 |                 {totalItems}
-248 |               </span>
-249 |             )}
-250 |           </Link>
-251 |           <Button
-252 |             variant="ghost" 
-253 |             size="icon"
-254 |             onClick={() => setIsOpen(!isOpen)}
-255 |             className="rounded-full"
-256 |           >
-257 |             {isOpen ? <FiX className="size-6" /> : <FiMenu className="size-6" />}
-258 |           </Button>
-259 |         </div>
-260 |       </div>
-261 | 
-262 |       {/* Mobile Menu */}
-263 |       <AnimatePresence>
-264 |         {isOpen && (
-265 |           <motion.div
-266 |             initial={{ opacity: 0, height: 0 }}
-267 |             animate={{ opacity: 1, height: 'auto' }}
-268 |             exit={{ opacity: 0, height: 0 }}
-269 |             className="lg:hidden bg-background border-b border-border/40 overflow-hidden"
-270 |           >
-271 |             <div className="px-6 py-8 flex flex-col gap-4">
-272 |               {NAV_LINKS.map((link) => (
-273 |                 <Link
-274 |                   key={`mobile-nav-${link.href}`}
-275 |                   href={link.href}
-276 |                   onClick={() => setIsOpen(false)}
-277 |                   className={cn(
-278 |                     'text-2xl font-bold tracking-tight py-2',
-279 |                     pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-280 |                   )}
-281 |                 >
-282 |                   {link.label}
-283 |                 </Link>
-284 |               ))}
-285 |               <div className="pt-6 border-t border-border/40 flex flex-col gap-4">
-286 |                 <div className="flex items-center justify-between px-2">
-287 |                   <span className="text-sm font-medium text-muted-foreground uppercase tracking-widest text-[10px]">Theme</span>
-288 |                   <Button 
-289 |                     variant="ghost" 
-290 |                     size="sm" 
-291 |                     className="gap-2 rounded-xl"
-292 |                     onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-293 |                   >
-294 |                     {mounted && (theme === 'dark' ? (
-295 |                       <><FiSun className="size-4" /> Light Mode</>
-296 |                     ) : (
-297 |                       <><FiMoon className="size-4" /> Dark Mode</>
-298 |                     ))}
-299 |                   </Button>
-300 |                 </div>
-301 |                 <Link
-302 |                   href="/login"
-303 |                   onClick={() => setIsOpen(false)}
-304 |                   className={cn(buttonVariants(), "flex items-center justify-center gap-2")}
-305 |                 >
-306 |                   <FiUser /> Account
-307 |                 </Link>
-308 |                 <Link 
-309 |                   href="/wishlist"
-310 |                   onClick={() => setIsOpen(false)}
-311 |                   className={cn(buttonVariants({ variant: "outline" }), "gap-2")}
-312 |                 >
-313 |                    <FiHeart /> Wishlist
-314 |                 </Link>
-315 |                 <Link 
-316 |                   href="/cart"
-317 |                   onClick={() => setIsOpen(false)}
-318 |                   className={cn(buttonVariants({ variant: "outline" }), "gap-2 relative justify-start")}
-319 |                 >
-320 |                   <FiShoppingCart /> Cart
-321 |                   {mounted && totalItems > 0 && (
-322 |                     <span className="ml-auto size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center">
-323 |                       {totalItems}
-324 |                     </span>
-325 |                   )}
-326 |                 </Link>
-327 | 
-328 |                 {user && (
-329 |                   <button
-330 |                     onClick={() => { signOut(); setIsOpen(false); }}
-331 |                     className={cn(buttonVariants({ variant: "destructive" }), "gap-2 mt-2")}
-332 |                   >
-333 |                     <FiLogOut /> Logout
-334 |                   </button>
-335 |                 )}
-336 |               </div>
-337 |             </div>
-338 |           </motion.div>
-339 |         )}
-340 |       </AnimatePresence>
-341 |     </nav>
-342 |   );
-343 | }
-344 |
+ 13 | import { CATEGORIES } from '@/lib/data';
+ 14 | import Image from 'next/image';
+ 15 | 
+ 16 | const NAV_LINKS = [
+ 17 |   { label: 'Home', href: '/' },
+ 18 |   { label: 'Products', href: '/product' },
+ 19 |   { label: 'Ai Content', href: '/ai-content' },
+ 20 |   { label: 'Hire Us', href: '/solution' },
+ 21 |   { label: 'About', href: '/about' },
+ 22 | ];
+ 23 | 
+ 24 | export function Navbar() {
+ 25 |   const [isOpen, setIsOpen] = useState(false);
+ 26 |   const [scrolled, setScrolled] = useState(false);
+ 27 |   const [mounted, setMounted] = useState(false);
+ 28 |   const { theme, setTheme } = useTheme();
+ 29 |   const pathname = usePathname();
+ 30 |   const { totalItems } = useCart();
+ 31 |   const { user, logout } = useUser();
+ 32 |   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+ 33 | 
+ 34 |   useEffect(() => {
+ 35 |     requestAnimationFrame(() => setMounted(true));
+ 36 |     const handleScroll = () => setScrolled(window.scrollY > 20);
+ 37 |     window.addEventListener('scroll', handleScroll);
+ 38 |     return () => window.removeEventListener('scroll', handleScroll);
+ 39 |   }, []);
+ 40 | 
+ 41 |   return (
+ 42 |     <nav
+ 43 |       className={cn(
+ 44 |         'fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b',
+ 45 |         scrolled
+ 46 |           ? 'bg-background/80 backdrop-blur-xl border-border/40 py-3'
+ 47 |           : 'bg-transparent border-transparent py-5'
+ 48 |       )}
+ 49 |     >
+ 50 |       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
+ 51 |         {/* Logo */}
+ 52 |         <Link href="/" className="flex items-center gap-1.5 md:gap-2 group shrink-0">
+ 53 |           <div className="size-7 md:size-8 rounded-lg bg-foreground text-background flex items-center justify-center font-bold text-lg md:text-xl group-hover:scale-110 transition-transform">
+ 54 |             S
+ 55 |           </div>
+ 56 |           <span className="font-black tracking-tighter text-lg md:text-xl">SOLO RISK</span>
+ 57 |         </Link>
+ 58 | 
+ 59 |         {/* Desktop Nav */}
+ 60 |         <div className="hidden lg:flex items-center gap-1">
+ 61 |           {NAV_LINKS.map((link) => (
+ 62 |             <div key={`nav-container-${link.href}`} className="relative group/nav-item">
+ 63 |               <Link
+ 64 |                 href={link.href}
+ 65 |                 className={cn(
+ 66 |                   'px-4 py-2 text-sm font-medium rounded-full transition-all relative inline-flex items-center gap-1',
+ 67 |                   pathname === link.href || (link.label === 'Products' && pathname.startsWith('/product'))
+ 68 |                     ? 'text-foreground bg-secondary/20'
+ 69 |                     : 'text-muted-foreground hover:text-foreground hover:bg-secondary/10'
+ 70 |                 )}
+ 71 |               >
+ 72 |                 {link.label}
+ 73 |                 {(pathname === link.href || (link.label === 'Products' && pathname.startsWith('/product'))) && (
+ 74 |                   <motion.div
+ 75 |                     layoutId="active-nav"
+ 76 |                     className="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-foreground"
+ 77 |                   />
+ 78 |                 )}
+ 79 |               </Link>
+ 80 | 
+ 81 |               {/* Products Dropdown */}
+ 82 |               {link.label === 'Products' && (
+ 83 |                 <div className="absolute top-full left-0 pt-4 opacity-0 invisible group-hover/nav-item:opacity-100 group-hover/nav-item:visible transition-all duration-300 translate-y-2 group-hover/nav-item:translate-y-0 z-[60]">
+ 84 |                   <div className="w-[600px] bg-background/80 backdrop-blur-2xl border border-border/40 rounded-[2.5rem] shadow-2xl p-8 grid grid-cols-2 gap-8 ring-1 ring-black/5 dark:ring-white/5">
+ 85 |                     <div className="flex flex-col gap-6">
+ 86 |                       <div className="space-y-1">
+ 87 |                         <h3 className="text-[10px] font-black uppercase tracking-widest text-primary">Discover</h3>
+ 88 |                         <p className="text-xl font-black tracking-tight uppercase">Categories</p>
+ 89 |                       </div>
+ 90 |                       <div className="grid gap-2">
+ 91 |                         {CATEGORIES.map((cat) => (
+ 92 |                           <Link
+ 93 |                             key={`nav-cat-${cat.name}`}
+ 94 |                             href={`/product?category=${encodeURIComponent(cat.name)}`}
+ 95 |                             className="group/cat-item flex flex-col p-4 rounded-2xl hover:bg-secondary/50 transition-all border border-transparent hover:border-border/40"
+ 96 |                           >
+ 97 |                             <span className="font-bold text-sm group-hover/cat-item:text-primary transition-colors">{cat.name}</span>
+ 98 |                             <span className="text-[10px] text-muted-foreground line-clamp-1">{cat.description}</span>
+ 99 |                           </Link>
+100 |                         ))}
+101 |                       </div>
+102 |                     </div>
+103 |                     
+104 |                     <div className="flex flex-col gap-6 bg-secondary/20 rounded-[1.5rem] p-6 justify-between">
+105 |                       <div className="space-y-4">
+106 |                         <div className="size-12 rounded-2xl bg-foreground text-background flex items-center justify-center font-bold text-2xl">
+107 |                           S
+108 |                         </div>
+109 |                         <div className="space-y-2">
+110 |                           <h4 className="font-black uppercase tracking-tight">Need a Custom Solution?</h4>
+111 |                           <p className="text-xs text-muted-foreground leading-relaxed">
+112 |                             Beyond templates, we build high-performance software tailored to your specific workflow.
+113 |                           </p>
+114 |                         </div>
+115 |                       </div>
+116 |                       <Link 
+117 |                         href="/solution"
+118 |                         className="inline-flex items-center justify-center h-12 px-6 rounded-xl bg-foreground text-background text-xs font-black uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all"
+119 |                       >
+120 |                         View Services
+121 |                       </Link>
+122 |                     </div>
+123 |                   </div>
+124 |                 </div>
+125 |               )}
+126 |             </div>
+127 |           ))}
+128 |         </div>
+129 | 
+130 |         {/* Actions - Combined some on smaller desktop/tablet */}
+131 |         <div className="hidden lg:flex items-center gap-2 lg:gap-3">
+132 |           <div className="flex items-center gap-2">
+133 |             <Button 
+134 |               variant="ghost" 
+135 |               size="icon" 
+136 |               className="rounded-full"
+137 |               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+138 |             >
+139 |               {mounted && (theme === 'dark' ? <FiMoon className="size-5" /> : <FiSun className="size-5" />)}
+140 |               {!mounted && <div className="size-5" />}
+141 |             </Button>
+142 |             <Link 
+143 |               href="/wishlist" 
+144 |               className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full")}
+145 |             >
+146 |               <FiHeart className="size-5" />
+147 |             </Link>
+148 |           </div>
+149 |           <Link 
+150 |             href="/cart" 
+151 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full relative")}
+152 |           >
+153 |             <FiShoppingCart className="size-5" />
+154 |             {mounted && totalItems > 0 && (
+155 |               <span className="absolute -top-1 -right-1 size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center shadow-lg">
+156 |                 {totalItems}
+157 |               </span>
+158 |             )}
+159 |           </Link>
+160 |           
+161 |           {user ? (
+162 |             <div className="relative">
+163 |               <button 
+164 |                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+165 |                 className="size-10 rounded-full border border-border/40 overflow-hidden hover:ring-2 hover:ring-primary/20 transition-all"
+166 |               >
+167 |                 {user.image && (
+168 |                   <Image src={user.image} alt={user.name} width={40} height={40} referrerPolicy="no-referrer" />
+169 |                 )}
+170 |               </button>
+171 |               
+172 |               <AnimatePresence>
+173 |                 {isUserMenuOpen && (
+174 |                   <>
+175 |                     <motion.div 
+176 |                       initial={{ opacity: 0 }}
+177 |                       animate={{ opacity: 1 }}
+178 |                       exit={{ opacity: 0 }}
+179 |                       className="fixed inset-0 z-40" 
+180 |                       onClick={() => setIsUserMenuOpen(false)}
+181 |                     />
+182 |                     <motion.div
+183 |                       initial={{ opacity: 0, y: 10, scale: 0.95 }}
+184 |                       animate={{ opacity: 1, y: 0, scale: 1 }}
+185 |                       exit={{ opacity: 0, y: 10, scale: 0.95 }}
+186 |                       className="absolute top-full right-0 mt-4 w-56 bg-background/80 backdrop-blur-2xl border border-border/40 rounded-2xl shadow-2xl p-2 z-50 overflow-hidden"
+187 |                     >
+188 |                       <div className="px-3 py-2 border-b border-border/40 mb-1">
+189 |                         <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Account</p>
+190 |                         <p className="font-bold truncate">{user.name}</p>
+191 |                       </div>
+192 |                       <Link 
+193 |                         href="/profile"
+194 |                         onClick={() => setIsUserMenuOpen(false)}
+195 |                         className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold hover:bg-secondary/50 rounded-xl transition-colors mb-1"
+196 |                       >
+197 |                         <FiUser /> Profile
+198 |                       </Link>
+199 |                       <button 
+200 |                         onClick={() => { logout(); setIsUserMenuOpen(false); }}
+201 |                         className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-destructive hover:bg-destructive/5 rounded-xl transition-colors"
+202 |                       >
+203 |                         <FiLogOut /> Logout
+204 |                       </button>
+205 |                     </motion.div>
+206 |                   </>
+207 |                 )}
+208 |               </AnimatePresence>
+209 |             </div>
+210 |           ) : (
+211 |             <Link 
+212 |               href="/login" 
+213 |               className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full")}
+214 |             >
+215 |               <FiUser className="size-5" />
+216 |             </Link>
+217 |           )}
+218 |         </div>
+219 | 
+220 |         {/* Mobile Toggle & Actions */}
+221 |         <div className="flex items-center gap-2 lg:hidden">
+222 |           <Button 
+223 |             variant="ghost" 
+224 |             size="icon" 
+225 |             className="rounded-full hidden md:flex"
+226 |             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+227 |           >
+228 |             {mounted && (theme === 'dark' ? <FiSun className="size-5" /> : <FiMoon className="size-5" />)}
+229 |             {!mounted && <div className="size-5" />}
+230 |           </Button>
+231 |           <Link 
+232 |             href="/login" 
+233 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full bg-secondary/20")}
+234 |           >
+235 |             <FiUser className="size-5" />
+236 |           </Link>
+237 |           <Link 
+238 |             href="/cart" 
+239 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full relative bg-secondary/20")}
+240 |           >
+241 |             <FiShoppingCart className="size-5" />
+242 |             {mounted && totalItems > 0 && (
+243 |               <span className="absolute -top-1 -right-1 size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center shadow-lg">
+244 |                 {totalItems}
+245 |               </span>
+246 |             )}
+247 |           </Link>
+248 |           <Button
+249 |             variant="ghost" 
+250 |             size="icon"
+251 |             onClick={() => setIsOpen(!isOpen)}
+252 |             className="rounded-full"
+253 |           >
+254 |             {isOpen ? <FiX className="size-6" /> : <FiMenu className="size-6" />}
+255 |           </Button>
+256 |         </div>
+257 |       </div>
+258 | 
+259 |       {/* Mobile Menu */}
+260 |       <AnimatePresence>
+261 |         {isOpen && (
+262 |           <motion.div
+263 |             initial={{ opacity: 0, height: 0 }}
+264 |             animate={{ opacity: 1, height: 'auto' }}
+265 |             exit={{ opacity: 0, height: 0 }}
+266 |             className="lg:hidden bg-background border-b border-border/40 overflow-hidden"
+267 |           >
+268 |             <div className="px-6 py-8 flex flex-col gap-4">
+269 |               {NAV_LINKS.map((link) => (
+270 |                 <Link
+271 |                   key={`mobile-nav-${link.href}`}
+272 |                   href={link.href}
+273 |                   onClick={() => setIsOpen(false)}
+274 |                   className={cn(
+275 |                     'text-2xl font-bold tracking-tight py-2',
+276 |                     pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+277 |                   )}
+278 |                 >
+279 |                   {link.label}
+280 |                 </Link>
+281 |               ))}
+282 |               <div className="pt-6 border-t border-border/40 flex flex-col gap-4">
+283 |                 <div className="flex items-center justify-between px-2">
+284 |                   <span className="text-sm font-medium text-muted-foreground uppercase tracking-widest text-[10px]">Theme</span>
+285 |                   <Button 
+286 |                     variant="ghost" 
+287 |                     size="sm" 
+288 |                     className="gap-2 rounded-xl"
+289 |                     onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+290 |                   >
+291 |                     {mounted && (theme === 'dark' ? (
+292 |                       <><FiSun className="size-4" /> Light Mode</>
+293 |                     ) : (
+294 |                       <><FiMoon className="size-4" /> Dark Mode</>
+295 |                     ))}
+296 |                   </Button>
+297 |                 </div>
+298 |                 <Link
+299 |                   href="/login"
+300 |                   onClick={() => setIsOpen(false)}
+301 |                   className={cn(buttonVariants(), "flex items-center justify-center gap-2")}
+302 |                 >
+303 |                   <FiUser /> Account
+304 |                 </Link>
+305 |                 <Link 
+306 |                   href="/wishlist"
+307 |                   onClick={() => setIsOpen(false)}
+308 |                   className={cn(buttonVariants({ variant: "outline" }), "gap-2")}
+309 |                 >
+310 |                    <FiHeart /> Wishlist
+311 |                 </Link>
+312 |                 <Link 
+313 |                   href="/cart"
+314 |                   onClick={() => setIsOpen(false)}
+315 |                   className={cn(buttonVariants({ variant: "outline" }), "gap-2 relative justify-start")}
+316 |                 >
+317 |                    <FiShoppingCart /> Cart
+318 |                    {mounted && totalItems > 0 && (
+319 |                      <span className="ml-auto size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center">
+320 |                        {totalItems}
+321 |                      </span>
+322 |                    )}
+323 |                 </Link>
+324 |               </div>
+325 |             </div>
+326 |           </motion.div>
+327 |         )}
+328 |       </AnimatePresence>
+329 |     </nav>
+330 |   );
+331 | }
+332 |
 ```
 
 ### File: `apps/web/components/product-actions.tsx`
@@ -5845,7 +5149,7 @@ solorisk/
 
 ### File: `apps/web/components/product-search-sort.tsx`
 
-> 172 lines | 8.1 KB
+> 172 lines | 8.0 KB
 
 ```tsx
   1 | 'use client';
@@ -6300,237 +5604,6 @@ solorisk/
 20 |
 ```
 
-### File: `apps/web/lib/supabase/client.ts`
-
-> 9 lines | 0.2 KB
-
-```typescript
-1 | import { createBrowserClient } from '@supabase/ssr'
-2 | 
-3 | export function createClient() {
-4 |   return createBrowserClient(
-5 |     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-6 |     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-7 |   )
-8 | }
-9 |
-```
-
-### File: `apps/web/lib/supabase/middleware.ts`
-
-> 61 lines | 1.5 KB
-
-```typescript
- 1 | import { createServerClient, type CookieOptions } from '@supabase/ssr'
- 2 | import { NextResponse, type NextRequest } from 'next/server'
- 3 | 
- 4 | export async function updateSession(request: NextRequest) {
- 5 |   let response = NextResponse.next({
- 6 |     request: {
- 7 |       headers: request.headers,
- 8 |     },
- 9 |   })
-10 | 
-11 |   const supabase = createServerClient(
-12 |     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-13 |     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-14 |     {
-15 |       cookies: {
-16 |         get(name: string) {
-17 |           return request.cookies.get(name)?.value
-18 |         },
-19 |         set(name: string, value: string, options: CookieOptions) {
-20 |           request.cookies.set({
-21 |             name,
-22 |             value,
-23 |             ...options,
-24 |           })
-25 |           response = NextResponse.next({
-26 |             request: {
-27 |               headers: request.headers,
-28 |             },
-29 |           })
-30 |           response.cookies.set({
-31 |             name,
-32 |             value,
-33 |             ...options,
-34 |           })
-35 |         },
-36 |         remove(name: string, options: CookieOptions) {
-37 |           request.cookies.set({
-38 |             name,
-39 |             value: '',
-40 |             ...options,
-41 |           })
-42 |           response = NextResponse.next({
-43 |             request: {
-44 |               headers: request.headers,
-45 |             },
-46 |           })
-47 |           response.cookies.set({
-48 |             name,
-49 |             value: '',
-50 |             ...options,
-51 |           })
-52 |         },
-53 |       },
-54 |     }
-55 |   )
-56 | 
-57 |   await supabase.auth.getUser()
-58 | 
-59 |   return response
-60 | }
-61 |
-```
-
-### File: `apps/web/lib/supabase/server.ts`
-
-> 37 lines | 1.2 KB
-
-```typescript
- 1 | import { createServerClient, type CookieOptions } from '@supabase/ssr'
- 2 | import { cookies } from 'next/headers'
- 3 | 
- 4 | export async function createClient() {
- 5 |   const cookieStore = await cookies()
- 6 | 
- 7 |   return createServerClient(
- 8 |     process.env.NEXT_PUBLIC_SUPABASE_URL!,
- 9 |     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-10 |     {
-11 |       cookies: {
-12 |         get(name: string) {
-13 |           return cookieStore.get(name)?.value
-14 |         },
-15 |         set(name: string, value: string, options: CookieOptions) {
-16 |           try {
-17 |             cookieStore.set({ name, value, ...options })
-18 |           } catch (error) {
-19 |             // The `set` method was called from a Server Component.
-20 |             // This can be ignored if you have middleware refreshing
-21 |             // user sessions.
-22 |           }
-23 |         },
-24 |         remove(name: string, options: CookieOptions) {
-25 |           try {
-26 |             cookieStore.set({ name, value: '', ...options })
-27 |           } catch (error) {
-28 |             // The `remove` method was called from a Server Component.
-29 |             // This can be ignored if you have middleware refreshing
-30 |             // user sessions.
-31 |           }
-32 |         },
-33 |       },
-34 |     }
-35 |   )
-36 | }
-37 |
-```
-
-### File: `apps/web/lib/auth-provider.tsx`
-
-> 96 lines | 2.2 KB
-
-```tsx
- 1 | 'use client'
- 2 | 
- 3 | import React, { createContext, useContext, useEffect, useState } from 'react'
- 4 | import { createClient } from '@/lib/supabase/client'
- 5 | import { type User } from '@supabase/supabase-js'
- 6 | 
- 7 | export interface Profile {
- 8 |   id: string
- 9 |   email: string
-10 |   full_name: string | null
-11 |   avatar_url: string | null
-12 |   role: string
-13 |   created_at: string
-14 | }
-15 | 
-16 | interface AuthContextType {
-17 |   user: User | null
-18 |   profile: Profile | null
-19 |   role: string | null
-20 |   isLoading: boolean
-21 |   signOut: () => Promise<void>
-22 | }
-23 | 
-24 | const AuthContext = createContext<AuthContextType | undefined>(undefined)
-25 | 
-26 | export function AuthProvider({ children }: { children: React.ReactNode }) {
-27 |   const [user, setUser] = useState<User | null>(null)
-28 |   const [profile, setProfile] = useState<Profile | null>(null)
-29 |   const [isLoading, setIsLoading] = useState(true)
-30 |   const supabase = createClient()
-31 | 
-32 |   const fetchProfile = async (userId: string) => {
-33 |     try {
-34 |       const { data, error } = await supabase
-35 |         .from('profiles')
-36 |         .select('*')
-37 |         .eq('id', userId)
-38 |         .single()
-39 | 
-40 |       if (error) throw error
-41 |       setProfile(data)
-42 |     } catch (error) {
-43 |       console.error('Error fetching profile:', error)
-44 |       setProfile(null)
-45 |     }
-46 |   }
-47 | 
-48 |   useEffect(() => {
-49 |     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-50 |       async (event, session) => {
-51 |         const currentUser = session?.user ?? null
-52 |         setUser(currentUser)
-53 |         
-54 |         if (currentUser) {
-55 |           await fetchProfile(currentUser.id)
-56 |         } else {
-57 |           setProfile(null)
-58 |         }
-59 |         
-60 |         setIsLoading(false)
-61 |       }
-62 |     )
-63 | 
-64 |     return () => {
-65 |       subscription.unsubscribe()
-66 |     }
-67 |   }, [supabase])
-68 | 
-69 |   const signOut = async () => {
-70 |     await supabase.auth.signOut()
-71 |     window.location.href = '/'
-72 |   }
-73 | 
-74 |   return (
-75 |     <AuthContext.Provider
-76 |       value={{
-77 |         user,
-78 |         profile,
-79 |         role: profile?.role ?? null,
-80 |         isLoading,
-81 |         signOut,
-82 |       }}
-83 |     >
-84 |       {children}
-85 |     </AuthContext.Provider>
-86 |   )
-87 | }
-88 | 
-89 | export const useAuth = () => {
-90 |   const context = useContext(AuthContext)
-91 |   if (context === undefined) {
-92 |     throw new Error('useAuth must be used within an AuthProvider')
-93 |   }
-94 |   return context
-95 | }
-96 |
-```
-
 ### File: `apps/web/lib/cart-context.tsx`
 
 > 116 lines | 3.3 KB
@@ -6927,31 +6000,16 @@ solorisk/
 
 ### File: `apps/web/lib/utils.ts`
 
-> 22 lines | 0.5 KB
+> 7 lines | 0.2 KB
 
 ```typescript
- 1 | import { clsx, type ClassValue } from "clsx"
- 2 | import { twMerge } from "tailwind-merge"
- 3 | 
- 4 | export function cn(...inputs: ClassValue[]) {
- 5 |   return twMerge(clsx(inputs))
- 6 | }
- 7 | 
- 8 | export function formatDate(date: string | Date) {
- 9 |   return new Date(date).toLocaleDateString("en-US", {
-10 |     month: "short",
-11 |     day: "numeric",
-12 |     year: "numeric",
-13 |   });
-14 | }
-15 | 
-16 | export function formatCurrency(amount: number) {
-17 |   return new Intl.NumberFormat("en-US", {
-18 |     style: "currency",
-19 |     currency: "USD",
-20 |   }).format(amount);
-21 | }
-22 |
+1 | import { clsx, type ClassValue } from "clsx"
+2 | import { twMerge } from "tailwind-merge"
+3 | 
+4 | export function cn(...inputs: ClassValue[]) {
+5 |   return twMerge(clsx(inputs))
+6 | }
+7 |
 ```
 
 ### File: `apps/web/lib/wishlist-context.tsx`
@@ -7032,67 +6090,6 @@ solorisk/
 4 |
 ```
 
-### File: `apps/web/middleware.ts`
-
-> 54 lines | 1.7 KB
-
-```typescript
- 1 | import { type NextRequest, NextResponse } from 'next/server'
- 2 | import { updateSession } from '@/lib/supabase/middleware'
- 3 | import { createServerClient, type CookieOptions } from '@supabase/ssr'
- 4 | 
- 5 | export async function middleware(request: NextRequest) {
- 6 |   // Update session
- 7 |   let response = await updateSession(request)
- 8 | 
- 9 |   const supabase = createServerClient(
-10 |     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-11 |     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-12 |     {
-13 |       cookies: {
-14 |         get(name: string) {
-15 |           return request.cookies.get(name)?.value
-16 |         },
-17 |         set(name: string, value: string, options: CookieOptions) {
-18 |           response.cookies.set({ name, value, ...options })
-19 |         },
-20 |         remove(name: string, options: CookieOptions) {
-21 |           response.cookies.set({ name, value: '', ...options })
-22 |         },
-23 |       },
-24 |     }
-25 |   )
-26 | 
-27 |   const { data: { user } } = await supabase.auth.getUser()
-28 | 
-29 |   const protectedRoutes = ['/profile', '/wishlist', '/cart']
-30 |   const isProtectedRoute = protectedRoutes.some(route => request.nextUrl.pathname.startsWith(route))
-31 | 
-32 |   if (isProtectedRoute && !user) {
-33 |     const url = request.nextUrl.clone()
-34 |     url.pathname = '/login'
-35 |     url.searchParams.set('next', request.nextUrl.pathname)
-36 |     return NextResponse.redirect(url)
-37 |   }
-38 | 
-39 |   return response
-40 | }
-41 | 
-42 | export const config = {
-43 |   matcher: [
-44 |     /*
-45 |      * Match all request paths except for the ones starting with:
-46 |      * - _next/static (static files)
-47 |      * - _next/image (image optimization files)
-48 |      * - favicon.ico (favicon file)
-49 |      * Feel free to modify this pattern to include more paths.
-50 |      */
-51 |     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
-52 |   ],
-53 | }
-54 |
-```
-
 ### File: `apps/web/next-env.d.ts`
 
 > 7 lines | 0.3 KB
@@ -7109,7 +6106,7 @@ solorisk/
 
 ### File: `apps/web/next.config.ts`
 
-> 47 lines | 1.1 KB
+> 37 lines | 0.9 KB
 
 ```typescript
  1 | import type {NextConfig} from 'next';
@@ -7125,45 +6122,35 @@ solorisk/
 11 |       {
 12 |         protocol: 'https',
 13 |         hostname: 'picsum.photos',
-14 |       },
-15 |       {
-16 |         protocol: 'https',
-17 |         hostname: 'lh3.googleusercontent.com',
-18 |       },
-19 |       {
-20 |         protocol: 'https',
-21 |         hostname: 'api.dicebear.com',
-22 |       },
-23 |       {
-24 |         protocol: 'https',
-25 |         hostname: 'cvvwgxioeubakkilbkhp.supabase.co',
-26 |       },
-27 |     ],
-28 |   },
-29 |   output: 'standalone',
-30 |   transpilePackages: ['motion'],
-31 |   turbopack: {
-32 |     // Empty turbopack config to silence the error/warning
+14 |         port: '',
+15 |         pathname: '/**', // This allows any path under the hostname
+16 |       },
+17 |     ],
+18 |   },
+19 |   output: 'standalone',
+20 |   transpilePackages: ['motion'],
+21 |   turbopack: {
+22 |     // Empty turbopack config to silence the error/warning
+23 |   },
+24 |   webpack: (config, {dev}) => {
+25 |     // HMR is disabled in AI Studio via DISABLE_HMR env var.
+26 |     // Do not modifyâ€”file watching is disabled to prevent flickering during agent edits.
+27 |     if (dev && process.env.DISABLE_HMR === 'true') {
+28 |       config.watchOptions = {
+29 |         ignored: /.*/,
+30 |       };
+31 |     }
+32 |     return config;
 33 |   },
-34 |   webpack: (config, {dev}) => {
-35 |     // HMR is disabled in AI Studio via DISABLE_HMR env var.
-36 |     // Do not modifyâ€”file watching is disabled to prevent flickering during agent edits.
-37 |     if (dev && process.env.DISABLE_HMR === 'true') {
-38 |       config.watchOptions = {
-39 |         ignored: /.*/,
-40 |       };
-41 |     }
-42 |     return config;
-43 |   },
-44 | };
-45 | 
-46 | export default nextConfig;
-47 |
+34 | };
+35 | 
+36 | export default nextConfig;
+37 |
 ```
 
 ### File: `apps/web/package.json`
 
-> 53 lines | 1.4 KB
+> 53 lines | 1.3 KB
 
 ```json
  1 | {
@@ -7171,7 +6158,7 @@ solorisk/
  3 |   "version": "0.1.0",
  4 |   "private": true,
  5 |   "scripts": {
- 6 |     "dev": "next dev --port 3000 --turbopack",
+ 6 |     "dev": "next dev  --turbopack",
  7 |     "build": "next build",
  8 |     "start": "next start",
  9 |     "lint": "eslint .",
@@ -7369,7 +6356,7 @@ solorisk/
 
 ### File: `packages/ui/src/button.tsx`
 
-> 59 lines | 3.2 KB
+> 59 lines | 3.1 KB
 
 ```tsx
  1 | import { Button as ButtonPrimitive } from "@base-ui/react/button"
@@ -7583,7 +6570,7 @@ solorisk/
 
 ### File: `packages/utils/tsconfig.json`
 
-> 20 lines | 0.5 KB
+> 20 lines | 0.4 KB
 
 ```json
  1 | {
@@ -7760,119 +6747,30 @@ solorisk/
 18 |
 ```
 
-### File: `supabase_schema.sql`
-
-> 81 lines | 3.1 KB
-
-```sql
- 1 | -- Create a table for public profiles
- 2 | create table if not exists profiles (
- 3 |   id uuid references auth.users on delete cascade not null primary key,
- 4 |   email text unique not null,
- 5 |   full_name text,
- 6 |   avatar_url text,
- 7 |   role text not null default 'user',
- 8 |   created_at timestamp with time zone default timezone('utc'::text, now()) not null
- 9 | );
-10 | 
-11 | -- Create a table for orders
-12 | create table if not exists orders (
-13 |   id uuid default gen_random_uuid() primary key,
-14 |   user_id uuid references profiles(id) on delete cascade not null,
-15 |   amount decimal(10,2) not null,
-16 |   status text not null default 'completed',
-17 |   created_at timestamp with time zone default timezone('utc'::text, now()) not null
-18 | );
-19 | 
-20 | -- Create a table for order items
-21 | create table if not exists order_items (
-22 |   id uuid default gen_random_uuid() primary key,
-23 |   order_id uuid references orders(id) on delete cascade not null,
-24 |   product_id text not null, -- references product in future products table
-25 |   product_name text not null,
-26 |   price decimal(10,2) not null
-27 | );
-28 | 
-29 | -- Set up Row Level Security
-30 | alter table profiles enable row level security;
-31 | alter table orders enable row level security;
-32 | alter table order_items enable row level security;
-33 | 
-34 | -- Policies (using do blocks to avoid errors if they already exist)
-35 | do $$ 
-36 | begin
-37 |   if not exists (select 1 from pg_policies where policyname = 'Public profiles are viewable by everyone.' and tablename = 'profiles') then
-38 |     create policy "Public profiles are viewable by everyone." on profiles for select using (true);
-39 |   end if;
-40 |   
-41 |   if not exists (select 1 from pg_policies where policyname = 'Users can update own profile.' and tablename = 'profiles') then
-42 |     create policy "Users can update own profile." on profiles for update using (auth.uid() = id);
-43 |   end if;
-44 | 
-45 |   if not exists (select 1 from pg_policies where policyname = 'Users can view own orders.' and tablename = 'orders') then
-46 |     create policy "Users can view own orders." on orders for select using (auth.uid() = user_id);
-47 |   end if;
-48 | 
-49 |   if not exists (select 1 from pg_policies where policyname = 'Users can view own order items.' and tablename = 'order_items') then
-50 |     create policy "Users can view own order items." on order_items for select using (
-51 |       exists (
-52 |         select 1 from orders
-53 |         where orders.id = order_items.order_id
-54 |         and orders.user_id = auth.uid()
-55 |       )
-56 |     );
-57 |   end if;
-58 | end $$;
-59 | 
-60 | -- This trigger automatically creates a profile entry when a new user signs up via Supabase Auth.
-61 | drop trigger if exists on_auth_user_created on auth.users;
-62 | 
-63 | create or replace function public.handle_new_user()
-64 | returns trigger as $$
-65 | begin
-66 |   insert into public.profiles (id, email, full_name, avatar_url, role)
-67 |   values (
-68 |     new.id, 
-69 |     new.email, 
-70 |     coalesce(new.raw_user_meta_data->>'full_name', ''),
-71 |     new.raw_user_meta_data->>'avatar_url',
-72 |     coalesce(new.raw_user_meta_data->>'role', 'user')
-73 |   );
-74 |   return new;
-75 | end;
-76 | $$ language plpgsql security definer;
-77 | 
-78 | create trigger on_auth_user_created
-79 |   after insert on auth.users
-80 |   for each row execute procedure public.handle_new_user();
-81 |
-```
-
 ### File: `tsconfig.json`
 
-> 20 lines | 0.5 KB
+> 19 lines | 0.4 KB
 
 ```json
  1 | {
- 2 |   "$schema": "https://json.schemastore.org/tsconfig",
- 3 |   "compilerOptions": {
- 4 |     "target": "ES2017",
- 5 |     "lib": ["dom", "dom.iterable", "esnext"],
- 6 |     "allowJs": true,
- 7 |     "skipLibCheck": true,
- 8 |     "strict": true,
- 9 |     "noEmit": true,
-10 |     "esModuleInterop": true,
-11 |     "module": "esnext",
-12 |     "moduleResolution": "bundler",
-13 |     "resolveJsonModule": true,
-14 |     "isolatedModules": true,
-15 |     "jsx": "preserve",
-16 |     "incremental": true
-17 |   },
-18 |   "exclude": ["node_modules", "apps", "packages"]
-19 | }
-20 |
+ 2 |   "compilerOptions": {
+ 3 |     "target": "ES2017",
+ 4 |     "lib": ["dom", "dom.iterable", "esnext"],
+ 5 |     "allowJs": true,
+ 6 |     "skipLibCheck": true,
+ 7 |     "strict": true,
+ 8 |     "noEmit": true,
+ 9 |     "esModuleInterop": true,
+10 |     "module": "esnext",
+11 |     "moduleResolution": "bundler",
+12 |     "resolveJsonModule": true,
+13 |     "isolatedModules": true,
+14 |     "jsx": "react-jsx",
+15 |     "incremental": true
+16 |   },
+17 |   "exclude": ["node_modules"]
+18 | }
+19 |
 ```
 
 ### File: `turbo.json`
