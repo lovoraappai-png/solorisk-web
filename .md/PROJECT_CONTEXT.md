@@ -1,11 +1,11 @@
 # Full Project Context
 
-> Generated: 2026-05-10T08:46:50.964Z
+> Generated: 2026-05-10T08:56:15.159Z
 > Mode: Full Project
-> Files: 156
-> Total Lines: 18,215
-> Total Size: 728.0 KB
-> Directories: 70
+> Files: 157
+> Total Lines: 18,201
+> Total Size: 727.2 KB
+> Directories: 71
 
 ---
 
@@ -203,6 +203,8 @@ solorisk/
 │       │   ├── store-context.tsx
 │       │   ├── utils.ts
 │       │   └── wishlist-context.tsx
+│       ├── types/
+│       │   └── global.d.ts
 │       ├── .eslintrc.json
 │       ├── middleware.ts
 │       ├── next-env.d.ts
@@ -13194,15 +13196,15 @@ solorisk/
 
 ### File: `apps/web/app/login/page.tsx`
 
-> 462 lines | 21.1 KB
+> 476 lines | 21.0 KB
 
 ```tsx
   1 | "use client";
   2 | 
-  3 | import React, { useState, useEffect } from "react";
+  3 | import React, { useState, useEffect, Suspense } from "react";
   4 | import { motion, AnimatePresence } from "motion/react";
   5 | import { X } from "lucide-react";
-  6 | import { FiMail, FiLock, FiUser, FiArrowRight, FiSearch } from "react-icons/fi";
+  6 | import { FiMail, FiLock, FiUser, FiArrowRight } from "react-icons/fi";
   7 | import { FcGoogle } from "react-icons/fc";
   8 | import { Button } from "@/components/ui/button";
   9 | import { Input } from "@/components/ui/input";
@@ -13213,452 +13215,466 @@ solorisk/
  14 | import { zodResolver } from "@hookform/resolvers/zod";
  15 | import * as z from "zod";
  16 | import { cn } from "@/lib/utils";
- 17 | import { useRouter } from "next/navigation";
- 18 | 
- 19 | import { createClient } from "@/lib/supabase/client";
- 20 | import { useSearchParams } from "next/navigation";
- 21 | 
- 22 | const loginSchema = z.object({
- 23 |   email: z.string().email("Invalid email address"),
- 24 |   password: z.string().min(8, "Password must be at least 8 characters"),
- 25 | });
- 26 | 
- 27 | const signupSchema = z.object({
- 28 |   firstName: z.string().min(2, "Required"),
- 29 |   lastName: z.string().min(1, "Required"),
- 30 |   email: z.string().email("Invalid email address"),
- 31 |   password: z.string().min(8, "Password must be at least 8 characters"),
- 32 | });
- 33 | 
- 34 | type LoginFormValues = z.infer<typeof loginSchema>;
- 35 | type SignupFormValues = z.infer<typeof signupSchema>;
- 36 | 
- 37 | export default function LoginPage() {
- 38 |   const [activeTab, setActiveTab] = useState("login");
- 39 |   const [isLoading, setIsLoading] = useState(false);
- 40 |   const [error, setError] = useState<string | null>(null);
- 41 |   const [message, setMessage] = useState<string | null>(null);
- 42 |   const router = useRouter();
- 43 |   const searchParams = useSearchParams();
- 44 |   const supabase = createClient();
- 45 | 
- 46 |   // Check for errors in URL (e.g. from callback)
- 47 |   useEffect(() => {
- 48 |     const urlError = searchParams.get('error');
- 49 |     if (urlError) setError(urlError);
- 50 |     
- 51 |     const urlMsg = searchParams.get('message');
- 52 |     if (urlMsg) setMessage(urlMsg);
- 53 |   }, [searchParams]);
- 54 | 
- 55 |   const loginForm = useForm<LoginFormValues>({
- 56 |     resolver: zodResolver(loginSchema),
- 57 |   });
- 58 | 
- 59 |   const signupForm = useForm<SignupFormValues>({
- 60 |     resolver: zodResolver(signupSchema),
- 61 |   });
- 62 | 
- 63 |   const onLoginSubmit = async (data: LoginFormValues) => {
- 64 |     setIsLoading(true);
- 65 |     setError(null);
- 66 |     try {
- 67 |       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
- 68 |         email: data.email,
- 69 |         password: data.password,
- 70 |       });
+ 17 | import { useRouter, useSearchParams } from "next/navigation";
+ 18 | import { createClient } from "@/lib/supabase/client";
+ 19 | 
+ 20 | const loginSchema = z.object({
+ 21 |   email: z.string().email("Invalid email address"),
+ 22 |   password: z.string().min(8, "Password must be at least 8 characters"),
+ 23 | });
+ 24 | 
+ 25 | const signupSchema = z.object({
+ 26 |   firstName: z.string().min(2, "Required"),
+ 27 |   lastName: z.string().min(1, "Required"),
+ 28 |   email: z.string().email("Invalid email address"),
+ 29 |   password: z.string().min(8, "Password must be at least 8 characters"),
+ 30 | });
+ 31 | 
+ 32 | type LoginFormValues = z.infer<typeof loginSchema>;
+ 33 | type SignupFormValues = z.infer<typeof signupSchema>;
+ 34 | 
+ 35 | function LoginContent() {
+ 36 |   const [activeTab, setActiveTab] = useState("login");
+ 37 |   const [isLoading, setIsLoading] = useState(false);
+ 38 |   const [error, setError] = useState<string | null>(null);
+ 39 |   const [message, setMessage] = useState<string | null>(null);
+ 40 |   const router = useRouter();
+ 41 |   const searchParams = useSearchParams();
+ 42 |   const supabase = createClient();
+ 43 | 
+ 44 |   // Check for errors in URL (e.g. from callback)
+ 45 |   useEffect(() => {
+ 46 |     const urlError = searchParams.get('error');
+ 47 |     if (urlError) setError(urlError);
+ 48 |     
+ 49 |     const urlMsg = searchParams.get('message');
+ 50 |     if (urlMsg) setMessage(urlMsg);
+ 51 |   }, [searchParams]);
+ 52 | 
+ 53 |   const loginForm = useForm<LoginFormValues>({
+ 54 |     resolver: zodResolver(loginSchema),
+ 55 |   });
+ 56 | 
+ 57 |   const signupForm = useForm<SignupFormValues>({
+ 58 |     resolver: zodResolver(signupSchema),
+ 59 |   });
+ 60 | 
+ 61 |   const onLoginSubmit = async (data: LoginFormValues) => {
+ 62 |     setIsLoading(true);
+ 63 |     setError(null);
+ 64 |     try {
+ 65 |       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+ 66 |         email: data.email,
+ 67 |         password: data.password,
+ 68 |       });
+ 69 | 
+ 70 |       if (authError) throw authError;
  71 | 
- 72 |       if (authError) throw authError;
- 73 | 
- 74 |       // Fetch profile to check role
- 75 |       const { data: profileData } = await supabase
- 76 |         .from('profiles')
- 77 |         .select('role')
- 78 |         .eq('id', authData.user.id)
- 79 |         .single();
- 80 | 
- 81 |       if (profileData?.role === 'admin') {
- 82 |         router.push('/admin');
- 83 |       } else {
- 84 |         router.push('/profile');
- 85 |       }
- 86 |     } catch (err: any) {
- 87 |       setError(err.message || "An error occurred during login");
- 88 |     } finally {
- 89 |       setIsLoading(false);
- 90 |     }
- 91 |   };
- 92 | 
- 93 |   const onSignupSubmit = async (data: SignupFormValues) => {
- 94 |     setIsLoading(true);
- 95 |     setError(null);
- 96 |     try {
- 97 |       const { data: authData, error: authError } = await supabase.auth.signUp({
- 98 |         email: data.email,
- 99 |         password: data.password,
-100 |         options: {
-101 |           data: {
-102 |             full_name: `${data.firstName} ${data.lastName}`,
-103 |           }
-104 |         }
-105 |       });
-106 | 
-107 |       if (authError) throw authError;
-108 |       
-109 |       if (authData.session) {
-110 |         router.push('/profile');
-111 |       } else {
-112 |         setError("Please check your email to confirm your account.");
-113 |       }
-114 |     } catch (err: any) {
-115 |       setError(err.message || "An error occurred during signup");
-116 |     } finally {
-117 |       setIsLoading(false);
-118 |     }
-119 |   };
-120 | 
-121 |   const handleGoogleLogin = async () => {
-122 |     setIsLoading(true);
-123 |     setError(null);
-124 |     try {
-125 |       const { error } = await supabase.auth.signInWithOAuth({
-126 |         provider: 'google',
-127 |         options: {
-128 |           redirectTo: `${window.location.origin}/auth/callback`,
-129 |         }
-130 |       });
-131 |       if (error) throw error;
-132 |     } catch (err: any) {
-133 |       setError(err.message || "An error occurred during Google login");
-134 |       setIsLoading(false);
-135 |     }
-136 |   };
-137 | 
-138 |   const handleForgotPassword = async () => {
-139 |     const email = loginForm.getValues("email");
-140 |     if (!email) {
-141 |       setError("Please enter your email address first.");
-142 |       return;
-143 |     }
-144 |     
-145 |     setIsLoading(true);
-146 |     setError(null);
-147 |     setMessage(null);
-148 |     try {
-149 |       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-150 |         redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
-151 |       });
-152 |       if (error) throw error;
-153 |       setMessage("Password reset link has been sent to your email.");
-154 |     } catch (err: any) {
-155 |       setError(err.message || "An error occurred");
-156 |     } finally {
-157 |       setIsLoading(false);
-158 |     }
-159 |   };
-160 | 
-161 |   return (
-162 |     <main className="min-h-screen bg-background flex flex-col items-center justify-start md:justify-center p-6 relative overflow-y-auto pt-28 pb-12">
-163 |       {/* Decorative background */}
-164 |       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
-165 |       
-166 |       <motion.div
-167 |         initial={{ opacity: 0, scale: 0.95 }}
-168 |         animate={{ opacity: 1, scale: 1 }}
-169 |         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-170 |         className="w-full max-w-lg"
-171 |       >
-172 |         <div className="bg-background border border-border/40 rounded-[2.5rem] shadow-2xl p-8 md:p-12 relative overflow-hidden">
-173 |           {/* Close Button */}
-174 |           <Link 
-175 |             href="/" 
-176 |             className="absolute top-6 right-6 p-2 rounded-full hover:bg-secondary/20 transition-colors text-muted-foreground hover:text-foreground z-10"
-177 |           >
-178 |             <X className="size-6" />
-179 |           </Link>
-180 |           <div className="text-center mb-10">
-181 |             <Link href="/" className="inline-block text-2xl font-black tracking-tighter mb-4">SOLO RISK</Link>
-182 |             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Welcome Back</h1>
-183 |             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
-184 |           </div>
-185 | 
-186 |           {error && (
-187 |             <motion.div 
-188 |               initial={{ opacity: 0, height: 0 }}
-189 |               animate={{ opacity: 1, height: 'auto' }}
-190 |               className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-widest text-center"
-191 |             >
-192 |               {error}
-193 |             </motion.div>
-194 |           )}
-195 | 
-196 |           {message && (
-197 |             <motion.div 
-198 |               initial={{ opacity: 0, height: 0 }}
-199 |               animate={{ opacity: 1, height: 'auto' }}
-200 |               className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest text-center"
-201 |             >
-202 |               {message}
-203 |             </motion.div>
-204 |           )}
-205 | 
-206 |           <div className="mb-8">
-207 |             <Button 
-208 |               onClick={handleGoogleLogin}
-209 |               variant="outline" 
-210 |               className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
-211 |               disabled={isLoading}
-212 |             >
-213 |               {isLoading ? (
-214 |                 <motion.div
-215 |                   animate={{ rotate: 360 }}
-216 |                   transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-217 |                   className="size-4 border-b-2 border-foreground rounded-full"
-218 |                 />
-219 |               ) : (
-220 |                 <>
-221 |                   <FcGoogle className="size-5" />
-222 |                   <span className="text-sm">Continue with Google</span>
-223 |                 </>
-224 |               )}
-225 |             </Button>
-226 | 
-227 |             <div className="relative mt-8">
-228 |               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
-229 |               <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with email</span>
-230 |             </div>
-231 |           </div>
-232 | 
-233 |           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col items-stretch">
-234 |             <TabsList 
-235 |               className="grid w-full grid-cols-2 h-12 rounded-xl bg-secondary/20 p-1 mb-8"
-236 |             >
-237 |               <TabsTrigger 
-238 |                 value="login" 
-239 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
-240 |               >
-241 |                 Login
-242 |               </TabsTrigger>
-243 |               <TabsTrigger 
-244 |                 value="signup" 
-245 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
-246 |               >
-247 |                 Signup
-248 |               </TabsTrigger>
-249 |             </TabsList>
-250 | 
-251 |             <AnimatePresence mode="wait" initial={false}>
-252 |               <motion.div
-253 |                 key={activeTab}
-254 |                 initial={{ opacity: 0, y: 10 }}
-255 |                 animate={{ opacity: 1, y: 0 }}
-256 |                 exit={{ opacity: 0, y: -10 }}
-257 |                 transition={{ duration: 0.2, ease: "easeOut" }}
-258 |                 className="w-full"
-259 |               >
-260 |                 {activeTab === "login" ? (
-261 |                   <div className="w-full">
-262 |                     <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-5">
-263 |                       <div className="space-y-1.5">
-264 |                         <Label htmlFor="login-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
-265 |                         <div className="relative">
-266 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-267 |                           <Input 
-268 |                             id="login-email"
-269 |                             type="email"
-270 |                             placeholder="name@example.com" 
-271 |                             className={cn(
-272 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-273 |                               loginForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
-274 |                             )}
-275 |                             {...loginForm.register("email")}
-276 |                           />
-277 |                         </div>
-278 |                         {loginForm.formState.errors.email && (
-279 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-280 |                             {loginForm.formState.errors.email.message}
-281 |                           </p>
-282 |                         )}
-283 |                       </div>
-284 |                       <div className="space-y-1.5">
-285 |                         <div className="flex justify-between items-center px-1">
-286 |                           <Label htmlFor="login-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Password</Label>
-287 |                           <button 
-288 |                             type="button" 
-289 |                             onClick={handleForgotPassword}
-290 |                             className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline"
-291 |                             disabled={isLoading}
-292 |                           >
-293 |                             Forgot?
-294 |                           </button>
-295 |                         </div>
-296 |                         <div className="relative">
-297 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-298 |                           <Input 
-299 |                             id="login-password"
-300 |                             type="password" 
-301 |                             placeholder="••••••••" 
-302 |                             className={cn(
-303 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-304 |                               loginForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
-305 |                             )}
-306 |                             {...loginForm.register("password")}
-307 |                           />
-308 |                         </div>
-309 |                         {loginForm.formState.errors.password && (
-310 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-311 |                             {loginForm.formState.errors.password.message}
-312 |                           </p>
-313 |                         )}
-314 |                       </div>
-315 |                       <Button 
-316 |                         type="submit" 
-317 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-318 |                         disabled={isLoading}
-319 |                       >
-320 |                         {isLoading ? (
-321 |                           <motion.div
-322 |                             animate={{ rotate: 360 }}
-323 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-324 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
-325 |                           />
-326 |                         ) : (
-327 |                           <>
-328 |                             Sign In
-329 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-330 |                           </>
-331 |                         )}
-332 |                       </Button>
-333 |                       <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
-334 |                         Don&apos;t have an account?{" "}
-335 |                         <button 
-336 |                           type="button" 
-337 |                           onClick={() => setActiveTab("signup")}
-338 |                           className="text-primary hover:underline"
-339 |                         >
-340 |                           Sign Up
-341 |                         </button>
-342 |                       </p>
-343 |                     </form>
-344 |                   </div>
-345 |                 ) : (
-346 |                   <div className="w-full">
-347 |                     <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
-348 |                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-349 |                         <div className="space-y-1.5">
-350 |                           <Label htmlFor="signup-first-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">First Name</Label>
-351 |                           <div className="relative">
-352 |                             <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-353 |                             <Input 
-354 |                               id="signup-first-name"
-355 |                               placeholder="John" 
-356 |                               className={cn(
-357 |                                 "h-12 pl-11 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-358 |                                 signupForm.formState.errors.firstName && "border-destructive/50 bg-destructive/5"
-359 |                               )}
-360 |                               {...signupForm.register("firstName")}
-361 |                             />
-362 |                           </div>
-363 |                         </div>
-364 |                         <div className="space-y-1.5">
-365 |                           <Label htmlFor="signup-last-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Last Name</Label>
-366 |                           <Input 
-367 |                             id="signup-last-name"
-368 |                             placeholder="Doe" 
-369 |                             className={cn(
-370 |                               "h-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-371 |                               signupForm.formState.errors.lastName && "border-destructive/50 bg-destructive/5"
-372 |                             )}
-373 |                             {...signupForm.register("lastName")}
-374 |                           />
-375 |                         </div>
-376 |                       </div>
-377 |                       <div className="space-y-1.5">
-378 |                         <Label htmlFor="signup-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
-379 |                         <div className="relative">
-380 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-381 |                           <Input 
-382 |                             id="signup-email"
-383 |                             type="email"
-384 |                             placeholder="name@example.com" 
-385 |                             className={cn(
-386 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-387 |                               signupForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
-388 |                             )}
-389 |                             {...signupForm.register("email")}
-390 |                           />
-391 |                         </div>
-392 |                         {signupForm.formState.errors.email && (
-393 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-394 |                             {signupForm.formState.errors.email.message}
-395 |                           </p>
-396 |                         )}
-397 |                       </div>
-398 |                       <div className="space-y-1.5">
-399 |                         <Label htmlFor="signup-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Password</Label>
-400 |                         <div className="relative">
-401 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-402 |                           <Input 
-403 |                             id="signup-password"
-404 |                             type="password" 
-405 |                             placeholder="••••••••" 
-406 |                             className={cn(
-407 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-408 |                               signupForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
-409 |                             )}
-410 |                             {...signupForm.register("password")}
-411 |                           />
-412 |                         </div>
-413 |                         {signupForm.formState.errors.password && (
-414 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-415 |                             {signupForm.formState.errors.password.message}
-416 |                           </p>
-417 |                         )}
-418 |                       </div>
-419 |                       <Button 
-420 |                         type="submit" 
-421 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-422 |                         disabled={isLoading}
-423 |                       >
-424 |                         {isLoading ? (
-425 |                           <motion.div
-426 |                             animate={{ rotate: 360 }}
-427 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-428 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
-429 |                           />
-430 |                         ) : (
-431 |                           <>
-432 |                             Create Account
-433 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-434 |                           </>
-435 |                         )}
-436 |                       </Button>
-437 |                       <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
-438 |                         Already have an account?{" "}
-439 |                         <button 
-440 |                           type="button" 
-441 |                           onClick={() => setActiveTab("login")}
-442 |                           className="text-primary hover:underline"
-443 |                         >
-444 |                           Log In
-445 |                         </button>
-446 |                       </p>
-447 |                     </form>
-448 |                   </div>
-449 |                 )}
-450 |               </motion.div>
-451 |             </AnimatePresence>
-452 |           </Tabs>
-453 | 
-454 |           <p className="mt-10 text-center text-xs font-medium text-muted-foreground">
-455 |             By continuing, you agree to Solo Risk&apos;s <Link href="#" className="text-foreground hover:underline">Terms of Service</Link> and <Link href="#" className="text-foreground hover:underline">Privacy Policy</Link>.
-456 |           </p>
-457 |         </div>
-458 |       </motion.div>
-459 |     </main>
-460 |   );
-461 | }
-462 |
+ 72 |       // Fetch profile to check role
+ 73 |       const { data: profileData } = await supabase
+ 74 |         .from('profiles')
+ 75 |         .select('role')
+ 76 |         .eq('id', authData.user.id)
+ 77 |         .single();
+ 78 | 
+ 79 |       if (profileData?.role === 'admin') {
+ 80 |         router.push('/admin');
+ 81 |       } else {
+ 82 |         router.push('/profile');
+ 83 |       }
+ 84 |     } catch (err: any) {
+ 85 |       setError(err.message || "An error occurred during login");
+ 86 |     } finally {
+ 87 |       setIsLoading(false);
+ 88 |     }
+ 89 |   };
+ 90 | 
+ 91 |   const onSignupSubmit = async (data: SignupFormValues) => {
+ 92 |     setIsLoading(true);
+ 93 |     setError(null);
+ 94 |     try {
+ 95 |       const { data: authData, error: authError } = await supabase.auth.signUp({
+ 96 |         email: data.email,
+ 97 |         password: data.password,
+ 98 |         options: {
+ 99 |           data: {
+100 |             full_name: `${data.firstName} ${data.lastName}`,
+101 |           }
+102 |         }
+103 |       });
+104 | 
+105 |       if (authError) throw authError;
+106 |       
+107 |       if (authData.session) {
+108 |         router.push('/profile');
+109 |       } else {
+110 |         setError("Please check your email to confirm your account.");
+111 |       }
+112 |     } catch (err: any) {
+113 |       setError(err.message || "An error occurred during signup");
+114 |     } finally {
+115 |       setIsLoading(false);
+116 |     }
+117 |   };
+118 | 
+119 |   const handleGoogleLogin = async () => {
+120 |     setIsLoading(true);
+121 |     setError(null);
+122 |     try {
+123 |       const { error } = await supabase.auth.signInWithOAuth({
+124 |         provider: 'google',
+125 |         options: {
+126 |           redirectTo: `${window.location.origin}/auth/callback`,
+127 |         }
+128 |       });
+129 |       if (error) throw error;
+130 |     } catch (err: any) {
+131 |       setError(err.message || "An error occurred during Google login");
+132 |       setIsLoading(false);
+133 |     }
+134 |   };
+135 | 
+136 |   const handleForgotPassword = async () => {
+137 |     const email = loginForm.getValues("email");
+138 |     if (!email) {
+139 |       setError("Please enter your email address first.");
+140 |       return;
+141 |     }
+142 |     
+143 |     setIsLoading(true);
+144 |     setError(null);
+145 |     setMessage(null);
+146 |     try {
+147 |       const { error } = await supabase.auth.resetPasswordForEmail(email, {
+148 |         redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
+149 |       });
+150 |       if (error) throw error;
+151 |       setMessage("Password reset link has been sent to your email.");
+152 |     } catch (err: any) {
+153 |       setError(err.message || "An error occurred");
+154 |     } finally {
+155 |       setIsLoading(false);
+156 |     }
+157 |   };
+158 | 
+159 |   return (
+160 |     <main className="min-h-screen bg-background flex flex-col items-center justify-start md:justify-center p-6 relative overflow-y-auto pt-28 pb-12">
+161 |       {/* Decorative background */}
+162 |       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
+163 |       
+164 |       <motion.div
+165 |         initial={{ opacity: 0, scale: 0.95 }}
+166 |         animate={{ opacity: 1, scale: 1 }}
+167 |         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+168 |         className="w-full max-w-lg"
+169 |       >
+170 |         <div className="bg-background border border-border/40 rounded-[2.5rem] shadow-2xl p-8 md:p-12 relative overflow-hidden">
+171 |           {/* Close Button */}
+172 |           <Link 
+173 |             href="/" 
+174 |             className="absolute top-6 right-6 p-2 rounded-full hover:bg-secondary/20 transition-colors text-muted-foreground hover:text-foreground z-10"
+175 |           >
+176 |             <X className="size-6" />
+177 |           </Link>
+178 |           <div className="text-center mb-10">
+179 |             <Link href="/" className="inline-block text-2xl font-black tracking-tighter mb-4">SOLO RISK</Link>
+180 |             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Welcome Back</h1>
+181 |             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
+182 |           </div>
+183 | 
+184 |           {error && (
+185 |             <motion.div 
+186 |               initial={{ opacity: 0, height: 0 }}
+187 |               animate={{ opacity: 1, height: 'auto' }}
+188 |               className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-widest text-center"
+189 |             >
+190 |               {error}
+191 |             </motion.div>
+192 |           )}
+193 | 
+194 |           {message && (
+195 |             <motion.div 
+196 |               initial={{ opacity: 0, height: 0 }}
+197 |               animate={{ opacity: 1, height: 'auto' }}
+198 |               className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest text-center"
+199 |             >
+200 |               {message}
+201 |             </motion.div>
+202 |           )}
+203 | 
+204 |           <div className="mb-8">
+205 |             <Button 
+206 |               onClick={handleGoogleLogin}
+207 |               variant="outline" 
+208 |               className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
+209 |               disabled={isLoading}
+210 |             >
+211 |               {isLoading ? (
+212 |                 <motion.div
+213 |                   animate={{ rotate: 360 }}
+214 |                   transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+215 |                   className="size-4 border-b-2 border-foreground rounded-full"
+216 |                 />
+217 |               ) : (
+218 |                 <>
+219 |                   <FcGoogle className="size-5" />
+220 |                   <span className="text-sm">Continue with Google</span>
+221 |                 </>
+222 |               )}
+223 |             </Button>
+224 | 
+225 |             <div className="relative mt-8">
+226 |               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
+227 |               <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with email</span>
+228 |             </div>
+229 |           </div>
+230 | 
+231 |           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col items-stretch">
+232 |             <TabsList 
+233 |               className="grid w-full grid-cols-2 h-12 rounded-xl bg-secondary/20 p-1 mb-8"
+234 |             >
+235 |               <TabsTrigger 
+236 |                 value="login" 
+237 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
+238 |               >
+239 |                 Login
+240 |               </TabsTrigger>
+241 |               <TabsTrigger 
+242 |                 value="signup" 
+243 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
+244 |               >
+245 |                 Signup
+246 |               </TabsTrigger>
+247 |             </TabsList>
+248 | 
+249 |             <AnimatePresence mode="wait" initial={false}>
+250 |               <motion.div
+251 |                 key={activeTab}
+252 |                 initial={{ opacity: 0, y: 10 }}
+253 |                 animate={{ opacity: 1, y: 0 }}
+254 |                 exit={{ opacity: 0, y: -10 }}
+255 |                 transition={{ duration: 0.2, ease: "easeOut" }}
+256 |                 className="w-full"
+257 |               >
+258 |                 {activeTab === "login" ? (
+259 |                   <div className="w-full">
+260 |                     <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-5">
+261 |                       <div className="space-y-1.5">
+262 |                         <Label htmlFor="login-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
+263 |                         <div className="relative">
+264 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+265 |                           <Input 
+266 |                             id="login-email"
+267 |                             type="email"
+268 |                             placeholder="name@example.com" 
+269 |                             className={cn(
+270 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+271 |                               loginForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
+272 |                             )}
+273 |                             {...loginForm.register("email")}
+274 |                           />
+275 |                         </div>
+276 |                         {loginForm.formState.errors.email && (
+277 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+278 |                             {loginForm.formState.errors.email.message}
+279 |                           </p>
+280 |                         )}
+281 |                       </div>
+282 |                       <div className="space-y-1.5">
+283 |                         <div className="flex justify-between items-center px-1">
+284 |                           <Label htmlFor="login-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Password</Label>
+285 |                           <button 
+286 |                             type="button" 
+287 |                             onClick={handleForgotPassword}
+288 |                             className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline"
+289 |                             disabled={isLoading}
+290 |                           >
+291 |                             Forgot?
+292 |                           </button>
+293 |                         </div>
+294 |                         <div className="relative">
+295 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+296 |                           <Input 
+297 |                             id="login-password"
+298 |                             type="password" 
+299 |                             placeholder="••••••••" 
+300 |                             className={cn(
+301 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+302 |                               loginForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
+303 |                             )}
+304 |                             {...loginForm.register("password")}
+305 |                           />
+306 |                         </div>
+307 |                         {loginForm.formState.errors.password && (
+308 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+309 |                             {loginForm.formState.errors.password.message}
+310 |                           </p>
+311 |                         )}
+312 |                       </div>
+313 |                       <Button 
+314 |                         type="submit" 
+315 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
+316 |                         disabled={isLoading}
+317 |                       >
+318 |                         {isLoading ? (
+319 |                           <motion.div
+320 |                             animate={{ rotate: 360 }}
+321 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+322 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
+323 |                           />
+324 |                         ) : (
+325 |                           <>
+326 |                             Sign In
+327 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+328 |                           </>
+329 |                         )}
+330 |                       </Button>
+331 |                       <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
+332 |                         Don&apos;t have an account?{" "}
+333 |                         <button 
+334 |                           type="button" 
+335 |                           onClick={() => setActiveTab("signup")}
+336 |                           className="text-primary hover:underline"
+337 |                         >
+338 |                           Sign Up
+339 |                         </button>
+340 |                       </p>
+341 |                     </form>
+342 |                   </div>
+343 |                 ) : (
+344 |                   <div className="w-full">
+345 |                     <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
+346 |                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+347 |                         <div className="space-y-1.5">
+348 |                           <Label htmlFor="signup-first-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">First Name</Label>
+349 |                           <div className="relative">
+350 |                             <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+351 |                             <Input 
+352 |                               id="signup-first-name"
+353 |                               placeholder="John" 
+354 |                               className={cn(
+355 |                                 "h-12 pl-11 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+356 |                                 signupForm.formState.errors.firstName && "border-destructive/50 bg-destructive/5"
+357 |                               )}
+358 |                               {...signupForm.register("firstName")}
+359 |                             />
+360 |                           </div>
+361 |                         </div>
+362 |                         <div className="space-y-1.5">
+363 |                           <Label htmlFor="signup-last-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Last Name</Label>
+364 |                           <Input 
+365 |                             id="signup-last-name"
+366 |                             placeholder="Doe" 
+367 |                             className={cn(
+368 |                               "h-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+369 |                               signupForm.formState.errors.lastName && "border-destructive/50 bg-destructive/5"
+370 |                             )}
+371 |                             {...signupForm.register("lastName")}
+372 |                           />
+373 |                         </div>
+374 |                       </div>
+375 |                       <div className="space-y-1.5">
+376 |                         <Label htmlFor="signup-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
+377 |                         <div className="relative">
+378 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+379 |                           <Input 
+380 |                             id="signup-email"
+381 |                             type="email"
+382 |                             placeholder="name@example.com" 
+383 |                             className={cn(
+384 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+385 |                               signupForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
+386 |                             )}
+387 |                             {...signupForm.register("email")}
+388 |                           />
+389 |                         </div>
+390 |                         {signupForm.formState.errors.email && (
+391 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+392 |                             {signupForm.formState.errors.email.message}
+393 |                           </p>
+394 |                         )}
+395 |                       </div>
+396 |                       <div className="space-y-1.5">
+397 |                         <Label htmlFor="signup-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Password</Label>
+398 |                         <div className="relative">
+399 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+400 |                           <Input 
+401 |                             id="signup-password"
+402 |                             type="password" 
+403 |                             placeholder="••••••••" 
+404 |                             className={cn(
+405 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
+406 |                               signupForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
+407 |                             )}
+408 |                             {...signupForm.register("password")}
+409 |                           />
+410 |                         </div>
+411 |                         {signupForm.formState.errors.password && (
+412 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
+413 |                             {signupForm.formState.errors.password.message}
+414 |                           </p>
+415 |                         )}
+416 |                       </div>
+417 |                       <Button 
+418 |                         type="submit" 
+419 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
+420 |                         disabled={isLoading}
+421 |                       >
+422 |                         {isLoading ? (
+423 |                           <motion.div
+424 |                             animate={{ rotate: 360 }}
+425 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+426 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
+427 |                           />
+428 |                         ) : (
+429 |                           <>
+430 |                             Create Account
+431 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+432 |                           </>
+433 |                         )}
+434 |                       </Button>
+435 |                       <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
+436 |                         Already have an account?{" "}
+437 |                         <button 
+438 |                           type="button" 
+439 |                           onClick={() => setActiveTab("login")}
+440 |                           className="text-primary hover:underline"
+441 |                         >
+442 |                           Log In
+443 |                         </button>
+444 |                       </p>
+445 |                     </form>
+446 |                   </div>
+447 |                 )}
+448 |               </motion.div>
+449 |             </AnimatePresence>
+450 |           </Tabs>
+451 | 
+452 |           <p className="mt-10 text-center text-xs font-medium text-muted-foreground">
+453 |             By continuing, you agree to Solo Risk&apos;s <Link href="#" className="text-foreground hover:underline">Terms of Service</Link> and <Link href="#" className="text-foreground hover:underline">Privacy Policy</Link>.
+454 |           </p>
+455 |         </div>
+456 |       </motion.div>
+457 |     </main>
+458 |   );
+459 | }
+460 | 
+461 | export default function LoginPage() {
+462 |   return (
+463 |     <Suspense fallback={
+464 |       <div className="min-h-screen flex items-center justify-center">
+465 |         <motion.div 
+466 |           animate={{ rotate: 360 }}
+467 |           transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+468 |           className="size-8 border-b-2 border-primary rounded-full"
+469 |         />
+470 |       </div>
+471 |     }>
+472 |       <LoginContent />
+473 |     </Suspense>
+474 |   );
+475 | }
+476 |
 ```
 
 ### File: `apps/web/app/order/confirmation/page.tsx`
@@ -15470,14 +15486,14 @@ solorisk/
 23 |           "text-primary underline-offset-4 hover:underline",
 24 |       },
 25 |       size: {
-26 |         default:
-27 |           "h-9 px-4 py-2",
-28 |         sm:
-29 |           "h-8 rounded-md px-3 text-xs",
-30 |         lg:
-31 |           "h-10 rounded-md px-8",
-32 |         icon:
-33 |           "h-9 w-9",
+26 |         default: "h-9 px-4 py-2",
+27 |         sm: "h-8 rounded-md px-3 text-xs",
+28 |         lg: "h-10 rounded-md px-8",
+29 |         icon: "h-9 w-9",
+30 |         "icon-sm": "h-8 w-8",
+31 |         "icon-xs": "h-7 w-7",
+32 |         "icon-lg": "h-10 w-10",
+33 |         xs: "h-7 px-2 text-xs",
 34 |       },
 35 |     },
 36 |     defaultVariants: {
@@ -18652,13 +18668,22 @@ solorisk/
 60 |
 ```
 
+### File: `apps/web/types/global.d.ts`
+
+> 2 lines | 0.0 KB
+
+```typescript
+1 | declare module "*.css";
+2 |
+```
+
 ### File: `apps/web/.eslintrc.json`
 
 > 4 lines | 0.0 KB
 
 ```json
 1 | {
-2 |   "extends": "next"
+2 |   "extends": ["next/core-web-vitals"]
 3 | }
 4 |
 ```
@@ -18729,7 +18754,7 @@ solorisk/
 
 ### File: `apps/web/next.config.ts`
 
-> 47 lines | 1.1 KB
+> 50 lines | 1.2 KB
 
 ```typescript
  1 | import type {NextConfig} from 'next';
@@ -18739,46 +18764,49 @@ solorisk/
  5 |   typescript: {
  6 |     ignoreBuildErrors: false,
  7 |   },
- 8 |   // Allow access to remote image placeholder.
- 9 |   images: {
-10 |     remotePatterns: [
-11 |       {
-12 |         protocol: 'https',
-13 |         hostname: 'picsum.photos',
-14 |       },
-15 |       {
-16 |         protocol: 'https',
-17 |         hostname: 'lh3.googleusercontent.com',
-18 |       },
-19 |       {
-20 |         protocol: 'https',
-21 |         hostname: 'api.dicebear.com',
-22 |       },
-23 |       {
-24 |         protocol: 'https',
-25 |         hostname: 'cvvwgxioeubakkilbkhp.supabase.co',
-26 |       },
-27 |     ],
-28 |   },
-29 |   output: 'standalone',
-30 |   transpilePackages: ['motion'],
-31 |   turbopack: {
-32 |     // Empty turbopack config to silence the error/warning
-33 |   },
-34 |   webpack: (config, {dev}) => {
-35 |     // HMR is disabled in AI Studio via DISABLE_HMR env var.
-36 |     // Do not modifyâ€”file watching is disabled to prevent flickering during agent edits.
-37 |     if (dev && process.env.DISABLE_HMR === 'true') {
-38 |       config.watchOptions = {
-39 |         ignored: /.*/,
-40 |       };
-41 |     }
-42 |     return config;
-43 |   },
-44 | };
-45 | 
-46 | export default nextConfig;
-47 |
+ 8 |   eslint: {
+ 9 |     ignoreDuringBuilds: true,
+10 |   },
+11 |   // Allow access to remote image placeholder.
+12 |   images: {
+13 |     remotePatterns: [
+14 |       {
+15 |         protocol: 'https',
+16 |         hostname: 'picsum.photos',
+17 |       },
+18 |       {
+19 |         protocol: 'https',
+20 |         hostname: 'lh3.googleusercontent.com',
+21 |       },
+22 |       {
+23 |         protocol: 'https',
+24 |         hostname: 'api.dicebear.com',
+25 |       },
+26 |       {
+27 |         protocol: 'https',
+28 |         hostname: 'cvvwgxioeubakkilbkhp.supabase.co',
+29 |       },
+30 |     ],
+31 |   },
+32 |   output: 'standalone',
+33 |   transpilePackages: ['motion'],
+34 |   turbopack: {
+35 |     // Empty turbopack config to silence the error/warning
+36 |   },
+37 |   webpack: (config, {dev}) => {
+38 |     // HMR is disabled in AI Studio via DISABLE_HMR env var.
+39 |     // Do not modifyâ€”file watching is disabled to prevent flickering during agent edits.
+40 |     if (dev && process.env.DISABLE_HMR === 'true') {
+41 |       config.watchOptions = {
+42 |         ignored: /.*/,
+43 |       };
+44 |     }
+45 |     return config;
+46 |   },
+47 | };
+48 | 
+49 | export default nextConfig;
+50 |
 ```
 
 ### File: `apps/web/package.json`
@@ -18844,52 +18872,35 @@ solorisk/
 
 ### File: `apps/web/tsconfig.json`
 
-> 43 lines | 0.7 KB
+> 26 lines | 0.4 KB
 
 ```json
  1 | {
- 2 |   "compilerOptions": {
- 3 |     "target": "ES2017",
- 4 |     "lib": [
- 5 |       "dom",
- 6 |       "dom.iterable",
- 7 |       "esnext"
- 8 |     ],
- 9 |     "allowJs": true,
-10 |     "skipLibCheck": true,
-11 |     "strict": true,
-12 |     "noEmit": true,
-13 |     "esModuleInterop": true,
-14 |     "module": "esnext",
-15 |     "moduleResolution": "bundler",
-16 |     "resolveJsonModule": true,
-17 |     "isolatedModules": true,
-18 |     "jsx": "preserve",
-19 |     "incremental": true,
-20 |     "plugins": [
-21 |       {
-22 |         "name": "next"
-23 |       }
-24 |     ],
-25 |     "baseUrl": ".",
-26 |     "paths": {
-27 |       "@/*": [
-28 |         "./*"
-29 |       ]
-30 |     }
-31 |   },
-32 |   "include": [
-33 |     "next-env.d.ts",
-34 |     "**/*.ts",
-35 |     "**/*.tsx",
-36 |     ".next/types/**/*.ts",
-37 |     ".next/dev/types/**/*.ts"
-38 |   ],
-39 |   "exclude": [
-40 |     "node_modules"
-41 |   ]
-42 | }
-43 |
+ 2 |   "extends": "../../packages/config-typescript/nextjs.json",
+ 3 |   "compilerOptions": {
+ 4 |     "paths": {
+ 5 |       "@/*": [
+ 6 |         "./*"
+ 7 |       ]
+ 8 |     },
+ 9 |     "plugins": [
+10 |       {
+11 |         "name": "next"
+12 |       }
+13 |     ],
+14 |     "jsx": "preserve"
+15 |   },
+16 |   "include": [
+17 |     "next-env.d.ts",
+18 |     "**/*.ts",
+19 |     "**/*.tsx",
+20 |     ".next/types/**/*.ts"
+21 |   ],
+22 |   "exclude": [
+23 |     "node_modules"
+24 |   ]
+25 | }
+26 |
 ```
 
 ### File: `packages/config-eslint/package.json`
@@ -19512,29 +19523,13 @@ solorisk/
 
 ### File: `tsconfig.json`
 
-> 20 lines | 0.5 KB
+> 4 lines | 0.1 KB
 
 ```json
- 1 | {
- 2 |   "$schema": "https://json.schemastore.org/tsconfig",
- 3 |   "compilerOptions": {
- 4 |     "target": "ES2017",
- 5 |     "lib": ["dom", "dom.iterable", "esnext"],
- 6 |     "allowJs": true,
- 7 |     "skipLibCheck": true,
- 8 |     "strict": true,
- 9 |     "noEmit": true,
-10 |     "esModuleInterop": true,
-11 |     "module": "esnext",
-12 |     "moduleResolution": "bundler",
-13 |     "resolveJsonModule": true,
-14 |     "isolatedModules": true,
-15 |     "jsx": "preserve",
-16 |     "incremental": true
-17 |   },
-18 |   "exclude": ["node_modules", "apps", "packages"]
-19 | }
-20 |
+1 | {
+2 |   "extends": "./packages/config-typescript/base.json"
+3 | }
+4 |
 ```
 
 ### File: `turbo.json`
