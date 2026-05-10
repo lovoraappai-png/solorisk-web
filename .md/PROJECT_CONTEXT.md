@@ -1,10 +1,10 @@
 # Full Project Context
 
-> Generated: 2026-05-10T08:37:35.926Z
+> Generated: 2026-05-10T08:46:50.964Z
 > Mode: Full Project
 > Files: 156
-> Total Lines: 18,207
-> Total Size: 729.2 KB
+> Total Lines: 18,215
+> Total Size: 728.0 KB
 > Directories: 70
 
 ---
@@ -15442,42 +15442,42 @@ solorisk/
 
 ### File: `apps/web/components/ui/button.tsx`
 
-> 59 lines | 3.1 KB
+> 66 lines | 1.9 KB
 
 ```tsx
- 1 | import { Button as ButtonPrimitive } from "@base-ui/react/button"
- 2 | import { cva, type VariantProps } from "class-variance-authority"
- 3 | 
- 4 | import { cn } from "@/lib/utils"
- 5 | 
- 6 | const buttonVariants = cva(
- 7 |   "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
- 8 |   {
- 9 |     variants: {
-10 |       variant: {
-11 |         default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
-12 |         outline:
-13 |           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-14 |         secondary:
-15 |           "bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-16 |         ghost:
-17 |           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-18 |         destructive:
-19 |           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-20 |         link: "text-primary underline-offset-4 hover:underline",
-21 |       },
-22 |       size: {
-23 |         default:
-24 |           "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-25 |         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-26 |         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-27 |         lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-28 |         icon: "size-8",
-29 |         "icon-xs":
-30 |           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-31 |         "icon-sm":
-32 |           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-33 |         "icon-lg": "size-9",
+ 1 | import * as React from "react"
+ 2 | import { Slot } from "@radix-ui/react-slot"
+ 3 | import { cva, type VariantProps } from "class-variance-authority"
+ 4 | 
+ 5 | import { cn } from "@/lib/utils"
+ 6 | 
+ 7 | const buttonVariants = cva(
+ 8 |   "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+ 9 |   {
+10 |     variants: {
+11 |       variant: {
+12 |         default:
+13 |           "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+14 |         destructive:
+15 |           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+16 |         outline:
+17 |           "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
+18 |         secondary:
+19 |           "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
+20 |         ghost:
+21 |           "hover:bg-accent hover:text-accent-foreground",
+22 |         link:
+23 |           "text-primary underline-offset-4 hover:underline",
+24 |       },
+25 |       size: {
+26 |         default:
+27 |           "h-9 px-4 py-2",
+28 |         sm:
+29 |           "h-8 rounded-md px-3 text-xs",
+30 |         lg:
+31 |           "h-10 rounded-md px-8",
+32 |         icon:
+33 |           "h-9 w-9",
 34 |       },
 35 |     },
 36 |     defaultVariants: {
@@ -15487,23 +15487,30 @@ solorisk/
 40 |   }
 41 | )
 42 | 
-43 | function Button({
-44 |   className,
-45 |   variant = "default",
-46 |   size = "default",
-47 |   ...props
-48 | }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
-49 |   return (
-50 |     <ButtonPrimitive
-51 |       data-slot="button"
-52 |       className={cn(buttonVariants({ variant, size, className }))}
-53 |       {...props}
-54 |     />
-55 |   )
-56 | }
-57 | 
-58 | export { Button, buttonVariants }
-59 |
+43 | export interface ButtonProps
+44 |   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+45 |     VariantProps<typeof buttonVariants> {
+46 |   asChild?: boolean
+47 | }
+48 | 
+49 | const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+50 |   ({ className, variant, size, asChild = false, ...props }, ref) => {
+51 |     const Comp = asChild ? Slot : "button"
+52 | 
+53 |     return (
+54 |       <Comp
+55 |         className={cn(buttonVariants({ variant, size, className }))}
+56 |         ref={ref}
+57 |         {...props}
+58 |       />
+59 |     )
+60 |   }
+61 | )
+62 | 
+63 | Button.displayName = "Button"
+64 | 
+65 | export { Button, buttonVariants }
+66 |
 ```
 
 ### File: `apps/web/components/ui/card.tsx`
@@ -18776,7 +18783,7 @@ solorisk/
 
 ### File: `apps/web/package.json`
 
-> 53 lines | 1.4 KB
+> 54 lines | 1.3 KB
 
 ```json
  1 | {
@@ -18794,44 +18801,45 @@ solorisk/
 13 |     "@base-ui/react": "^1.4.1",
 14 |     "@google/genai": "^1.52.0",
 15 |     "@hookform/resolvers": "^5.2.2",
-16 |     "@supabase/ssr": "^0.10.3",
-17 |     "@supabase/supabase-js": "^2.105.4",
-18 |     "autoprefixer": "^10.4.21",
-19 |     "class-variance-authority": "^0.7.1",
-20 |     "clsx": "^2.1.1",
-21 |     "framer-motion": "^12.38.0",
-22 |     "lucide-react": "^1.14.0",
-23 |     "motion": "^12.23.24",
-24 |     "next": "^15.3.3",
-25 |     "next-themes": "^0.4.6",
-26 |     "postcss": "^8.5.14",
-27 |     "react": "^19.2.1",
-28 |     "react-dom": "^19.2.1",
-29 |     "react-hook-form": "^7.75.0",
-30 |     "react-icons": "^5.6.0",
-31 |     "tailwind-merge": "^3.3.1",
-32 |     "zod": "^4.4.3"
-33 |   },
-34 |   "devDependencies": {
-35 |     "@tailwindcss/postcss": "4.2.4",
-36 |     "@tailwindcss/typography": "^0.5.19",
-37 |     "@types/node": "^25.6.0",
-38 |     "@types/react": "^19",
-39 |     "@types/react-dom": "^19",
-40 |     "eslint": "^9.39.4",
-41 |     "eslint-config-next": "15.3.3",
-42 |     "firebase-tools": "^15.17.0",
-43 |     "tailwindcss": "4.2.4",
-44 |     "tw-animate-css": "^1.4.0",
-45 |     "typescript": "6.0.3"
-46 |   },
-47 |   "overrides": {
-48 |     "postcss": "^8.5.14",
-49 |     "uuid": "^14.0.0",
-50 |     "glob": "^13.0.0"
-51 |   }
-52 | }
-53 |
+16 |     "@radix-ui/react-slot": "^1.2.4",
+17 |     "@supabase/ssr": "^0.10.3",
+18 |     "@supabase/supabase-js": "^2.105.4",
+19 |     "autoprefixer": "^10.4.21",
+20 |     "class-variance-authority": "^0.7.1",
+21 |     "clsx": "^2.1.1",
+22 |     "framer-motion": "^12.38.0",
+23 |     "lucide-react": "^1.14.0",
+24 |     "motion": "^12.23.24",
+25 |     "next": "^15.3.3",
+26 |     "next-themes": "^0.4.6",
+27 |     "postcss": "^8.5.14",
+28 |     "react": "^19.2.1",
+29 |     "react-dom": "^19.2.1",
+30 |     "react-hook-form": "^7.75.0",
+31 |     "react-icons": "^5.6.0",
+32 |     "tailwind-merge": "^3.3.1",
+33 |     "zod": "^4.4.3"
+34 |   },
+35 |   "devDependencies": {
+36 |     "@tailwindcss/postcss": "4.2.4",
+37 |     "@tailwindcss/typography": "^0.5.19",
+38 |     "@types/node": "^25.6.0",
+39 |     "@types/react": "^19",
+40 |     "@types/react-dom": "^19",
+41 |     "eslint": "^9.39.4",
+42 |     "eslint-config-next": "15.3.3",
+43 |     "firebase-tools": "^15.17.0",
+44 |     "tailwindcss": "4.2.4",
+45 |     "tw-animate-css": "^1.4.0",
+46 |     "typescript": "6.0.3"
+47 |   },
+48 |   "overrides": {
+49 |     "postcss": "^8.5.14",
+50 |     "uuid": "^14.0.0",
+51 |     "glob": "^13.0.0"
+52 |   }
+53 | }
+54 |
 ```
 
 ### File: `apps/web/tsconfig.json`
