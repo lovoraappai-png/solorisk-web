@@ -4,7 +4,8 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { FiStar, FiLayers, FiUser } from 'react-icons/fi';
 import { Button } from '@/components/ui/button';
-import { useUser, Review } from '@/lib/user-context';
+import { useStore, Review } from '@/lib/store-context';
+import { useAuth } from '@/lib/auth-provider';
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
 
@@ -13,7 +14,8 @@ interface ReviewSectionProps {
 }
 
 export function ReviewSection({ productId }: ReviewSectionProps) {
-  const { user, reviews, addReview } = useUser();
+  const { reviews, addReview } = useStore();
+  const { user, profile } = useAuth();
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState("");
 
@@ -25,8 +27,8 @@ export function ReviewSection({ productId }: ReviewSectionProps) {
     
     const newReview: Review = {
       productId: productId,
-      userName: user?.name || "Anonymous Developer",
-      userAvatar: user?.image,
+      userName: profile?.full_name || user?.email?.split('@')[0] || "Anonymous Developer",
+      userAvatar: profile?.avatar_url || undefined,
       rating,
       comment,
       date: new Date().toLocaleDateString(),

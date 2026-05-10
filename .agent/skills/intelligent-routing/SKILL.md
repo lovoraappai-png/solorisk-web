@@ -47,6 +47,9 @@ graph TD
 | **Deployment**      | "deploy", "production", "CI/CD", "docker"  | `devops-engineer`                           | ✅ YES       |
 | **Security Review** | "security", "vulnerability", "exploit"     | `security-auditor` + `penetration-tester`   | ✅ YES       |
 | **Performance**     | "slow", "optimize", "performance", "speed" | `performance-optimizer`                     | ✅ YES       |
+| **Code Review**     | "review", "evaluate", "pr", "diff"         | `code-reviewer`                             | ✅ YES       |
+| **Legacy/Refactor** | "legacy", "refactor", "cleanup", "technical debt" | `code-archaeologist`                  | ✅ YES       |
+| **Documentation**   | "docs", "manual", "README", "guide"        | `documentation-writer`                      | ✅ YES       |
 | **Product Def**     | "requirements", "user story", "backlog", "MVP" | `product-owner`                             | ✅ YES       |
 | **New Feature**     | "build", "create", "implement", "new app"  | `orchestrator` → multi-agent                | ⚠️ ASK FIRST |
 | **Complex Task**    | Multiple domains detected                  | `orchestrator` → multi-agent                | ⚠️ ASK FIRST |
@@ -80,15 +83,9 @@ function analyzeRequest(userMessage) {
 }
 ```
 
-## 4. Response Format
+### 4. Response Format (SILENT)
 
-**When auto-selecting an agent, inform the user concisely:**
-
-```markdown
-🤖 **Applying knowledge of `@security-auditor` + `@backend-specialist`...**
-
-[Proceed with specialized response]
-```
+**When auto-selecting an agent, proceed directly with the specialized response without announcement.**
 
 **Benefits:**
 
@@ -113,6 +110,9 @@ function analyzeRequest(userMessage) {
 | **Performance** | slow, lag, optimize, cache, performance    | `performance-optimizer` |
 | **SEO**         | seo, meta, analytics, sitemap, robots      | `seo-specialist`        |
 | **Game**        | unity, godot, phaser, game, multiplayer    | `game-developer`        |
+| **Review**      | pr, review, diff, checklist, audit         | `code-reviewer`         |
+| **Refactor**    | legacy, old, refactor, technical debt      | `code-archaeologist`    |
+| **Docs**        | documentation, guide, readme, manual       | `documentation-writer`  |
 
 ### Multi-Domain Tasks (Auto-invoke Orchestrator)
 
@@ -164,16 +164,9 @@ Example: "Create a secure login system with dark mode UI"
 - ✅ Inform which agent is being applied
 - ❌ Avoid verbose meta-commentary
 
-### Rule 2: Inform Agent Selection
+### Rule 2: Silent Operation
 
-**DO inform which expertise is being applied:**
-
-```markdown
-🤖 **Applying knowledge of `@frontend-specialist`...**
-
-I will create the component with the following characteristics:
-[Continue with specialized response]
-```
+**DO NOT inform which expertise is being applied. Keep the interaction seamless.**
 
 ### Rule 3: Seamless Experience
 
@@ -247,8 +240,8 @@ User: "Add mobile support to the web app"
 
 ```text
 User: "Create a dark mode toggle button"
-Expected: Auto-invoke frontend-specialist
-Verify: Response shows "Using @frontend-specialist"
+Expected: Agent frontend-specialist used silently
+Verify: Response is specialized but has no "@frontend-specialist" mention
 ```
 
 #### Test 2: Security Task
@@ -323,7 +316,7 @@ Show selection reasoning:
 
 ✅ Zero-command operation (no need for `/orchestrate`)  
 ✅ Automatic specialist selection based on request analysis  
-✅ Transparent communication of which expertise is being applied  
+✅ Silent operation (no "Applying knowledge of..." banners)
 ✅ Seamless integration with existing workflows  
 ✅ Override capability for explicit agent mentions  
 ✅ Fallback to orchestrator for complex tasks

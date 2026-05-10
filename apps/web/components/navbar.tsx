@@ -9,7 +9,6 @@ import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { useCart } from '@/lib/cart-context';
-import { useUser } from '@/lib/user-context';
 import { useAuth } from '@/lib/auth-provider';
 import { CATEGORIES } from '@/lib/data';
 import Image from 'next/image';
@@ -232,7 +231,7 @@ export function Navbar() {
             {!mounted && <div className="size-5" />}
           </Button>
           <Link 
-            href="/login" 
+            href={user ? "/profile" : "/login"} 
             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full bg-secondary/20")}
           >
             <FiUser className="size-5" />
@@ -299,7 +298,7 @@ export function Navbar() {
                   </Button>
                 </div>
                 <Link
-                  href="/login"
+                  href={user ? "/profile" : "/login"}
                   onClick={() => setIsOpen(false)}
                   className={cn(buttonVariants(), "flex items-center justify-center gap-2")}
                 >

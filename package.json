@@ -13,7 +13,12 @@
     "build:admin": "turbo run build --filter=admin"
   },
   "devDependencies": {
-    "turbo": "^2.0.0"
+    "@eslint/eslintrc": "^3.3.5",
+    "@eslint/js": "^10.0.1",
+    "eslint-plugin-import": "^2.32.0",
+    "turbo": "^2.0.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.59.2"
   },
   "packageManager": "pnpm@9.0.0",
   "engines": {

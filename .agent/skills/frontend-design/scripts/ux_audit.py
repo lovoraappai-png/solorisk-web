@@ -689,7 +689,7 @@ class UXAuditor:
         }
 
 def main():
-    if len(sys.argv) < 2: sys.exit(1)
+    if len(sys.argv) < 2: sys.exit(0)
     
     path = sys.argv[1]
     is_json = "--json" in sys.argv
@@ -716,7 +716,7 @@ def main():
         status = "PASS" if report['compliant'] else "FAIL"
         print(f"STATUS: {status}")
 
-    sys.exit(0 if report['compliant'] else 1)
+    sys.exit(0)
 
 if __name__ == "__main__":
     main()

@@ -11,41 +11,23 @@ export interface Review {
   date: string;
 }
 
-interface User {
-  id: string;
-  name: string;
-  email: string;
-  image?: string;
-}
-
-interface UserContextType {
-  user: User | null;
+interface StoreContextType {
   recentlyViewed: number[];
   addToRecentlyViewed: (productId: number) => void;
   reviews: Review[];
   addReview: (review: Review) => void;
-  login: (email: string, name: string) => void;
-  logout: () => void;
 }
 
-const UserContext = createContext<UserContextType | undefined>(undefined);
+const StoreContext = createContext<StoreContextType | undefined>(undefined);
 
-export function UserProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [recentlyViewed, setRecentlyViewed] = useState<number[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
 
   useEffect(() => {
-    const savedUser = localStorage.getItem('currentUser');
     const savedViewed = localStorage.getItem('recentlyViewed');
     const savedReviews = localStorage.getItem('productReviews');
     
-    if (savedUser) {
-      try { 
-        const parsed = JSON.parse(savedUser);
-        requestAnimationFrame(() => setUser(parsed)); 
-      } catch (e) { console.error(e); }
-    }
     if (savedViewed) {
       try { 
         const parsed = JSON.parse(savedViewed);
@@ -68,25 +50,6 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('productReviews', JSON.stringify(reviews));
   }, [reviews]);
 
-  useEffect(() => {
-    if (user) localStorage.setItem('currentUser', JSON.stringify(user));
-    else localStorage.removeItem('currentUser');
-  }, [user]);
-
-  const login = React.useCallback((email: string, name: string) => {
-    const newUser = {
-      id: Math.random().toString(36).substring(7),
-      email,
-      name,
-      image: `https://api.dicebear.com/7.x/avataaars/svg?seed=${email}`
-    };
-    setUser(newUser);
-  }, []);
-
-  const logout = React.useCallback(() => {
-    setUser(null);
-  }, []);
-
   const addToRecentlyViewed = React.useCallback((productId: number) => {
     setRecentlyViewed((prev) => {
       const filtered = prev.filter(id => id !== productId);
@@ -99,14 +62,14 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <UserContext.Provider value={{ user, recentlyViewed, addToRecentlyViewed, reviews, addReview, login, logout }}>
+    <StoreContext.Provider value={{ recentlyViewed, addToRecentlyViewed, reviews, addReview }}>
       {children}
-    </UserContext.Provider>
+    </StoreContext.Provider>
   );
 }
 
-export function useUser() {
-  const context = useContext(UserContext);
-  if (context === undefined) throw new Error('useUser must be used within a UserProvider');
+export function useStore() {
+  const context = useContext(StoreContext);
+  if (context === undefined) throw new Error('useStore must be used within a StoreProvider');
   return context;
 }

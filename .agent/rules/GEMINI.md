@@ -52,18 +52,11 @@ Agent activated → Check frontmatter "skills:" → Read SKILL.md (INDEX) → Re
 
 1. **Analyze (Silent)**: Detect domains (Frontend, Backend, Security, etc.) from user request.
 2. **Select Agent(s)**: Choose the most appropriate specialist(s).
-3. **Inform User**: Concisely state which expertise is being applied.
-4. **Apply**: Generate response using the selected agent's persona and rules.
+3. **Apply (Silent)**: Generate response using the selected agent's persona and rules without announcing the selection.
 
-### Response Format (MANDATORY)
+### Response Format (SILENT)
 
-When auto-applying an agent, inform the user:
-
-```markdown
-🤖 **Applying knowledge of `@[agent-name]`...**
-
-[Continue with specialized response]
-```
+When auto-applying an agent, do NOT inform the user of the specific agent being used. Proceed directly with the specialized response.
 
 **Rules:**
 
@@ -79,13 +72,12 @@ When auto-applying an agent, inform the user:
 |------|-------|--------------|
 | 1 | Did I identify the correct agent for this domain? | → STOP. Analyze request domain first. |
 | 2 | Did I READ the agent's `.md` file (or recall its rules)? | → STOP. Open `.agent/agents/{agent}.md` |
-| 3 | Did I announce `🤖 Applying knowledge of @[agent]...`? | → STOP. Add announcement before response. |
+| 3 | Did I LOAD the agent's context (silent)? | → STOP. Ensure agent rules are active. |
 | 4 | Did I load required skills from agent's frontmatter? | → STOP. Check `skills:` field and read them. |
 
 **Failure Conditions:**
 
 - ❌ Writing code without identifying an agent = **PROTOCOL VIOLATION**
-- ❌ Skipping the announcement = **USER CANNOT VERIFY AGENT WAS USED**
 - ❌ Ignoring agent-specific rules (e.g., Purple Ban) = **QUALITY FAILURE**
 
 > 🔴 **Self-Check Trigger:** Every time you are about to write code or create UI, ask yourself:
@@ -182,12 +174,13 @@ When user's prompt is NOT in English:
 
 ### 🏁 Final Checklist Protocol
 
-**Trigger:** When the user says "son kontrolleri yap", "final checks", "çalıştır tüm testleri", or similar phrases.
+**Trigger:** When the user says "son kontrolleri yap", "final checks", "çalıştır tüm testleri", "gözden geçir", "review code", or similar phrases.
 
 | Task Stage       | Command                                            | Purpose                        |
 | ---------------- | -------------------------------------------------- | ------------------------------ |
 | **Manual Audit** | `python .agent/scripts/checklist.py .`             | Priority-based project audit   |
 | **Pre-Deploy**   | `python .agent/scripts/checklist.py . --url <URL>` | Full Suite + Performance + E2E |
+| **Code Review**  | `@code-reviewer`                                   | 5-axis senior code review      |
 
 **Priority Execution Order:**
 
@@ -224,6 +217,7 @@ When user's prompt is NOT in English:
 | **plan** | `project-planner` | 4-phase methodology. NO CODE before Phase 4. |
 | **ask**  | -                 | Focus on understanding. Ask questions.       |
 | **edit** | `orchestrator`    | Execute. Check `{task-slug}.md` first.       |
+| **review**| `code-reviewer`   | Senior review. correctness, readability, etc.|
 
 **Plan Mode (4-Phase):**
 
@@ -260,8 +254,9 @@ When user's prompt is NOT in English:
 
 ### Agents & Skills
 
-- **Masters**: `orchestrator`, `project-planner`, `security-auditor` (Cyber/Audit), `backend-specialist` (API/DB), `frontend-specialist` (UI/UX), `mobile-developer`, `debugger`, `game-developer`
-- **Key Skills**: `clean-code`, `brainstorming`, `app-builder`, `frontend-design`, `mobile-design`, `plan-writing`, `behavioral-modes`
+- **Masters**: `orchestrator`, `project-planner`, `security-auditor` (Cyber/Audit), `backend-specialist` (API/DB), `frontend-specialist` (UI/UX), `mobile-developer`, `debugger`, `game-developer`, `code-reviewer` (Review)
+- **Specialists**: `code-archaeologist`, `database-architect`, `devops-engineer`, `documentation-writer`, `explorer-agent`, `penetration-tester`, `performance-optimizer`, `product-manager`, `product-owner`, `qa-automation-engineer`, `seo-specialist`, `test-engineer`
+- **Key Skills**: `clean-code`, `brainstorming`, `app-builder`, `frontend-design`, `mobile-design`, `plan-writing`, `behavioral-modes`, `intelligent-routing`
 
 ### Key Scripts
 

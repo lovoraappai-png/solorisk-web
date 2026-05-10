@@ -13,7 +13,13 @@ import {
   ExternalLink,
   Lock,
   ArrowRight,
-  ArrowLeft
+  ArrowLeft,
+  Download,
+  Heart,
+  Activity,
+  Check,
+  X,
+  Edit2
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-provider";
 import { Button } from "@/components/ui/button";
@@ -21,27 +27,83 @@ import { cn, formatDate, formatCurrency } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
-// Mock data for initial UI - will be replaced with real Supabase calls later
-const MOCK_ORDERS = [
-  {
-    id: "ORD-7291",
-    date: "2026-04-12",
-    amount: 149.00,
-    status: "Completed",
-    items: ["AI Content Pack Pro", "React Dashboard Template"]
-  },
-  {
-    id: "ORD-6820",
-    date: "2026-03-28",
-    amount: 59.00,
-    status: "Completed",
-    items: ["Custom Icon Set"]
-  }
-];
+import { createClient } from "@/lib/supabase/client";
+
+// Types for orders
+interface OrderItem {
+  id: string;
+  product_name: string;
+  price: number;
+}
+
+interface Order {
+  id: string;
+  created_at: string;
+  amount: number;
+  status: string;
+  order_items: OrderItem[];
+}
 
 export default function ProfilePage() {
-  const { user, profile, role, signOut, isLoading } = useAuth();
+  const { user, profile, role, signOut, isLoading, updateProfile } = useAuth();
   const [activeTab, setActiveTab] = useState("overview");
+  
+  // Data state
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [isOrdersLoading, setIsOrdersLoading] = useState(true);
+  
+  // Edit state
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({ full_name: "", avatar_url: "" });
+  const [isSaving, setIsSaving] = useState(false);
+
+  // Fetch orders
+  React.useEffect(() => {
+    async function fetchOrders() {
+      if (!user) return;
+      
+      try {
+        setIsOrdersLoading(true);
+        const supabase = createClient();
+        
+        const { data, error } = await supabase
+          .from('orders')
+          .select('*, order_items(*)')
+          .eq('user_id', user.id)
+          .order('created_at', { ascending: false });
+          
+        if (error) throw error;
+        setOrders(data || []);
+      } catch (err) {
+        console.error("Error fetching orders:", err);
+      } finally {
+        setIsOrdersLoading(false);
+      }
+    }
+    
+    fetchOrders();
+  }, [user]);
+
+  // Initialize edit form when entering edit mode
+  const handleEditClick = () => {
+    setEditForm({
+      full_name: profile?.full_name || "",
+      avatar_url: profile?.avatar_url || ""
+    });
+    setIsEditing(true);
+  };
+
+  const handleSaveProfile = async () => {
+    try {
+      setIsSaving(true);
+      await updateProfile(editForm);
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Failed to save profile:", error);
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   if (isLoading) {
     return (
@@ -134,6 +196,9 @@ export default function ProfilePage() {
                 {[
                   { id: "overview", label: "Overview", icon: User },
                   { id: "orders", label: "Purchase History", icon: ShoppingBag },
+                  { id: "downloads", label: "Downloads", icon: Download },
+                  { id: "wishlist", label: "Wishlist", icon: Heart },
+                  { id: "activity", label: "Recent Activity", icon: Activity },
                   { id: "settings", label: "Account Settings", icon: Settings },
                 ].map((tab) => (
                   <button
@@ -184,17 +249,81 @@ export default function ProfilePage() {
             {activeTab === "overview" && (
               <div className="space-y-8">
                 <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-                  <h3 className="text-xl font-black uppercase tracking-tighter mb-6">Profile Overview</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Full Name</p>
-                      <p className="font-bold">{profile?.full_name || "Not set"}</p>
-                    </div>
-                    <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Email Address</p>
-                      <p className="font-bold">{user.email}</p>
-                    </div>
+                  <div className="flex items-center justify-between mb-6">
+                    <h3 className="text-xl font-black uppercase tracking-tighter">Profile Overview</h3>
+                    {!isEditing ? (
+                      <button 
+                        onClick={handleEditClick}
+                        className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary hover:underline"
+                      >
+                        <Edit2 className="size-3" /> Edit Profile
+                      </button>
+                    ) : (
+                      <div className="flex items-center gap-2">
+                        <button 
+                          onClick={() => setIsEditing(false)}
+                          className="flex items-center gap-1 text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-foreground"
+                          disabled={isSaving}
+                        >
+                          <X className="size-3" /> Cancel
+                        </button>
+                        <button 
+                          onClick={handleSaveProfile}
+                          className="flex items-center gap-1 text-xs font-black uppercase tracking-widest text-emerald-600 hover:text-emerald-500"
+                          disabled={isSaving}
+                        >
+                          {isSaving ? (
+                            <motion.div 
+                              animate={{ rotate: 360 }}
+                              transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                              className="size-3 border-b-2 border-emerald-600 rounded-full"
+                            />
+                          ) : (
+                            <Check className="size-3" />
+                          )}
+                          Save
+                        </button>
+                      </div>
+                    )}
                   </div>
+                  
+                  {isEditing ? (
+                    <div className="grid grid-cols-1 gap-6">
+                      <div className="space-y-2">
+                        <label htmlFor="fullName" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Full Name</label>
+                        <input 
+                          id="fullName"
+                          type="text" 
+                          value={editForm.full_name}
+                          onChange={(e) => setEditForm(prev => ({ ...prev, full_name: e.target.value }))}
+                          className="w-full bg-secondary/20 border border-border/40 rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary/50"
+                          placeholder="Enter your full name"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor="avatarUrl" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Avatar URL</label>
+                        <input 
+                          id="avatarUrl"
+                          type="text" 
+                          value={editForm.avatar_url}
+                          onChange={(e) => setEditForm(prev => ({ ...prev, avatar_url: e.target.value }))}
+                          className="w-full bg-secondary/20 border border-border/40 rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary/50"
+                          placeholder="https://example.com/avatar.png"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Full Name</p>
+                        <p className="font-bold">{profile?.full_name || "Not set"}</p>
+                      </div>
+                      <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Email Address</p>
+                        <p className="font-bold">{user.email}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
@@ -208,21 +337,30 @@ export default function ProfilePage() {
                     </button>
                   </div>
                   <div className="space-y-4">
-                    {MOCK_ORDERS.length > 0 ? (
-                      MOCK_ORDERS.map((order) => (
+                    {isOrdersLoading ? (
+                      <div className="space-y-4">
+                        {[1, 2].map(i => (
+                          <div key={i} className="h-16 bg-secondary/20 rounded-2xl animate-pulse" />
+                        ))}
+                      </div>
+                    ) : orders.length > 0 ? (
+                      orders.slice(0, 3).map((order) => (
                         <div key={order.id} className="flex items-center justify-between p-4 rounded-2xl border border-border/40 hover:bg-secondary/10 transition-colors">
                           <div className="flex items-center gap-4">
                             <div className="size-10 rounded-xl bg-secondary/40 flex items-center justify-center">
                               <Package className="size-5 text-muted-foreground" />
                             </div>
                             <div>
-                              <p className="text-sm font-bold">{order.id}</p>
-                              <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{formatDate(order.date)}</p>
+                              <p className="text-[10px] font-bold text-muted-foreground uppercase truncate max-w-[100px]">{order.id.split('-')[0]}...</p>
+                              <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{formatDate(order.created_at)}</p>
                             </div>
                           </div>
                           <div className="text-right">
                             <p className="text-sm font-black">{formatCurrency(order.amount)}</p>
-                            <span className="text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600">
+                            <span className={cn(
+                              "text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full",
+                              order.status === 'completed' ? "bg-emerald-500/10 text-emerald-600" : "bg-orange-500/10 text-orange-600"
+                            )}>
                               {order.status}
                             </span>
                           </div>
@@ -243,31 +381,41 @@ export default function ProfilePage() {
               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Full Purchase History</h3>
                 <div className="space-y-6">
-                  {MOCK_ORDERS.map((order) => (
+                  {isOrdersLoading ? (
+                    <div className="space-y-6">
+                      {[1, 2, 3].map(i => (
+                        <div key={i} className="h-48 bg-secondary/20 rounded-[1.5rem] animate-pulse" />
+                      ))}
+                    </div>
+                  ) : orders.length > 0 ? (
+                    orders.map((order) => (
                     <div key={order.id} className="p-6 rounded-[1.5rem] border border-border/40 space-y-4">
                       <div className="flex items-center justify-between">
                         <div>
                           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Order ID</p>
-                          <p className="font-black text-lg">{order.id}</p>
+                          <p className="font-black text-sm">{order.id}</p>
                         </div>
                         <div className="text-right">
                           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Date</p>
-                          <p className="font-bold">{formatDate(order.date)}</p>
+                          <p className="font-bold">{formatDate(order.created_at)}</p>
                         </div>
                       </div>
                       <div className="py-4 border-y border-border/40">
                         <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Items Purchased</p>
                         <div className="space-y-2">
-                          {order.items.map((item, i) => (
+                          {order.order_items.map((item, i) => (
                             <div key={i} className="flex items-center gap-2 text-sm font-medium">
                               <div className="size-1.5 rounded-full bg-primary" />
-                              {item}
+                              {item.product_name}
                             </div>
                           ))}
                         </div>
                       </div>
                       <div className="flex items-center justify-between pt-2">
-                        <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 text-[10px] font-black uppercase tracking-widest">
+                        <span className={cn(
+                          "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
+                          order.status === 'completed' ? "bg-emerald-500/10 text-emerald-600" : "bg-orange-500/10 text-orange-600"
+                        )}>
                           {order.status}
                         </span>
                         <div className="flex items-center gap-4">
@@ -278,7 +426,56 @@ export default function ProfilePage() {
                         </div>
                       </div>
                     </div>
-                  ))}
+                  ))
+                  ) : (
+                    <div className="text-center py-20 opacity-50 border border-dashed border-border/60 rounded-3xl">
+                      <ShoppingBag className="size-12 mx-auto mb-4 opacity-20" />
+                      <p className="text-lg font-black uppercase tracking-tighter mb-1">No Orders Found</p>
+                      <p className="text-sm">You haven't made any purchases yet.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {activeTab === "downloads" && (
+              <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+                <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Downloads</h3>
+                <div className="text-center py-16 opacity-50 border border-dashed border-border/60 rounded-3xl">
+                  <Download className="size-12 mx-auto mb-4 opacity-20" />
+                  <p className="text-lg font-black uppercase tracking-tighter mb-1">No Downloads Available</p>
+                  <p className="text-sm">Purchased digital items will appear here.</p>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "wishlist" && (
+              <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+                <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Wishlist</h3>
+                <div className="text-center py-16 opacity-50 border border-dashed border-border/60 rounded-3xl">
+                  <Heart className="size-12 mx-auto mb-4 opacity-20" />
+                  <p className="text-lg font-black uppercase tracking-tighter mb-1">Wishlist is Empty</p>
+                  <p className="text-sm">Save items you like to view them later.</p>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "activity" && (
+              <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+                <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Recent Activity</h3>
+                <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border/60 before:to-transparent">
+                  <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                    <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-background bg-primary text-primary-foreground shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                      <User className="size-4" />
+                    </div>
+                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-2xl border border-border/40 bg-secondary/10 shadow-sm">
+                      <div className="flex items-center justify-between mb-1">
+                        <p className="font-bold text-sm">Account Created</p>
+                        <time className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{formatDate(profile?.created_at || new Date().toISOString())}</time>
+                      </div>
+                      <p className="text-xs text-muted-foreground">Welcome to Solo Risk!</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             )}

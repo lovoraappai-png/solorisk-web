@@ -9,7 +9,7 @@ import {
 const STATS = [
   { label: "Total Revenue", value: "$0.00", icon: DollarSign, color: "text-emerald-500", bg: "bg-emerald-500/10" },
   { label: "Total Orders", value: "0", icon: ShoppingCart, color: "text-blue-500", bg: "bg-blue-500/10" },
-  { label: "Active Products", value: "0", icon: ShoppingBag, color: "text-violet-500", bg: "bg-violet-500/10" },
+  { label: "Active Products", value: "0", icon: ShoppingBag, color: "text-cyan-500", bg: "bg-cyan-500/10" },
   { label: "Total Users", value: "0", icon: Users, color: "text-amber-500", bg: "bg-amber-500/10" },
 ];
 

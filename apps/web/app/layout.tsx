@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from '@/components/theme-provider';
 import { AuthProvider } from '@/lib/auth-provider';
 import { WishlistProvider } from '@/lib/wishlist-context';
-import { UserProvider } from '@/lib/user-context';
+import { StoreProvider } from '@/lib/store-context';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { CartProvider } from '@/lib/cart-context';
 import { CookieConsent } from '@/components/cookie-consent';
@@ -28,7 +28,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
           <AuthProvider>
             <TooltipProvider>
               <WishlistProvider>
-                <UserProvider>
+                <StoreProvider>
                   <CartProvider>
                     <Navbar />
                     <div className="flex flex-col min-h-screen">
@@ -37,7 +37,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
                     <Footer />
                     <CookieConsent />
                   </CartProvider>
-                </UserProvider>
+                </StoreProvider>
               </WishlistProvider>
             </TooltipProvider>
           </AuthProvider>

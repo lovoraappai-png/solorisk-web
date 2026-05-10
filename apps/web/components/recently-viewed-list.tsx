@@ -3,11 +3,11 @@
 import React from 'react';
 import Link from 'next/link';
 import { FiZap } from 'react-icons/fi';
-import { useUser } from '@/lib/user-context';
+import { useStore } from '@/lib/store-context';
 import { MOCK_PRODUCTS } from '@/lib/data';
 
 export function RecentlyViewedList() {
-  const { recentlyViewed } = useUser();
+  const { recentlyViewed } = useStore();
   const viewedProducts = MOCK_PRODUCTS.filter(p => recentlyViewed.includes(p.id))
     .sort((a, b) => recentlyViewed.indexOf(b.id) - recentlyViewed.indexOf(a.id));
 

@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useUser } from '@/lib/user-context';
+import { useStore } from '@/lib/store-context';
 
 export function RecentlyViewedTracker({ productId }: { productId: number }) {
-  const { addToRecentlyViewed } = useUser();
+  const { addToRecentlyViewed } = useStore();
 
   useEffect(() => {
     addToRecentlyViewed(productId);
