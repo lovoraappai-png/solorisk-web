@@ -1,10 +1,10 @@
 # Full Project Context
 
-> Generated: 2026-05-10T04:55:26.883Z
+> Generated: 2026-05-10T04:56:16.396Z
 > Mode: Full Project
 > Files: 84
 > Total Lines: 6,062
-> Total Size: 244.4 KB
+> Total Size: 244.7 KB
 > Directories: 35
 
 ---
@@ -5149,7 +5149,7 @@ solorisk/
 
 ### File: `apps/web/components/product-search-sort.tsx`
 
-> 172 lines | 8.0 KB
+> 172 lines | 8.1 KB
 
 ```tsx
   1 | 'use client';
@@ -6356,7 +6356,7 @@ solorisk/
 
 ### File: `packages/ui/src/button.tsx`
 
-> 59 lines | 3.1 KB
+> 59 lines | 3.2 KB
 
 ```tsx
  1 | import { Button as ButtonPrimitive } from "@base-ui/react/button"
@@ -6570,7 +6570,7 @@ solorisk/
 
 ### File: `packages/utils/tsconfig.json`
 
-> 20 lines | 0.4 KB
+> 20 lines | 0.5 KB
 
 ```json
  1 | {
