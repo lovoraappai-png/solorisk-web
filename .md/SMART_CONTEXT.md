@@ -1,15 +1,15 @@
 # Smart Project Context
 
-> Generated: 2026-05-21T09:51:02.203Z
+> Generated: 2026-05-21T10:00:53.745Z
 > Mode: Smart Export
 > Key Files: 20 / 94 total
 > Branch: main
 > Recent commits:
+>   - f0f8705 chore: sync project context markdown files
 >   - ef057b2 chore: update Supabase domain from cvvwgxioeubakkilbkhp to solorisk in next config
 >   - 2470979 feat: add back to storefront and back to dashboard buttons to admin panel
 >   - 0350506 feat: merge admin app into web app with role authorization
 >   - 1e63433 fix: resolve tsconfig deprecation and ide errors
->   - fc28b8e fix: add asChild support to button
 
 ---
 
