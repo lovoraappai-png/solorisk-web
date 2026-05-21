@@ -1,8 +1,14 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { FaInstagram, FaFacebook, FaYoutube, FaThreads } from "react-icons/fa6";
+import { usePathname } from "next/navigation";
 
 export function Footer() {
+  const pathname = usePathname();
+  const isAdminRoute = pathname?.startsWith('/admin');
+  if (isAdminRoute) return null;
   return (
     <footer className="py-20 border-t border-border/40 bg-background">
       <div className="container mx-auto px-6">

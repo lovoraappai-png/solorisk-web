@@ -6,6 +6,15 @@ export async function middleware(request: NextRequest) {
   // Update session and get user
   const { response, user } = await updateSession(request)
 
+  const isAdminRoute = request.nextUrl.pathname.startsWith('/admin')
+
+  if (isAdminRoute && !user) {
+    const url = request.nextUrl.clone()
+    url.pathname = '/login'
+    url.searchParams.set('next', request.nextUrl.pathname)
+    return NextResponse.redirect(url)
+  }
+
   const protectedRoutes = ['/profile', '/wishlist', '/cart']
   const isProtectedRoute = protectedRoutes.some(route => request.nextUrl.pathname.startsWith(route))
 

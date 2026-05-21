@@ -4,8 +4,10 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Info, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { usePathname } from 'next/navigation';
 
 export function CookieConsent() {
+  const pathname = usePathname();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -30,7 +32,8 @@ export function CookieConsent() {
     setIsVisible(false);
   };
 
-  if (!isVisible) return null;
+  const isAdminRoute = pathname?.startsWith('/admin');
+  if (isAdminRoute || !isVisible) return null;
 
   return (
     <AnimatePresence>

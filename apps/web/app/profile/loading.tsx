@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 export default function ProfileLoading() {
   return (
     <main className="min-h-screen bg-background pt-32 pb-20">

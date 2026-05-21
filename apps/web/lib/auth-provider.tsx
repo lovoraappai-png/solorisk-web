@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
 import { createClient } from '@/lib/supabase/client'
 import { type User } from '@supabase/supabase-js'
+import { useRouter } from 'next/navigation'
 
 export interface Profile {
   id: string
@@ -24,11 +25,18 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [profile, setProfile] = useState<Profile | null>(null)
-  const [isLoading, setIsLoading] = useState(true)
+interface AuthProviderProps {
+  children: React.ReactNode
+  initialUser: User | null
+  initialProfile: Profile | null
+}
+
+export function AuthProvider({ children, initialUser, initialProfile }: AuthProviderProps) {
+  const [user, setUser] = useState<User | null>(initialUser)
+  const [profile, setProfile] = useState<Profile | null>(initialProfile)
+  const [isLoading, setIsLoading] = useState(!initialUser)
   const supabase = createClient()
+  const router = useRouter()
 
   const fetchProfile = async (userId: string) => {
     try {
@@ -47,29 +55,49 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
+    // If we already have an initial user, make sure we aren't stuck loading
+    if (initialUser) {
+      setIsLoading(false)
+    }
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         const currentUser = session?.user ?? null
         setUser(currentUser)
         
         if (currentUser) {
-          await fetchProfile(currentUser.id)
+          // If user session exists and profile is not loaded or does not match
+          if (!profile || profile.id !== currentUser.id) {
+            await fetchProfile(currentUser.id)
+          }
         } else {
           setProfile(null)
         }
         
         setIsLoading(false)
+
+        // Sync route segments and reload any layout queries on login/logout
+        if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') {
+          router.refresh()
+        }
       }
     )
 
     return () => {
       subscription.unsubscribe()
     }
-  }, [supabase])
+  }, [supabase, initialUser, router])
 
   const signOut = async () => {
-    await supabase.auth.signOut()
-    window.location.href = '/'
+    try {
+      await supabase.auth.signOut()
+      setUser(null)
+      setProfile(null)
+      router.push('/')
+      router.refresh()
+    } catch (error) {
+      console.error('Error during signOut:', error)
+    }
   }
 
   const updateProfile = async (updates: Partial<Profile>) => {

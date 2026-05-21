@@ -12,6 +12,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { CartProvider } from '@/lib/cart-context';
 import { CookieConsent } from '@/components/cookie-consent';
 import { Footer } from '@/components/footer';
+import { createClient } from '@/lib/supabase/server';
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
@@ -20,12 +21,29 @@ export const metadata: Metadata = {
   description: 'Premium digital assets and custom software solutions.',
 };
 
-export default function RootLayout({children}: {children: React.ReactNode}) {
+export default async function RootLayout({children}: {children: React.ReactNode}) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  let profile = null;
+  if (user) {
+    try {
+      const { data } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+      profile = data;
+    } catch (error) {
+      console.error('Error fetching profile in RootLayout:', error);
+    }
+  }
+
   return (
     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
       <body suppressHydrationWarning className="antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <AuthProvider>
+          <AuthProvider initialUser={user} initialProfile={profile}>
             <TooltipProvider>
               <WishlistProvider>
                 <StoreProvider>

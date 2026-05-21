@@ -27,6 +27,7 @@ export function Navbar() {
   const [mounted, setMounted] = useState(false);
   const { theme, setTheme } = useTheme();
   const pathname = usePathname();
+
   const { totalItems } = useCart();
   const { user, profile, signOut } = useAuth();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
@@ -37,6 +38,9 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isAdminRoute = pathname?.startsWith('/admin');
+  if (isAdminRoute) return null;
 
   return (
     <nav
