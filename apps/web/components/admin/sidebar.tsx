@@ -15,6 +15,8 @@ import {
   X,
   ChevronRight,
   Zap,
+  Store,
+  ArrowLeft,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
@@ -65,6 +67,20 @@ export function AdminSidebar() {
 
       {/* Nav */}
       <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
+        {/* Back to Store */}
+        <Link
+          href="/"
+          className="flex items-center gap-3 px-3 py-2.5 mb-4 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground transition-all w-full relative group border border-border/40 shadow-sm"
+        >
+          <ArrowLeft className="size-4 shrink-0" />
+          {!collapsed && <span className="flex-1">Back to Store</span>}
+          {collapsed && (
+            <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+              Back to Store
+            </div>
+          )}
+        </Link>
+
         {NAV_ITEMS.map((item) => {
           const isActive = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
           return (
@@ -94,6 +110,20 @@ export function AdminSidebar() {
 
       {/* Bottom */}
       <div className={cn("px-3 pb-6 space-y-1 border-t border-sidebar-border pt-4")}>
+        {/* Back to Store */}
+        <Link
+          href="/"
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full relative group"
+        >
+          <Store className="size-4 shrink-0" />
+          {!collapsed && <span>Back to Store</span>}
+          {collapsed && (
+            <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+              Back to Store
+            </div>
+          )}
+        </Link>
+
         {/* Theme Toggle */}
         <ThemeToggle collapsed={collapsed} />
 

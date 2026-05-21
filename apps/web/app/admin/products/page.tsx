@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { ShoppingBag, Plus, Search } from "lucide-react";
+import { ShoppingBag, Plus, Search, ArrowLeft } from "lucide-react";
 
 export default function ProductsPage() {
   const [search, setSearch] = useState("");
@@ -10,9 +11,16 @@ export default function ProductsPage() {
   return (
     <div className="p-6 md:p-8 max-w-7xl mx-auto">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-        <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-          <ShoppingBag className="size-4" />
-          <span>Catalogue</span>
+        <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider mb-4 border-b border-border/40 pb-4">
+          <Link href="/admin" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+            <ArrowLeft className="size-3.5" />
+            <span>Back to Dashboard</span>
+          </Link>
+          <span className="text-muted-foreground/30 hidden sm:inline">|</span>
+          <div className="flex items-center gap-1.5 text-primary">
+            <ShoppingBag className="size-3.5" />
+            <span>Catalogue</span>
+          </div>
         </div>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>

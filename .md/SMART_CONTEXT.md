@@ -1,15 +1,15 @@
 # Smart Project Context
 
-> Generated: 2026-05-21T09:35:44.727Z
+> Generated: 2026-05-21T09:42:29.063Z
 > Mode: Smart Export
 > Key Files: 20 / 94 total
 > Branch: main
 > Recent commits:
+>   - 0350506 feat: merge admin app into web app with role authorization
 >   - 1e63433 fix: resolve tsconfig deprecation and ide errors
 >   - fc28b8e fix: add asChild support to button
 >   - 88eafce chore: update project context after auth integration
 >   - 2a69902 feat: fully integrate supabase auth, refactor user context, and harden architecture
->   - 94ae34f chore: update project context
 
 ---
 

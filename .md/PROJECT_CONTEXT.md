@@ -1,10 +1,10 @@
 # Full Project Context
 
-> Generated: 2026-05-21T09:35:44.724Z
+> Generated: 2026-05-21T09:42:29.058Z
 > Mode: Full Project
 > Files: 94
-> Total Lines: 7,296
-> Total Size: 291.8 KB
+> Total Lines: 7,366
+> Total Size: 295.5 KB
 > Directories: 39
 
 ---
@@ -222,532 +222,572 @@ solorisk/
 
 ### File: `apps/web/app/admin/analytics/page.tsx`
 
-> 78 lines | 3.4 KB
+> 86 lines | 3.9 KB
 
 ```tsx
  1 | "use client";
  2 | 
  3 | import React from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import { BarChart3 } from "lucide-react";
- 6 | 
- 7 | export default function AnalyticsPage() {
- 8 |   return (
- 9 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-10 |       {/* Header */}
-11 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-12 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-13 |           <BarChart3 className="size-4" />
-14 |           <span>Insights</span>
-15 |         </div>
-16 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Analytics</h1>
-17 |         <p className="text-muted-foreground font-medium text-sm mt-1">Revenue and order trends will appear here once data is available.</p>
-18 |       </motion.div>
-19 | 
-20 |       {/* Summary Cards */}
-21 |       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-22 |         {[
-23 |           { label: "Total Revenue", value: "$0.00" },
-24 |           { label: "Total Orders", value: "0" },
-25 |           { label: "Avg. Order Value", value: "$0.00" },
-26 |         ].map((stat, idx) => (
-27 |           <motion.div
-28 |             key={stat.label}
-29 |             initial={{ opacity: 0, y: 20 }}
-30 |             animate={{ opacity: 1, y: 0 }}
-31 |             transition={{ delay: idx * 0.07 }}
-32 |             className="bg-card border border-border/60 rounded-2xl p-5"
-33 |           >
-34 |             <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">{stat.label}</p>
-35 |             <span className="text-2xl font-black tracking-tight">{stat.value}</span>
-36 |           </motion.div>
-37 |         ))}
-38 |       </div>
-39 | 
-40 |       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-41 |         {/* Chart Empty State */}
-42 |         <motion.div
-43 |           initial={{ opacity: 0, y: 20 }}
-44 |           animate={{ opacity: 1, y: 0 }}
-45 |           transition={{ delay: 0.2 }}
-46 |           className="lg:col-span-2 bg-card border border-border/60 rounded-2xl p-6 flex flex-col"
-47 |         >
-48 |           <h2 className="text-sm font-black uppercase tracking-widest mb-6">Monthly Revenue</h2>
-49 |           <div className="flex-1 flex flex-col items-center justify-center py-16 text-center">
-50 |             <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-51 |               <BarChart3 className="size-6 text-muted-foreground" />
-52 |             </div>
-53 |             <p className="text-sm font-bold text-muted-foreground">No data yet</p>
-54 |             <p className="text-xs text-muted-foreground/60 mt-1">Revenue chart will populate after your first order.</p>
-55 |           </div>
-56 |         </motion.div>
-57 | 
-58 |         {/* Top Products Empty State */}
-59 |         <motion.div
-60 |           initial={{ opacity: 0, y: 20 }}
-61 |           animate={{ opacity: 1, y: 0 }}
-62 |           transition={{ delay: 0.3 }}
-63 |           className="bg-card border border-border/60 rounded-2xl p-6 flex flex-col"
-64 |         >
-65 |           <h2 className="text-sm font-black uppercase tracking-widest mb-6">Top Products</h2>
-66 |           <div className="flex-1 flex flex-col items-center justify-center py-10 text-center">
-67 |             <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-68 |               <BarChart3 className="size-6 text-muted-foreground" />
-69 |             </div>
-70 |             <p className="text-sm font-bold text-muted-foreground">No data yet</p>
-71 |             <p className="text-xs text-muted-foreground/60 mt-1">Top products will appear once orders are placed.</p>
-72 |           </div>
-73 |         </motion.div>
-74 |       </div>
-75 |     </div>
-76 |   );
-77 | }
-78 |
+ 4 | import Link from "next/link";
+ 5 | import { motion } from "framer-motion";
+ 6 | import { BarChart3, ArrowLeft } from "lucide-react";
+ 7 | 
+ 8 | export default function AnalyticsPage() {
+ 9 |   return (
+10 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+11 |       {/* Header */}
+12 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+13 |         <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider mb-4 border-b border-border/40 pb-4">
+14 |           <Link href="/admin" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+15 |             <ArrowLeft className="size-3.5" />
+16 |             <span>Back to Dashboard</span>
+17 |           </Link>
+18 |           <span className="text-muted-foreground/30 hidden sm:inline">|</span>
+19 |           <div className="flex items-center gap-1.5 text-primary">
+20 |             <BarChart3 className="size-3.5" />
+21 |             <span>Insights</span>
+22 |           </div>
+23 |         </div>
+24 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Analytics</h1>
+25 |         <p className="text-muted-foreground font-medium text-sm mt-1">Revenue and order trends will appear here once data is available.</p>
+26 |       </motion.div>
+27 | 
+28 |       {/* Summary Cards */}
+29 |       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+30 |         {[
+31 |           { label: "Total Revenue", value: "$0.00" },
+32 |           { label: "Total Orders", value: "0" },
+33 |           { label: "Avg. Order Value", value: "$0.00" },
+34 |         ].map((stat, idx) => (
+35 |           <motion.div
+36 |             key={stat.label}
+37 |             initial={{ opacity: 0, y: 20 }}
+38 |             animate={{ opacity: 1, y: 0 }}
+39 |             transition={{ delay: idx * 0.07 }}
+40 |             className="bg-card border border-border/60 rounded-2xl p-5"
+41 |           >
+42 |             <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">{stat.label}</p>
+43 |             <span className="text-2xl font-black tracking-tight">{stat.value}</span>
+44 |           </motion.div>
+45 |         ))}
+46 |       </div>
+47 | 
+48 |       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+49 |         {/* Chart Empty State */}
+50 |         <motion.div
+51 |           initial={{ opacity: 0, y: 20 }}
+52 |           animate={{ opacity: 1, y: 0 }}
+53 |           transition={{ delay: 0.2 }}
+54 |           className="lg:col-span-2 bg-card border border-border/60 rounded-2xl p-6 flex flex-col"
+55 |         >
+56 |           <h2 className="text-sm font-black uppercase tracking-widest mb-6">Monthly Revenue</h2>
+57 |           <div className="flex-1 flex flex-col items-center justify-center py-16 text-center">
+58 |             <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
+59 |               <BarChart3 className="size-6 text-muted-foreground" />
+60 |             </div>
+61 |             <p className="text-sm font-bold text-muted-foreground">No data yet</p>
+62 |             <p className="text-xs text-muted-foreground/60 mt-1">Revenue chart will populate after your first order.</p>
+63 |           </div>
+64 |         </motion.div>
+65 | 
+66 |         {/* Top Products Empty State */}
+67 |         <motion.div
+68 |           initial={{ opacity: 0, y: 20 }}
+69 |           animate={{ opacity: 1, y: 0 }}
+70 |           transition={{ delay: 0.3 }}
+71 |           className="bg-card border border-border/60 rounded-2xl p-6 flex flex-col"
+72 |         >
+73 |           <h2 className="text-sm font-black uppercase tracking-widest mb-6">Top Products</h2>
+74 |           <div className="flex-1 flex flex-col items-center justify-center py-10 text-center">
+75 |             <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
+76 |               <BarChart3 className="size-6 text-muted-foreground" />
+77 |             </div>
+78 |             <p className="text-sm font-bold text-muted-foreground">No data yet</p>
+79 |             <p className="text-xs text-muted-foreground/60 mt-1">Top products will appear once orders are placed.</p>
+80 |           </div>
+81 |         </motion.div>
+82 |       </div>
+83 |     </div>
+84 |   );
+85 | }
+86 |
 ```
 
 ### File: `apps/web/app/admin/orders/page.tsx`
 
-> 88 lines | 3.6 KB
+> 96 lines | 4.0 KB
 
 ```tsx
  1 | "use client";
  2 | 
  3 | import React, { useState } from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import { ShoppingCart, Search } from "lucide-react";
- 6 | 
- 7 | const ALL_STATUSES = ["All", "Completed", "Processing", "Refunded"];
- 8 | 
- 9 | export default function OrdersPage() {
-10 |   const [search, setSearch] = useState("");
-11 |   const [statusFilter, setStatusFilter] = useState("All");
-12 | 
-13 |   return (
-14 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-15 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-16 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-17 |           <ShoppingCart className="size-4" />
-18 |           <span>Management</span>
-19 |         </div>
-20 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Orders</h1>
-21 |         <p className="text-muted-foreground font-medium text-sm mt-1">0 total orders</p>
-22 |       </motion.div>
-23 | 
-24 |       {/* Filters */}
-25 |       <div className="flex flex-col sm:flex-row gap-3 mb-6">
-26 |         <div className="relative flex-1">
-27 |           <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-28 |           <input
-29 |             value={search}
-30 |             onChange={(e) => setSearch(e.target.value)}
-31 |             placeholder="Search by order ID or customer..."
-32 |             className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
-33 |           />
-34 |         </div>
-35 |         <div className="flex gap-2 flex-wrap">
-36 |           {ALL_STATUSES.map((s) => (
-37 |             <button
-38 |               key={s}
-39 |               onClick={() => setStatusFilter(s)}
-40 |               className={`px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide transition-all ${
-41 |                 statusFilter === s
-42 |                   ? "bg-primary text-primary-foreground"
-43 |                   : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
-44 |               }`}
-45 |             >
-46 |               {s}
-47 |             </button>
-48 |           ))}
-49 |         </div>
-50 |       </div>
-51 | 
-52 |       <motion.div
-53 |         initial={{ opacity: 0, y: 20 }}
-54 |         animate={{ opacity: 1, y: 0 }}
-55 |         transition={{ delay: 0.1 }}
-56 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-57 |       >
-58 |         <div className="overflow-x-auto">
-59 |           <table className="w-full text-sm">
-60 |             <thead>
-61 |               <tr className="border-b border-border/40 bg-secondary/20">
-62 |                 {["Order", "Customer", "Product", "Amount", "Status", "Date"].map((h) => (
-63 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-64 |                     {h}
-65 |                   </th>
-66 |                 ))}
-67 |               </tr>
-68 |             </thead>
-69 |             <tbody>
-70 |               <tr>
-71 |                 <td colSpan={6}>
-72 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-73 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-74 |                       <ShoppingCart className="size-6 text-muted-foreground" />
-75 |                     </div>
-76 |                     <p className="text-sm font-bold text-muted-foreground">No orders yet</p>
-77 |                     <p className="text-xs text-muted-foreground/60 mt-1">Orders will appear here once customers start purchasing.</p>
-78 |                   </div>
-79 |                 </td>
-80 |               </tr>
-81 |             </tbody>
-82 |           </table>
-83 |         </div>
-84 |       </motion.div>
-85 |     </div>
-86 |   );
-87 | }
-88 |
+ 4 | import Link from "next/link";
+ 5 | import { motion } from "framer-motion";
+ 6 | import { ShoppingCart, Search, ArrowLeft } from "lucide-react";
+ 7 | 
+ 8 | const ALL_STATUSES = ["All", "Completed", "Processing", "Refunded"];
+ 9 | 
+10 | export default function OrdersPage() {
+11 |   const [search, setSearch] = useState("");
+12 |   const [statusFilter, setStatusFilter] = useState("All");
+13 | 
+14 |   return (
+15 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+16 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+17 |         <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider mb-4 border-b border-border/40 pb-4">
+18 |           <Link href="/admin" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+19 |             <ArrowLeft className="size-3.5" />
+20 |             <span>Back to Dashboard</span>
+21 |           </Link>
+22 |           <span className="text-muted-foreground/30 hidden sm:inline">|</span>
+23 |           <div className="flex items-center gap-1.5 text-primary">
+24 |             <ShoppingCart className="size-3.5" />
+25 |             <span>Management</span>
+26 |           </div>
+27 |         </div>
+28 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Orders</h1>
+29 |         <p className="text-muted-foreground font-medium text-sm mt-1">0 total orders</p>
+30 |       </motion.div>
+31 | 
+32 |       {/* Filters */}
+33 |       <div className="flex flex-col sm:flex-row gap-3 mb-6">
+34 |         <div className="relative flex-1">
+35 |           <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+36 |           <input
+37 |             value={search}
+38 |             onChange={(e) => setSearch(e.target.value)}
+39 |             placeholder="Search by order ID or customer..."
+40 |             className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+41 |           />
+42 |         </div>
+43 |         <div className="flex gap-2 flex-wrap">
+44 |           {ALL_STATUSES.map((s) => (
+45 |             <button
+46 |               key={s}
+47 |               onClick={() => setStatusFilter(s)}
+48 |               className={`px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wide transition-all ${
+49 |                 statusFilter === s
+50 |                   ? "bg-primary text-primary-foreground"
+51 |                   : "bg-card border border-border/60 text-muted-foreground hover:text-foreground"
+52 |               }`}
+53 |             >
+54 |               {s}
+55 |             </button>
+56 |           ))}
+57 |         </div>
+58 |       </div>
+59 | 
+60 |       <motion.div
+61 |         initial={{ opacity: 0, y: 20 }}
+62 |         animate={{ opacity: 1, y: 0 }}
+63 |         transition={{ delay: 0.1 }}
+64 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+65 |       >
+66 |         <div className="overflow-x-auto">
+67 |           <table className="w-full text-sm">
+68 |             <thead>
+69 |               <tr className="border-b border-border/40 bg-secondary/20">
+70 |                 {["Order", "Customer", "Product", "Amount", "Status", "Date"].map((h) => (
+71 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+72 |                     {h}
+73 |                   </th>
+74 |                 ))}
+75 |               </tr>
+76 |             </thead>
+77 |             <tbody>
+78 |               <tr>
+79 |                 <td colSpan={6}>
+80 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+81 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
+82 |                       <ShoppingCart className="size-6 text-muted-foreground" />
+83 |                     </div>
+84 |                     <p className="text-sm font-bold text-muted-foreground">No orders yet</p>
+85 |                     <p className="text-xs text-muted-foreground/60 mt-1">Orders will appear here once customers start purchasing.</p>
+86 |                   </div>
+87 |                 </td>
+88 |               </tr>
+89 |             </tbody>
+90 |           </table>
+91 |         </div>
+92 |       </motion.div>
+93 |     </div>
+94 |   );
+95 | }
+96 |
 ```
 
 ### File: `apps/web/app/admin/products/page.tsx`
 
-> 76 lines | 3.3 KB
+> 84 lines | 3.7 KB
 
 ```tsx
  1 | "use client";
  2 | 
  3 | import React, { useState } from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import { ShoppingBag, Plus, Search } from "lucide-react";
- 6 | 
- 7 | export default function ProductsPage() {
- 8 |   const [search, setSearch] = useState("");
- 9 | 
-10 |   return (
-11 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-12 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-13 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-14 |           <ShoppingBag className="size-4" />
-15 |           <span>Catalogue</span>
-16 |         </div>
-17 |         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-18 |           <div>
-19 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Products</h1>
-20 |             <p className="text-muted-foreground font-medium text-sm mt-1">0 products in your catalogue</p>
-21 |           </div>
-22 |           <button className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100">
-23 |             <Plus className="size-4" /> Add Product
-24 |           </button>
-25 |         </div>
-26 |       </motion.div>
-27 | 
-28 |       {/* Search */}
-29 |       <div className="relative mb-6">
-30 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-31 |         <input
-32 |           value={search}
-33 |           onChange={(e) => setSearch(e.target.value)}
-34 |           placeholder="Search products..."
-35 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
-36 |         />
-37 |       </div>
-38 | 
-39 |       {/* Empty State */}
-40 |       <motion.div
-41 |         initial={{ opacity: 0, y: 20 }}
-42 |         animate={{ opacity: 1, y: 0 }}
-43 |         transition={{ delay: 0.1 }}
-44 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-45 |       >
-46 |         <div className="overflow-x-auto">
-47 |           <table className="w-full text-sm">
-48 |             <thead>
-49 |               <tr className="border-b border-border/40 bg-secondary/20">
-50 |                 {["Product", "Category", "Price", "Sales", "Status", "Actions"].map((h) => (
-51 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-52 |                     {h}
-53 |                   </th>
-54 |                 ))}
-55 |               </tr>
-56 |             </thead>
-57 |             <tbody>
-58 |               <tr>
-59 |                 <td colSpan={6}>
-60 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-61 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-62 |                       <ShoppingBag className="size-6 text-muted-foreground" />
-63 |                     </div>
-64 |                     <p className="text-sm font-bold text-muted-foreground">No products yet</p>
-65 |                     <p className="text-xs text-muted-foreground/60 mt-1">Click &quot;Add Product&quot; to add your first product.</p>
-66 |                   </div>
-67 |                 </td>
-68 |               </tr>
-69 |             </tbody>
-70 |           </table>
-71 |         </div>
-72 |       </motion.div>
-73 |     </div>
-74 |   );
-75 | }
-76 |
+ 4 | import Link from "next/link";
+ 5 | import { motion } from "framer-motion";
+ 6 | import { ShoppingBag, Plus, Search, ArrowLeft } from "lucide-react";
+ 7 | 
+ 8 | export default function ProductsPage() {
+ 9 |   const [search, setSearch] = useState("");
+10 | 
+11 |   return (
+12 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+13 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+14 |         <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider mb-4 border-b border-border/40 pb-4">
+15 |           <Link href="/admin" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+16 |             <ArrowLeft className="size-3.5" />
+17 |             <span>Back to Dashboard</span>
+18 |           </Link>
+19 |           <span className="text-muted-foreground/30 hidden sm:inline">|</span>
+20 |           <div className="flex items-center gap-1.5 text-primary">
+21 |             <ShoppingBag className="size-3.5" />
+22 |             <span>Catalogue</span>
+23 |           </div>
+24 |         </div>
+25 |         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+26 |           <div>
+27 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Products</h1>
+28 |             <p className="text-muted-foreground font-medium text-sm mt-1">0 products in your catalogue</p>
+29 |           </div>
+30 |           <button className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100">
+31 |             <Plus className="size-4" /> Add Product
+32 |           </button>
+33 |         </div>
+34 |       </motion.div>
+35 | 
+36 |       {/* Search */}
+37 |       <div className="relative mb-6">
+38 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+39 |         <input
+40 |           value={search}
+41 |           onChange={(e) => setSearch(e.target.value)}
+42 |           placeholder="Search products..."
+43 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
+44 |         />
+45 |       </div>
+46 | 
+47 |       {/* Empty State */}
+48 |       <motion.div
+49 |         initial={{ opacity: 0, y: 20 }}
+50 |         animate={{ opacity: 1, y: 0 }}
+51 |         transition={{ delay: 0.1 }}
+52 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+53 |       >
+54 |         <div className="overflow-x-auto">
+55 |           <table className="w-full text-sm">
+56 |             <thead>
+57 |               <tr className="border-b border-border/40 bg-secondary/20">
+58 |                 {["Product", "Category", "Price", "Sales", "Status", "Actions"].map((h) => (
+59 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+60 |                     {h}
+61 |                   </th>
+62 |                 ))}
+63 |               </tr>
+64 |             </thead>
+65 |             <tbody>
+66 |               <tr>
+67 |                 <td colSpan={6}>
+68 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+69 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
+70 |                       <ShoppingBag className="size-6 text-muted-foreground" />
+71 |                     </div>
+72 |                     <p className="text-sm font-bold text-muted-foreground">No products yet</p>
+73 |                     <p className="text-xs text-muted-foreground/60 mt-1">Click &quot;Add Product&quot; to add your first product.</p>
+74 |                   </div>
+75 |                 </td>
+76 |               </tr>
+77 |             </tbody>
+78 |           </table>
+79 |         </div>
+80 |       </motion.div>
+81 |     </div>
+82 |   );
+83 | }
+84 |
 ```
 
 ### File: `apps/web/app/admin/settings/page.tsx`
 
-> 186 lines | 10.1 KB
+> 194 lines | 10.5 KB
 
 ```tsx
   1 | "use client";
   2 | 
   3 | import React, { useState } from "react";
-  4 | import { motion } from "framer-motion";
-  5 | import { Settings, Save, Bell, Shield, Globe, Mail } from "lucide-react";
-  6 | 
-  7 | const SECTIONS = [
-  8 |   { id: "general", label: "General", icon: Globe },
-  9 |   { id: "notifications", label: "Notifications", icon: Bell },
- 10 |   { id: "security", label: "Security", icon: Shield },
- 11 |   { id: "email", label: "Email", icon: Mail },
- 12 | ];
- 13 | 
- 14 | export default function SettingsPage() {
- 15 |   const [active, setActive] = useState("general");
- 16 |   const [saved, setSaved] = useState(false);
- 17 | 
- 18 |   const handleSave = () => {
- 19 |     setSaved(true);
- 20 |     setTimeout(() => setSaved(false), 2000);
- 21 |   };
- 22 | 
- 23 |   return (
- 24 |     <div className="p-6 md:p-8 max-w-5xl mx-auto">
- 25 |       {/* Header */}
- 26 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
- 27 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
- 28 |           <Settings className="size-4" />
- 29 |           <span>Configuration</span>
- 30 |         </div>
- 31 |         <div className="flex items-center justify-between">
- 32 |           <div>
- 33 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Settings</h1>
- 34 |             <p className="text-muted-foreground font-medium text-sm mt-1">Manage your admin preferences and configuration.</p>
- 35 |           </div>
- 36 |           <button
- 37 |             onClick={handleSave}
- 38 |             className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100"
- 39 |           >
- 40 |             <Save className="size-4" />
- 41 |             {saved ? "Saved!" : "Save Changes"}
- 42 |           </button>
- 43 |         </div>
- 44 |       </motion.div>
- 45 | 
- 46 |       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
- 47 |         {/* Sidebar nav */}
- 48 |         <motion.div
- 49 |           initial={{ opacity: 0, x: -10 }}
- 50 |           animate={{ opacity: 1, x: 0 }}
- 51 |           className="bg-card border border-border/60 rounded-2xl p-3 h-fit space-y-1"
- 52 |         >
- 53 |           {SECTIONS.map((s) => (
- 54 |             <button
- 55 |               key={s.id}
- 56 |               onClick={() => setActive(s.id)}
- 57 |               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold w-full transition-all ${
- 58 |                 active === s.id
- 59 |                   ? "bg-primary text-primary-foreground"
- 60 |                   : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
- 61 |               }`}
- 62 |             >
- 63 |               <s.icon className="size-4" />
- 64 |               {s.label}
- 65 |             </button>
- 66 |           ))}
- 67 |         </motion.div>
- 68 | 
- 69 |         {/* Settings Panel */}
- 70 |         <motion.div
- 71 |           key={active}
- 72 |           initial={{ opacity: 0, y: 10 }}
- 73 |           animate={{ opacity: 1, y: 0 }}
- 74 |           className="md:col-span-3 bg-card border border-border/60 rounded-2xl p-6 space-y-6"
- 75 |         >
- 76 |           {active === "general" && (
- 77 |             <>
- 78 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">General Settings</h2>
- 79 |               {[
- 80 |                 { label: "Store Name", placeholder: "Solo Risk", type: "text" },
- 81 |                 { label: "Store URL", placeholder: "https://solorisk.com", type: "url" },
- 82 |                 { label: "Support Email", placeholder: "solorisk.business@gmail.com", type: "email" },
- 83 |               ].map((field) => (
- 84 |                 <div key={field.label} className="space-y-2">
- 85 |                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">{field.label}</label>
- 86 |                   <input
- 87 |                     type={field.type}
- 88 |                     placeholder={field.placeholder}
- 89 |                     className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
- 90 |                   />
- 91 |                 </div>
- 92 |               ))}
- 93 |               <div className="space-y-2">
- 94 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Store Description</label>
- 95 |                 <textarea
- 96 |                   placeholder="Premium digital assets and custom software solutions."
- 97 |                   rows={3}
- 98 |                   className="w-full px-4 py-3 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none"
- 99 |                 />
-100 |               </div>
-101 |             </>
-102 |           )}
-103 | 
-104 |           {active === "notifications" && (
-105 |             <>
-106 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Notification Preferences</h2>
-107 |               {[
-108 |                 { label: "New Order", desc: "Get notified when a new order is placed." },
-109 |                 { label: "New User Registration", desc: "Get notified when a new user registers." },
-110 |                 { label: "Refund Requested", desc: "Get notified when a refund is requested." },
-111 |                 { label: "Low Stock Alert", desc: "Get notified when a product is low in stock." },
-112 |                 { label: "Weekly Revenue Report", desc: "Receive a weekly summary of revenue." },
-113 |               ].map((item) => (
-114 |                 <div key={item.label} className="flex items-center justify-between py-3 border-b border-border/10 last:border-0">
-115 |                   <div>
-116 |                     <p className="text-sm font-bold">{item.label}</p>
-117 |                     <p className="text-xs text-muted-foreground">{item.desc}</p>
-118 |                   </div>
-119 |                   <label className="relative inline-flex cursor-pointer">
-120 |                     <input type="checkbox" defaultChecked className="sr-only peer" />
-121 |                     <div className="w-10 h-5 bg-secondary rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-5" />
-122 |                   </label>
-123 |                 </div>
-124 |               ))}
-125 |             </>
-126 |           )}
-127 | 
-128 |           {active === "security" && (
-129 |             <>
-130 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Security Settings</h2>
-131 |               <div className="space-y-2">
-132 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Current Password</label>
-133 |                 <input type="password" placeholder="••••••••" className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
-134 |               </div>
-135 |               <div className="space-y-2">
-136 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">New Password</label>
-137 |                 <input type="password" placeholder="••••••••" className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
-138 |               </div>
+  4 | import Link from "next/link";
+  5 | import { motion } from "framer-motion";
+  6 | import { Settings, Save, Bell, Shield, Globe, Mail, ArrowLeft } from "lucide-react";
+  7 | 
+  8 | const SECTIONS = [
+  9 |   { id: "general", label: "General", icon: Globe },
+ 10 |   { id: "notifications", label: "Notifications", icon: Bell },
+ 11 |   { id: "security", label: "Security", icon: Shield },
+ 12 |   { id: "email", label: "Email", icon: Mail },
+ 13 | ];
+ 14 | 
+ 15 | export default function SettingsPage() {
+ 16 |   const [active, setActive] = useState("general");
+ 17 |   const [saved, setSaved] = useState(false);
+ 18 | 
+ 19 |   const handleSave = () => {
+ 20 |     setSaved(true);
+ 21 |     setTimeout(() => setSaved(false), 2000);
+ 22 |   };
+ 23 | 
+ 24 |   return (
+ 25 |     <div className="p-6 md:p-8 max-w-5xl mx-auto">
+ 26 |       {/* Header */}
+ 27 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 28 |         <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider mb-4 border-b border-border/40 pb-4">
+ 29 |           <Link href="/admin" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+ 30 |             <ArrowLeft className="size-3.5" />
+ 31 |             <span>Back to Dashboard</span>
+ 32 |           </Link>
+ 33 |           <span className="text-muted-foreground/30 hidden sm:inline">|</span>
+ 34 |           <div className="flex items-center gap-1.5 text-primary">
+ 35 |             <Settings className="size-3.5" />
+ 36 |             <span>Configuration</span>
+ 37 |           </div>
+ 38 |         </div>
+ 39 |         <div className="flex items-center justify-between">
+ 40 |           <div>
+ 41 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Settings</h1>
+ 42 |             <p className="text-muted-foreground font-medium text-sm mt-1">Manage your admin preferences and configuration.</p>
+ 43 |           </div>
+ 44 |           <button
+ 45 |             onClick={handleSave}
+ 46 |             className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100"
+ 47 |           >
+ 48 |             <Save className="size-4" />
+ 49 |             {saved ? "Saved!" : "Save Changes"}
+ 50 |           </button>
+ 51 |         </div>
+ 52 |       </motion.div>
+ 53 | 
+ 54 |       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+ 55 |         {/* Sidebar nav */}
+ 56 |         <motion.div
+ 57 |           initial={{ opacity: 0, x: -10 }}
+ 58 |           animate={{ opacity: 1, x: 0 }}
+ 59 |           className="bg-card border border-border/60 rounded-2xl p-3 h-fit space-y-1"
+ 60 |         >
+ 61 |           {SECTIONS.map((s) => (
+ 62 |             <button
+ 63 |               key={s.id}
+ 64 |               onClick={() => setActive(s.id)}
+ 65 |               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold w-full transition-all ${
+ 66 |                 active === s.id
+ 67 |                   ? "bg-primary text-primary-foreground"
+ 68 |                   : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+ 69 |               }`}
+ 70 |             >
+ 71 |               <s.icon className="size-4" />
+ 72 |               {s.label}
+ 73 |             </button>
+ 74 |           ))}
+ 75 |         </motion.div>
+ 76 | 
+ 77 |         {/* Settings Panel */}
+ 78 |         <motion.div
+ 79 |           key={active}
+ 80 |           initial={{ opacity: 0, y: 10 }}
+ 81 |           animate={{ opacity: 1, y: 0 }}
+ 82 |           className="md:col-span-3 bg-card border border-border/60 rounded-2xl p-6 space-y-6"
+ 83 |         >
+ 84 |           {active === "general" && (
+ 85 |             <>
+ 86 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">General Settings</h2>
+ 87 |               {[
+ 88 |                 { label: "Store Name", placeholder: "Solo Risk", type: "text" },
+ 89 |                 { label: "Store URL", placeholder: "https://solorisk.com", type: "url" },
+ 90 |                 { label: "Support Email", placeholder: "solorisk.business@gmail.com", type: "email" },
+ 91 |               ].map((field) => (
+ 92 |                 <div key={field.label} className="space-y-2">
+ 93 |                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">{field.label}</label>
+ 94 |                   <input
+ 95 |                     type={field.type}
+ 96 |                     placeholder={field.placeholder}
+ 97 |                     className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+ 98 |                   />
+ 99 |                 </div>
+100 |               ))}
+101 |               <div className="space-y-2">
+102 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Store Description</label>
+103 |                 <textarea
+104 |                   placeholder="Premium digital assets and custom software solutions."
+105 |                   rows={3}
+106 |                   className="w-full px-4 py-3 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all resize-none"
+107 |                 />
+108 |               </div>
+109 |             </>
+110 |           )}
+111 | 
+112 |           {active === "notifications" && (
+113 |             <>
+114 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Notification Preferences</h2>
+115 |               {[
+116 |                 { label: "New Order", desc: "Get notified when a new order is placed." },
+117 |                 { label: "New User Registration", desc: "Get notified when a new user registers." },
+118 |                 { label: "Refund Requested", desc: "Get notified when a refund is requested." },
+119 |                 { label: "Low Stock Alert", desc: "Get notified when a product is low in stock." },
+120 |                 { label: "Weekly Revenue Report", desc: "Receive a weekly summary of revenue." },
+121 |               ].map((item) => (
+122 |                 <div key={item.label} className="flex items-center justify-between py-3 border-b border-border/10 last:border-0">
+123 |                   <div>
+124 |                     <p className="text-sm font-bold">{item.label}</p>
+125 |                     <p className="text-xs text-muted-foreground">{item.desc}</p>
+126 |                   </div>
+127 |                   <label className="relative inline-flex cursor-pointer">
+128 |                     <input type="checkbox" defaultChecked className="sr-only peer" />
+129 |                     <div className="w-10 h-5 bg-secondary rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-5" />
+130 |                   </label>
+131 |                 </div>
+132 |               ))}
+133 |             </>
+134 |           )}
+135 | 
+136 |           {active === "security" && (
+137 |             <>
+138 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Security Settings</h2>
 139 |               <div className="space-y-2">
-140 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Confirm New Password</label>
+140 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Current Password</label>
 141 |                 <input type="password" placeholder="••••••••" className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
 142 |               </div>
-143 |               <div className="pt-2 border-t border-border/20">
-144 |                 <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Two-Factor Authentication</p>
-145 |                 <div className="flex items-center justify-between p-4 bg-secondary/20 rounded-xl">
-146 |                   <div>
-147 |                     <p className="text-sm font-bold">Enable 2FA</p>
-148 |                     <p className="text-xs text-muted-foreground">Add an extra layer of security to your account.</p>
-149 |                   </div>
-150 |                   <label className="relative inline-flex cursor-pointer">
-151 |                     <input type="checkbox" className="sr-only peer" />
-152 |                     <div className="w-10 h-5 bg-secondary rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-5" />
-153 |                   </label>
-154 |                 </div>
-155 |               </div>
-156 |             </>
-157 |           )}
-158 | 
-159 |           {active === "email" && (
-160 |             <>
-161 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Email Configuration</h2>
-162 |               {[
-163 |                 { label: "SMTP Host", placeholder: "smtp.gmail.com" },
-164 |                 { label: "SMTP Port", placeholder: "587" },
-165 |                 { label: "SMTP Username", placeholder: "solorisk.business@gmail.com" },
-166 |                 { label: "SMTP Password", placeholder: "••••••••", type: "password" },
-167 |                 { label: "From Name", placeholder: "Solo Risk" },
-168 |                 { label: "From Email", placeholder: "solorisk.business@gmail.com" },
-169 |               ].map((field) => (
-170 |                 <div key={field.label} className="space-y-2">
-171 |                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">{field.label}</label>
-172 |                   <input
-173 |                     type={field.type ?? "text"}
-174 |                     placeholder={field.placeholder}
-175 |                     className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
-176 |                   />
-177 |                 </div>
-178 |               ))}
-179 |             </>
-180 |           )}
-181 |         </motion.div>
-182 |       </div>
-183 |     </div>
-184 |   );
-185 | }
-186 |
+143 |               <div className="space-y-2">
+144 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">New Password</label>
+145 |                 <input type="password" placeholder="••••••••" className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
+146 |               </div>
+147 |               <div className="space-y-2">
+148 |                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">Confirm New Password</label>
+149 |                 <input type="password" placeholder="••••••••" className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all" />
+150 |               </div>
+151 |               <div className="pt-2 border-t border-border/20">
+152 |                 <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Two-Factor Authentication</p>
+153 |                 <div className="flex items-center justify-between p-4 bg-secondary/20 rounded-xl">
+154 |                   <div>
+155 |                     <p className="text-sm font-bold">Enable 2FA</p>
+156 |                     <p className="text-xs text-muted-foreground">Add an extra layer of security to your account.</p>
+157 |                   </div>
+158 |                   <label className="relative inline-flex cursor-pointer">
+159 |                     <input type="checkbox" className="sr-only peer" />
+160 |                     <div className="w-10 h-5 bg-secondary rounded-full peer peer-checked:bg-primary transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:rounded-full after:bg-white after:shadow after:transition-all peer-checked:after:translate-x-5" />
+161 |                   </label>
+162 |                 </div>
+163 |               </div>
+164 |             </>
+165 |           )}
+166 | 
+167 |           {active === "email" && (
+168 |             <>
+169 |               <h2 className="text-sm font-black uppercase tracking-widest border-b border-border/40 pb-4">Email Configuration</h2>
+170 |               {[
+171 |                 { label: "SMTP Host", placeholder: "smtp.gmail.com" },
+172 |                 { label: "SMTP Port", placeholder: "587" },
+173 |                 { label: "SMTP Username", placeholder: "solorisk.business@gmail.com" },
+174 |                 { label: "SMTP Password", placeholder: "••••••••", type: "password" },
+175 |                 { label: "From Name", placeholder: "Solo Risk" },
+176 |                 { label: "From Email", placeholder: "solorisk.business@gmail.com" },
+177 |               ].map((field) => (
+178 |                 <div key={field.label} className="space-y-2">
+179 |                   <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">{field.label}</label>
+180 |                   <input
+181 |                     type={field.type ?? "text"}
+182 |                     placeholder={field.placeholder}
+183 |                     className="w-full h-11 px-4 bg-background border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+184 |                   />
+185 |                 </div>
+186 |               ))}
+187 |             </>
+188 |           )}
+189 |         </motion.div>
+190 |       </div>
+191 |     </div>
+192 |   );
+193 | }
+194 |
 ```
 
 ### File: `apps/web/app/admin/users/page.tsx`
 
-> 67 lines | 2.7 KB
+> 75 lines | 3.2 KB
 
 ```tsx
  1 | "use client";
  2 | 
  3 | import React, { useState } from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import { Users, Search } from "lucide-react";
- 6 | 
- 7 | export default function UsersPage() {
- 8 |   const [search, setSearch] = useState("");
- 9 | 
-10 |   return (
-11 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-12 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-13 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-14 |           <Users className="size-4" />
-15 |           <span>Management</span>
-16 |         </div>
-17 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Users</h1>
-18 |         <p className="text-muted-foreground font-medium text-sm mt-1">0 registered users</p>
-19 |       </motion.div>
-20 | 
-21 |       <div className="relative mb-6">
-22 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-23 |         <input
-24 |           value={search}
-25 |           onChange={(e) => setSearch(e.target.value)}
-26 |           placeholder="Search by name or email..."
-27 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
-28 |         />
-29 |       </div>
-30 | 
-31 |       <motion.div
-32 |         initial={{ opacity: 0, y: 20 }}
-33 |         animate={{ opacity: 1, y: 0 }}
-34 |         transition={{ delay: 0.1 }}
-35 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-36 |       >
-37 |         <div className="overflow-x-auto">
-38 |           <table className="w-full text-sm">
-39 |             <thead>
-40 |               <tr className="border-b border-border/40 bg-secondary/20">
-41 |                 {["User", "Role", "Orders", "Joined", "Status", "Actions"].map((h) => (
-42 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-43 |                     {h}
-44 |                   </th>
-45 |                 ))}
-46 |               </tr>
-47 |             </thead>
-48 |             <tbody>
-49 |               <tr>
-50 |                 <td colSpan={6}>
-51 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-52 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-53 |                       <Users className="size-6 text-muted-foreground" />
-54 |                     </div>
-55 |                     <p className="text-sm font-bold text-muted-foreground">No users yet</p>
-56 |                     <p className="text-xs text-muted-foreground/60 mt-1">Users will appear here once they sign up.</p>
-57 |                   </div>
-58 |                 </td>
-59 |               </tr>
-60 |             </tbody>
-61 |           </table>
-62 |         </div>
-63 |       </motion.div>
-64 |     </div>
-65 |   );
-66 | }
-67 |
+ 4 | import Link from "next/link";
+ 5 | import { motion } from "framer-motion";
+ 6 | import { Users, Search, ArrowLeft } from "lucide-react";
+ 7 | 
+ 8 | export default function UsersPage() {
+ 9 |   const [search, setSearch] = useState("");
+10 | 
+11 |   return (
+12 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+13 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+14 |         <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider mb-4 border-b border-border/40 pb-4">
+15 |           <Link href="/admin" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+16 |             <ArrowLeft className="size-3.5" />
+17 |             <span>Back to Dashboard</span>
+18 |           </Link>
+19 |           <span className="text-muted-foreground/30 hidden sm:inline">|</span>
+20 |           <div className="flex items-center gap-1.5 text-primary">
+21 |             <Users className="size-3.5" />
+22 |             <span>Management</span>
+23 |           </div>
+24 |         </div>
+25 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Users</h1>
+26 |         <p className="text-muted-foreground font-medium text-sm mt-1">0 registered users</p>
+27 |       </motion.div>
+28 | 
+29 |       <div className="relative mb-6">
+30 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+31 |         <input
+32 |           value={search}
+33 |           onChange={(e) => setSearch(e.target.value)}
+34 |           placeholder="Search by name or email..."
+35 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+36 |         />
+37 |       </div>
+38 | 
+39 |       <motion.div
+40 |         initial={{ opacity: 0, y: 20 }}
+41 |         animate={{ opacity: 1, y: 0 }}
+42 |         transition={{ delay: 0.1 }}
+43 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+44 |       >
+45 |         <div className="overflow-x-auto">
+46 |           <table className="w-full text-sm">
+47 |             <thead>
+48 |               <tr className="border-b border-border/40 bg-secondary/20">
+49 |                 {["User", "Role", "Orders", "Joined", "Status", "Actions"].map((h) => (
+50 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+51 |                     {h}
+52 |                   </th>
+53 |                 ))}
+54 |               </tr>
+55 |             </thead>
+56 |             <tbody>
+57 |               <tr>
+58 |                 <td colSpan={6}>
+59 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+60 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
+61 |                       <Users className="size-6 text-muted-foreground" />
+62 |                     </div>
+63 |                     <p className="text-sm font-bold text-muted-foreground">No users yet</p>
+64 |                     <p className="text-xs text-muted-foreground/60 mt-1">Users will appear here once they sign up.</p>
+65 |                   </div>
+66 |                 </td>
+67 |               </tr>
+68 |             </tbody>
+69 |           </table>
+70 |         </div>
+71 |       </motion.div>
+72 |     </div>
+73 |   );
+74 | }
+75 |
 ```
 
 ### File: `apps/web/app/admin/layout.tsx`
@@ -3713,7 +3753,7 @@ solorisk/
 
 ### File: `apps/web/components/admin/sidebar.tsx`
 
-> 175 lines | 6.3 KB
+> 205 lines | 7.8 KB
 
 ```tsx
   1 | "use client";
@@ -3733,164 +3773,194 @@ solorisk/
  15 |   X,
  16 |   ChevronRight,
  17 |   Zap,
- 18 | } from "lucide-react";
- 19 | import { cn } from "@/lib/utils";
- 20 | import { motion, AnimatePresence } from "motion/react";
- 21 | import { ThemeToggle } from "@/components/admin/theme-toggle";
- 22 | import { createClient } from "@/lib/supabase/client";
- 23 | 
- 24 | const NAV_ITEMS = [
- 25 |   { label: "Overview", href: "/admin", icon: LayoutDashboard },
- 26 |   { label: "Products", href: "/admin/products", icon: ShoppingBag },
- 27 |   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
- 28 |   { label: "Users", href: "/admin/users", icon: Users },
- 29 |   { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
- 30 |   { label: "Settings", href: "/admin/settings", icon: Settings },
- 31 | ];
- 32 | 
- 33 | export function AdminSidebar() {
- 34 |   const pathname = usePathname();
- 35 |   const [collapsed, setCollapsed] = useState(false);
- 36 |   const [mobileOpen, setMobileOpen] = useState(false);
- 37 | 
- 38 |   const handleLogout = async () => {
- 39 |     try {
- 40 |       const supabase = createClient();
- 41 |       await supabase.auth.signOut();
- 42 |       window.location.href = "/login";
- 43 |     } catch (error) {
- 44 |       console.error("Failed to sign out from admin dashboard:", error);
- 45 |     }
- 46 |   };
- 47 | 
- 48 |   const SidebarContent = () => (
- 49 |     <div className="flex flex-col h-full">
- 50 |       {/* Logo */}
- 51 |       <div className={cn(
- 52 |         "flex items-center gap-3 px-6 py-6 border-b border-sidebar-border",
- 53 |         collapsed && "px-4 justify-center"
- 54 |       )}>
- 55 |         <div className="size-8 rounded-xl bg-primary flex items-center justify-center shrink-0">
- 56 |           <Zap className="size-4 text-primary-foreground" />
- 57 |         </div>
- 58 |         {!collapsed && (
- 59 |           <div>
- 60 |             <div className="text-sm font-black tracking-tighter uppercase text-sidebar-foreground">Solo Risk</div>
- 61 |             <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Admin</div>
- 62 |           </div>
- 63 |         )}
- 64 |       </div>
- 65 | 
- 66 |       {/* Nav */}
- 67 |       <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
- 68 |         {NAV_ITEMS.map((item) => {
- 69 |           const isActive = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
- 70 |           return (
- 71 |             <Link
- 72 |               key={item.href}
- 73 |               href={item.href}
- 74 |               onClick={() => setMobileOpen(false)}
- 75 |               className={cn(
- 76 |                 "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 group relative",
- 77 |                 isActive
- 78 |                   ? "bg-primary text-primary-foreground shadow-lg shadow-primary/10"
- 79 |                   : "text-sidebar-foreground hover:bg-secondary/50 hover:text-foreground"
- 80 |               )}
- 81 |             >
- 82 |               <item.icon className={cn("size-4 shrink-0", collapsed && "size-5")} />
- 83 |               {!collapsed && <span className="flex-1">{item.label}</span>}
- 84 |               {!collapsed && isActive && <ChevronRight className="size-3 opacity-70" />}
- 85 |               {collapsed && (
- 86 |                 <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
- 87 |                   {item.label}
- 88 |                 </div>
- 89 |               )}
- 90 |             </Link>
- 91 |           );
- 92 |         })}
- 93 |       </nav>
- 94 | 
- 95 |       {/* Bottom */}
- 96 |       <div className={cn("px-3 pb-6 space-y-1 border-t border-sidebar-border pt-4")}>
- 97 |         {/* Theme Toggle */}
- 98 |         <ThemeToggle collapsed={collapsed} />
- 99 | 
-100 |         {/* Collapse toggle (desktop only) */}
-101 |         <button
-102 |           onClick={() => setCollapsed(!collapsed)}
-103 |           className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full relative group"
-104 |         >
-105 |           <Menu className="size-4 shrink-0" />
-106 |           {!collapsed && <span>Collapse</span>}
-107 |           {collapsed && (
-108 |             <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
-109 |               Expand
-110 |             </div>
-111 |           )}
-112 |         </button>
-113 | 
-114 |         <button 
-115 |           onClick={handleLogout}
-116 |           className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all w-full"
+ 18 |   Store,
+ 19 |   ArrowLeft,
+ 20 | } from "lucide-react";
+ 21 | import { cn } from "@/lib/utils";
+ 22 | import { motion, AnimatePresence } from "motion/react";
+ 23 | import { ThemeToggle } from "@/components/admin/theme-toggle";
+ 24 | import { createClient } from "@/lib/supabase/client";
+ 25 | 
+ 26 | const NAV_ITEMS = [
+ 27 |   { label: "Overview", href: "/admin", icon: LayoutDashboard },
+ 28 |   { label: "Products", href: "/admin/products", icon: ShoppingBag },
+ 29 |   { label: "Orders", href: "/admin/orders", icon: ShoppingCart },
+ 30 |   { label: "Users", href: "/admin/users", icon: Users },
+ 31 |   { label: "Analytics", href: "/admin/analytics", icon: BarChart3 },
+ 32 |   { label: "Settings", href: "/admin/settings", icon: Settings },
+ 33 | ];
+ 34 | 
+ 35 | export function AdminSidebar() {
+ 36 |   const pathname = usePathname();
+ 37 |   const [collapsed, setCollapsed] = useState(false);
+ 38 |   const [mobileOpen, setMobileOpen] = useState(false);
+ 39 | 
+ 40 |   const handleLogout = async () => {
+ 41 |     try {
+ 42 |       const supabase = createClient();
+ 43 |       await supabase.auth.signOut();
+ 44 |       window.location.href = "/login";
+ 45 |     } catch (error) {
+ 46 |       console.error("Failed to sign out from admin dashboard:", error);
+ 47 |     }
+ 48 |   };
+ 49 | 
+ 50 |   const SidebarContent = () => (
+ 51 |     <div className="flex flex-col h-full">
+ 52 |       {/* Logo */}
+ 53 |       <div className={cn(
+ 54 |         "flex items-center gap-3 px-6 py-6 border-b border-sidebar-border",
+ 55 |         collapsed && "px-4 justify-center"
+ 56 |       )}>
+ 57 |         <div className="size-8 rounded-xl bg-primary flex items-center justify-center shrink-0">
+ 58 |           <Zap className="size-4 text-primary-foreground" />
+ 59 |         </div>
+ 60 |         {!collapsed && (
+ 61 |           <div>
+ 62 |             <div className="text-sm font-black tracking-tighter uppercase text-sidebar-foreground">Solo Risk</div>
+ 63 |             <div className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Admin</div>
+ 64 |           </div>
+ 65 |         )}
+ 66 |       </div>
+ 67 | 
+ 68 |       {/* Nav */}
+ 69 |       <nav className="flex-1 px-3 py-6 space-y-1 overflow-y-auto">
+ 70 |         {/* Back to Store */}
+ 71 |         <Link
+ 72 |           href="/"
+ 73 |           className="flex items-center gap-3 px-3 py-2.5 mb-4 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground transition-all w-full relative group border border-border/40 shadow-sm"
+ 74 |         >
+ 75 |           <ArrowLeft className="size-4 shrink-0" />
+ 76 |           {!collapsed && <span className="flex-1">Back to Store</span>}
+ 77 |           {collapsed && (
+ 78 |             <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+ 79 |               Back to Store
+ 80 |             </div>
+ 81 |           )}
+ 82 |         </Link>
+ 83 | 
+ 84 |         {NAV_ITEMS.map((item) => {
+ 85 |           const isActive = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
+ 86 |           return (
+ 87 |             <Link
+ 88 |               key={item.href}
+ 89 |               href={item.href}
+ 90 |               onClick={() => setMobileOpen(false)}
+ 91 |               className={cn(
+ 92 |                 "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 group relative",
+ 93 |                 isActive
+ 94 |                   ? "bg-primary text-primary-foreground shadow-lg shadow-primary/10"
+ 95 |                   : "text-sidebar-foreground hover:bg-secondary/50 hover:text-foreground"
+ 96 |               )}
+ 97 |             >
+ 98 |               <item.icon className={cn("size-4 shrink-0", collapsed && "size-5")} />
+ 99 |               {!collapsed && <span className="flex-1">{item.label}</span>}
+100 |               {!collapsed && isActive && <ChevronRight className="size-3 opacity-70" />}
+101 |               {collapsed && (
+102 |                 <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+103 |                   {item.label}
+104 |                 </div>
+105 |               )}
+106 |             </Link>
+107 |           );
+108 |         })}
+109 |       </nav>
+110 | 
+111 |       {/* Bottom */}
+112 |       <div className={cn("px-3 pb-6 space-y-1 border-t border-sidebar-border pt-4")}>
+113 |         {/* Back to Store */}
+114 |         <Link
+115 |           href="/"
+116 |           className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full relative group"
 117 |         >
-118 |           <LogOut className="size-4 shrink-0" />
-119 |           {!collapsed && <span>Sign Out</span>}
-120 |         </button>
-121 |       </div>
-122 |     </div>
-123 |   );
-124 | 
-125 |   return (
-126 |     <>
-127 |       {/* Desktop Sidebar */}
-128 |       <aside className={cn(
-129 |         "hidden md:flex flex-col h-screen sticky top-0 bg-sidebar border-r border-sidebar-border transition-all duration-300 shrink-0",
-130 |         collapsed ? "w-16" : "w-60"
-131 |       )}>
-132 |         <SidebarContent />
-133 |       </aside>
-134 | 
-135 |       {/* Mobile Toggle */}
-136 |       <button
-137 |         onClick={() => setMobileOpen(true)}
-138 |         className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-xl bg-background border border-border shadow-md"
-139 |       >
-140 |         <Menu className="size-5" />
-141 |       </button>
-142 | 
-143 |       {/* Mobile Sidebar */}
-144 |       <AnimatePresence>
-145 |         {mobileOpen && (
-146 |           <>
-147 |             <motion.div
-148 |               initial={{ opacity: 0 }}
-149 |               animate={{ opacity: 1 }}
-150 |               exit={{ opacity: 0 }}
-151 |               onClick={() => setMobileOpen(false)}
-152 |               className="md:hidden fixed inset-0 bg-black/50 z-40"
-153 |             />
-154 |             <motion.aside
-155 |               initial={{ x: -280 }}
-156 |               animate={{ x: 0 }}
-157 |               exit={{ x: -280 }}
-158 |               transition={{ type: "spring", damping: 30, stiffness: 300 }}
-159 |               className="md:hidden fixed left-0 top-0 h-full w-72 bg-sidebar border-r border-sidebar-border z-50"
-160 |             >
-161 |               <button
-162 |                 onClick={() => setMobileOpen(false)}
-163 |                 className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-secondary/50 transition-colors"
-164 |               >
-165 |                 <X className="size-4" />
-166 |               </button>
-167 |               <SidebarContent />
-168 |             </motion.aside>
-169 |           </>
-170 |         )}
-171 |       </AnimatePresence>
-172 |     </>
-173 |   );
-174 | }
-175 |
+118 |           <Store className="size-4 shrink-0" />
+119 |           {!collapsed && <span>Back to Store</span>}
+120 |           {collapsed && (
+121 |             <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+122 |               Back to Store
+123 |             </div>
+124 |           )}
+125 |         </Link>
+126 | 
+127 |         {/* Theme Toggle */}
+128 |         <ThemeToggle collapsed={collapsed} />
+129 | 
+130 |         {/* Collapse toggle (desktop only) */}
+131 |         <button
+132 |           onClick={() => setCollapsed(!collapsed)}
+133 |           className="hidden md:flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-secondary/50 hover:text-foreground transition-all w-full relative group"
+134 |         >
+135 |           <Menu className="size-4 shrink-0" />
+136 |           {!collapsed && <span>Collapse</span>}
+137 |           {collapsed && (
+138 |             <div className="absolute left-full ml-2 px-2 py-1 bg-popover border border-border rounded-lg text-[11px] font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-lg">
+139 |               Expand
+140 |             </div>
+141 |           )}
+142 |         </button>
+143 | 
+144 |         <button 
+145 |           onClick={handleLogout}
+146 |           className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all w-full"
+147 |         >
+148 |           <LogOut className="size-4 shrink-0" />
+149 |           {!collapsed && <span>Sign Out</span>}
+150 |         </button>
+151 |       </div>
+152 |     </div>
+153 |   );
+154 | 
+155 |   return (
+156 |     <>
+157 |       {/* Desktop Sidebar */}
+158 |       <aside className={cn(
+159 |         "hidden md:flex flex-col h-screen sticky top-0 bg-sidebar border-r border-sidebar-border transition-all duration-300 shrink-0",
+160 |         collapsed ? "w-16" : "w-60"
+161 |       )}>
+162 |         <SidebarContent />
+163 |       </aside>
+164 | 
+165 |       {/* Mobile Toggle */}
+166 |       <button
+167 |         onClick={() => setMobileOpen(true)}
+168 |         className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-xl bg-background border border-border shadow-md"
+169 |       >
+170 |         <Menu className="size-5" />
+171 |       </button>
+172 | 
+173 |       {/* Mobile Sidebar */}
+174 |       <AnimatePresence>
+175 |         {mobileOpen && (
+176 |           <>
+177 |             <motion.div
+178 |               initial={{ opacity: 0 }}
+179 |               animate={{ opacity: 1 }}
+180 |               exit={{ opacity: 0 }}
+181 |               onClick={() => setMobileOpen(false)}
+182 |               className="md:hidden fixed inset-0 bg-black/50 z-40"
+183 |             />
+184 |             <motion.aside
+185 |               initial={{ x: -280 }}
+186 |               animate={{ x: 0 }}
+187 |               exit={{ x: -280 }}
+188 |               transition={{ type: "spring", damping: 30, stiffness: 300 }}
+189 |               className="md:hidden fixed left-0 top-0 h-full w-72 bg-sidebar border-r border-sidebar-border z-50"
+190 |             >
+191 |               <button
+192 |                 onClick={() => setMobileOpen(false)}
+193 |                 className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-secondary/50 transition-colors"
+194 |               >
+195 |                 <X className="size-4" />
+196 |               </button>
+197 |               <SidebarContent />
+198 |             </motion.aside>
+199 |           </>
+200 |         )}
+201 |       </AnimatePresence>
+202 |     </>
+203 |   );
+204 | }
+205 |
 ```
 
 ### File: `apps/web/components/admin/theme-provider.tsx`
