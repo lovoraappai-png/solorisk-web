@@ -1,6 +1,6 @@
 # Full Project Context
 
-> Generated: 2026-05-21T09:42:29.058Z
+> Generated: 2026-05-21T09:51:02.201Z
 > Mode: Full Project
 > Files: 94
 > Total Lines: 7,366
@@ -7383,7 +7383,7 @@ solorisk/
 
 ### File: `apps/web/next.config.ts`
 
-> 50 lines | 1.2 KB
+> 50 lines | 1.1 KB
 
 ```typescript
  1 | import type {NextConfig} from 'next';
@@ -7413,7 +7413,7 @@ solorisk/
 25 |       },
 26 |       {
 27 |         protocol: 'https',
-28 |         hostname: 'cvvwgxioeubakkilbkhp.supabase.co',
+28 |         hostname: 'solorisk.supabase.co',
 29 |       },
 30 |     ],
 31 |   },
