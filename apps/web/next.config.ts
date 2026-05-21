@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'cvvwgxioeubakkilbkhp.supabase.co',
+        hostname: 'solorisk.supabase.co',
       },
     ],
   },
