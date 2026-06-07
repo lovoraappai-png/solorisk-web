@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
-import { FiMenu, FiX, FiShoppingCart, FiUser, FiZap, FiSun, FiMoon, FiHeart, FiLogOut } from 'react-icons/fi';
+import { FiMenu, FiX, FiShoppingCart, FiUser, FiZap, FiSun, FiMoon, FiHeart, FiLogOut, FiShield } from 'react-icons/fi';
 import { useTheme } from 'next-themes';
 import { cn } from '@/lib/utils';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -29,7 +29,7 @@ export function Navbar() {
   const pathname = usePathname();
 
   const { totalItems } = useCart();
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, role, signOut } = useAuth();
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -202,6 +202,15 @@ export function Navbar() {
                       >
                         <FiUser /> Profile
                       </Link>
+                      {role === 'admin' && (
+                        <Link 
+                          href="/admin"
+                          onClick={() => setIsUserMenuOpen(false)}
+                          className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary/50 rounded-xl transition-colors mb-1"
+                        >
+                          <FiShield className="size-4" /> Admin Panel
+                        </Link>
+                      )}
                       <button 
                         onClick={() => { signOut(); setIsUserMenuOpen(false); }}
                         className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-destructive hover:bg-destructive/5 rounded-xl transition-colors"
@@ -308,6 +317,15 @@ export function Navbar() {
                 >
                   <FiUser /> Account
                 </Link>
+                {user && role === 'admin' && (
+                  <Link
+                    href="/admin"
+                    onClick={() => setIsOpen(false)}
+                    className={cn(buttonVariants({ variant: "outline" }), "flex items-center justify-center gap-2 text-primary border-primary/20 hover:bg-primary/5")}
+                  >
+                    <FiShield className="size-4" /> Admin Panel
+                  </Link>
+                )}
                 <Link 
                   href="/wishlist"
                   onClick={() => setIsOpen(false)}

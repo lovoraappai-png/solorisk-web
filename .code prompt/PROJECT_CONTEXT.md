@@ -1,10 +1,10 @@
 # Full Project Context
 
-> Generated: 2026-06-07T07:45:44.436Z
+> Generated: 2026-06-07T08:02:21.308Z
 > Mode: Full Project
 > Files: 112
-> Total Lines: 8,566
-> Total Size: 324.7 KB
+> Total Lines: 8,584
+> Total Size: 325.6 KB
 > Directories: 50
 
 ---
@@ -6178,7 +6178,7 @@ solorisk/
 
 ### File: `apps/web/components/navbar.tsx`
 
-> 347 lines | 15.8 KB
+> 365 lines | 16.7 KB
 
 ```tsx
   1 | 'use client';
@@ -6187,7 +6187,7 @@ solorisk/
   4 | import Link from 'next/link';
   5 | import { usePathname } from 'next/navigation';
   6 | import { motion, AnimatePresence } from 'motion/react';
-  7 | import { FiMenu, FiX, FiShoppingCart, FiUser, FiZap, FiSun, FiMoon, FiHeart, FiLogOut } from 'react-icons/fi';
+  7 | import { FiMenu, FiX, FiShoppingCart, FiUser, FiZap, FiSun, FiMoon, FiHeart, FiLogOut, FiShield } from 'react-icons/fi';
   8 | import { useTheme } from 'next-themes';
   9 | import { cn } from '@/lib/utils';
  10 | import { Button, buttonVariants } from '@/components/ui/button';
@@ -6212,7 +6212,7 @@ solorisk/
  29 |   const pathname = usePathname();
  30 | 
  31 |   const { totalItems } = useCart();
- 32 |   const { user, profile, signOut } = useAuth();
+ 32 |   const { user, profile, role, signOut } = useAuth();
  33 |   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
  34 | 
  35 |   useEffect(() => {
@@ -6385,149 +6385,167 @@ solorisk/
 202 |                       >
 203 |                         <FiUser /> Profile
 204 |                       </Link>
-205 |                       <button 
-206 |                         onClick={() => { signOut(); setIsUserMenuOpen(false); }}
-207 |                         className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-destructive hover:bg-destructive/5 rounded-xl transition-colors"
-208 |                       >
-209 |                         <FiLogOut /> Logout
-210 |                       </button>
-211 |                     </motion.div>
-212 |                   </>
-213 |                 )}
-214 |               </AnimatePresence>
-215 |             </div>
-216 |           ) : (
-217 |             <Link 
-218 |               href="/login" 
-219 |               className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full")}
-220 |             >
-221 |               <FiUser className="size-5" />
-222 |             </Link>
-223 |           )}
-224 |         </div>
-225 | 
-226 |         {/* Mobile Toggle & Actions */}
-227 |         <div className="flex items-center gap-2 lg:hidden">
-228 |           <Button 
-229 |             variant="ghost" 
-230 |             size="icon" 
-231 |             className="rounded-full hidden md:flex"
-232 |             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-233 |           >
-234 |             {mounted && (theme === 'dark' ? <FiSun className="size-5" /> : <FiMoon className="size-5" />)}
-235 |             {!mounted && <div className="size-5" />}
-236 |           </Button>
-237 |           <Link 
-238 |             href={user ? "/profile" : "/login"} 
-239 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full bg-secondary/20")}
-240 |           >
-241 |             <FiUser className="size-5" />
-242 |           </Link>
-243 |           <Link 
-244 |             href="/cart" 
-245 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full relative bg-secondary/20")}
-246 |           >
-247 |             <FiShoppingCart className="size-5" />
-248 |             {mounted && totalItems > 0 && (
-249 |               <span className="absolute -top-1 -right-1 size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center shadow-lg">
-250 |                 {totalItems}
-251 |               </span>
-252 |             )}
-253 |           </Link>
-254 |           <Button
-255 |             variant="ghost" 
-256 |             size="icon"
-257 |             onClick={() => setIsOpen(!isOpen)}
-258 |             className="rounded-full"
-259 |           >
-260 |             {isOpen ? <FiX className="size-6" /> : <FiMenu className="size-6" />}
-261 |           </Button>
-262 |         </div>
-263 |       </div>
-264 | 
-265 |       {/* Mobile Menu */}
-266 |       <AnimatePresence>
-267 |         {isOpen && (
-268 |           <motion.div
-269 |             initial={{ opacity: 0, height: 0 }}
-270 |             animate={{ opacity: 1, height: 'auto' }}
-271 |             exit={{ opacity: 0, height: 0 }}
-272 |             className="lg:hidden bg-background border-b border-border/40 overflow-hidden"
-273 |           >
-274 |             <div className="px-6 py-8 flex flex-col gap-4">
-275 |               {NAV_LINKS.map((link) => (
-276 |                 <Link
-277 |                   key={`mobile-nav-${link.href}`}
-278 |                   href={link.href}
-279 |                   onClick={() => setIsOpen(false)}
-280 |                   className={cn(
-281 |                     'text-2xl font-bold tracking-tight py-2',
-282 |                     pathname === link.href ? 'text-primary' : 'text-muted-foreground'
-283 |                   )}
-284 |                 >
-285 |                   {link.label}
-286 |                 </Link>
-287 |               ))}
-288 |               <div className="pt-6 border-t border-border/40 flex flex-col gap-4">
-289 |                 <div className="flex items-center justify-between px-2">
-290 |                   <span className="text-sm font-medium text-muted-foreground uppercase tracking-widest text-[10px]">Theme</span>
-291 |                   <Button 
-292 |                     variant="ghost" 
-293 |                     size="sm" 
-294 |                     className="gap-2 rounded-xl"
-295 |                     onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-296 |                   >
-297 |                     {mounted && (theme === 'dark' ? (
-298 |                       <><FiSun className="size-4" /> Light Mode</>
-299 |                     ) : (
-300 |                       <><FiMoon className="size-4" /> Dark Mode</>
-301 |                     ))}
-302 |                   </Button>
-303 |                 </div>
-304 |                 <Link
-305 |                   href={user ? "/profile" : "/login"}
-306 |                   onClick={() => setIsOpen(false)}
-307 |                   className={cn(buttonVariants(), "flex items-center justify-center gap-2")}
-308 |                 >
-309 |                   <FiUser /> Account
-310 |                 </Link>
-311 |                 <Link 
-312 |                   href="/wishlist"
-313 |                   onClick={() => setIsOpen(false)}
-314 |                   className={cn(buttonVariants({ variant: "outline" }), "gap-2")}
-315 |                 >
-316 |                    <FiHeart /> Wishlist
-317 |                 </Link>
-318 |                 <Link 
-319 |                   href="/cart"
-320 |                   onClick={() => setIsOpen(false)}
-321 |                   className={cn(buttonVariants({ variant: "outline" }), "gap-2 relative justify-start")}
-322 |                 >
-323 |                   <FiShoppingCart /> Cart
-324 |                   {mounted && totalItems > 0 && (
-325 |                     <span className="ml-auto size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center">
-326 |                       {totalItems}
-327 |                     </span>
-328 |                   )}
-329 |                 </Link>
-330 | 
-331 |                 {user && (
-332 |                   <button
-333 |                     onClick={() => { signOut(); setIsOpen(false); }}
-334 |                     className={cn(buttonVariants({ variant: "destructive" }), "gap-2 mt-2")}
-335 |                   >
-336 |                     <FiLogOut /> Logout
-337 |                   </button>
-338 |                 )}
-339 |               </div>
-340 |             </div>
-341 |           </motion.div>
-342 |         )}
-343 |       </AnimatePresence>
-344 |     </nav>
-345 |   );
-346 | }
-347 |
+205 |                       {role === 'admin' && (
+206 |                         <Link 
+207 |                           href="/admin"
+208 |                           onClick={() => setIsUserMenuOpen(false)}
+209 |                           className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-primary hover:bg-secondary/50 rounded-xl transition-colors mb-1"
+210 |                         >
+211 |                           <FiShield className="size-4" /> Admin Panel
+212 |                         </Link>
+213 |                       )}
+214 |                       <button 
+215 |                         onClick={() => { signOut(); setIsUserMenuOpen(false); }}
+216 |                         className="w-full flex items-center gap-2 px-3 py-2 text-sm font-semibold text-destructive hover:bg-destructive/5 rounded-xl transition-colors"
+217 |                       >
+218 |                         <FiLogOut /> Logout
+219 |                       </button>
+220 |                     </motion.div>
+221 |                   </>
+222 |                 )}
+223 |               </AnimatePresence>
+224 |             </div>
+225 |           ) : (
+226 |             <Link 
+227 |               href="/login" 
+228 |               className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full")}
+229 |             >
+230 |               <FiUser className="size-5" />
+231 |             </Link>
+232 |           )}
+233 |         </div>
+234 | 
+235 |         {/* Mobile Toggle & Actions */}
+236 |         <div className="flex items-center gap-2 lg:hidden">
+237 |           <Button 
+238 |             variant="ghost" 
+239 |             size="icon" 
+240 |             className="rounded-full hidden md:flex"
+241 |             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+242 |           >
+243 |             {mounted && (theme === 'dark' ? <FiSun className="size-5" /> : <FiMoon className="size-5" />)}
+244 |             {!mounted && <div className="size-5" />}
+245 |           </Button>
+246 |           <Link 
+247 |             href={user ? "/profile" : "/login"} 
+248 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full bg-secondary/20")}
+249 |           >
+250 |             <FiUser className="size-5" />
+251 |           </Link>
+252 |           <Link 
+253 |             href="/cart" 
+254 |             className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "rounded-full relative bg-secondary/20")}
+255 |           >
+256 |             <FiShoppingCart className="size-5" />
+257 |             {mounted && totalItems > 0 && (
+258 |               <span className="absolute -top-1 -right-1 size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center shadow-lg">
+259 |                 {totalItems}
+260 |               </span>
+261 |             )}
+262 |           </Link>
+263 |           <Button
+264 |             variant="ghost" 
+265 |             size="icon"
+266 |             onClick={() => setIsOpen(!isOpen)}
+267 |             className="rounded-full"
+268 |           >
+269 |             {isOpen ? <FiX className="size-6" /> : <FiMenu className="size-6" />}
+270 |           </Button>
+271 |         </div>
+272 |       </div>
+273 | 
+274 |       {/* Mobile Menu */}
+275 |       <AnimatePresence>
+276 |         {isOpen && (
+277 |           <motion.div
+278 |             initial={{ opacity: 0, height: 0 }}
+279 |             animate={{ opacity: 1, height: 'auto' }}
+280 |             exit={{ opacity: 0, height: 0 }}
+281 |             className="lg:hidden bg-background border-b border-border/40 overflow-hidden"
+282 |           >
+283 |             <div className="px-6 py-8 flex flex-col gap-4">
+284 |               {NAV_LINKS.map((link) => (
+285 |                 <Link
+286 |                   key={`mobile-nav-${link.href}`}
+287 |                   href={link.href}
+288 |                   onClick={() => setIsOpen(false)}
+289 |                   className={cn(
+290 |                     'text-2xl font-bold tracking-tight py-2',
+291 |                     pathname === link.href ? 'text-primary' : 'text-muted-foreground'
+292 |                   )}
+293 |                 >
+294 |                   {link.label}
+295 |                 </Link>
+296 |               ))}
+297 |               <div className="pt-6 border-t border-border/40 flex flex-col gap-4">
+298 |                 <div className="flex items-center justify-between px-2">
+299 |                   <span className="text-sm font-medium text-muted-foreground uppercase tracking-widest text-[10px]">Theme</span>
+300 |                   <Button 
+301 |                     variant="ghost" 
+302 |                     size="sm" 
+303 |                     className="gap-2 rounded-xl"
+304 |                     onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+305 |                   >
+306 |                     {mounted && (theme === 'dark' ? (
+307 |                       <><FiSun className="size-4" /> Light Mode</>
+308 |                     ) : (
+309 |                       <><FiMoon className="size-4" /> Dark Mode</>
+310 |                     ))}
+311 |                   </Button>
+312 |                 </div>
+313 |                 <Link
+314 |                   href={user ? "/profile" : "/login"}
+315 |                   onClick={() => setIsOpen(false)}
+316 |                   className={cn(buttonVariants(), "flex items-center justify-center gap-2")}
+317 |                 >
+318 |                   <FiUser /> Account
+319 |                 </Link>
+320 |                 {user && role === 'admin' && (
+321 |                   <Link
+322 |                     href="/admin"
+323 |                     onClick={() => setIsOpen(false)}
+324 |                     className={cn(buttonVariants({ variant: "outline" }), "flex items-center justify-center gap-2 text-primary border-primary/20 hover:bg-primary/5")}
+325 |                   >
+326 |                     <FiShield className="size-4" /> Admin Panel
+327 |                   </Link>
+328 |                 )}
+329 |                 <Link 
+330 |                   href="/wishlist"
+331 |                   onClick={() => setIsOpen(false)}
+332 |                   className={cn(buttonVariants({ variant: "outline" }), "gap-2")}
+333 |                 >
+334 |                    <FiHeart /> Wishlist
+335 |                 </Link>
+336 |                 <Link 
+337 |                   href="/cart"
+338 |                   onClick={() => setIsOpen(false)}
+339 |                   className={cn(buttonVariants({ variant: "outline" }), "gap-2 relative justify-start")}
+340 |                 >
+341 |                   <FiShoppingCart /> Cart
+342 |                   {mounted && totalItems > 0 && (
+343 |                     <span className="ml-auto size-5 bg-primary text-primary-foreground text-[10px] font-black rounded-full flex items-center justify-center">
+344 |                       {totalItems}
+345 |                     </span>
+346 |                   )}
+347 |                 </Link>
+348 | 
+349 |                 {user && (
+350 |                   <button
+351 |                     onClick={() => { signOut(); setIsOpen(false); }}
+352 |                     className={cn(buttonVariants({ variant: "destructive" }), "gap-2 mt-2")}
+353 |                   >
+354 |                     <FiLogOut /> Logout
+355 |                   </button>
+356 |                 )}
+357 |               </div>
+358 |             </div>
+359 |           </motion.div>
+360 |         )}
+361 |       </AnimatePresence>
+362 |     </nav>
+363 |   );
+364 | }
+365 |
 ```
 
 ### File: `apps/web/components/product-actions.tsx`
