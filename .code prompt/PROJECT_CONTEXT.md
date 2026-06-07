@@ -1,10 +1,10 @@
 # Full Project Context
 
-> Generated: 2026-06-07T07:29:22.900Z
+> Generated: 2026-06-07T07:45:44.436Z
 > Mode: Full Project
 > Files: 112
-> Total Lines: 8,561
-> Total Size: 324.5 KB
+> Total Lines: 8,566
+> Total Size: 324.7 KB
 > Directories: 50
 
 ---
@@ -8641,7 +8641,7 @@ solorisk/
 
 ### File: `apps/web/middleware.ts`
 
-> 52 lines | 1.6 KB
+> 57 lines | 1.8 KB
 
 ```typescript
  1 | import { type NextRequest, NextResponse } from 'next/server'
@@ -8649,53 +8649,58 @@ solorisk/
  3 | 
  4 | 
  5 | export async function middleware(request: NextRequest) {
- 6 |   // Update session and get user
- 7 |   const { response, user } = await updateSession(request)
- 8 | 
- 9 |   const isAdminRoute = request.nextUrl.pathname.startsWith('/admin')
-10 | 
-11 |   if (isAdminRoute && !user) {
-12 |     const url = request.nextUrl.clone()
-13 |     url.pathname = '/login'
-14 |     url.searchParams.set('next', request.nextUrl.pathname)
-15 |     return NextResponse.redirect(url)
-16 |   }
-17 | 
-18 |   const protectedRoutes = ['/profile', '/wishlist', '/cart']
-19 |   const isProtectedRoute = protectedRoutes.some(route => request.nextUrl.pathname.startsWith(route))
-20 | 
-21 |   const authRoutes = ['/login', '/signup']
-22 |   const isAuthRoute = authRoutes.some(route => request.nextUrl.pathname.startsWith(route))
-23 | 
-24 |   if (isProtectedRoute && !user) {
-25 |     const url = request.nextUrl.clone()
-26 |     url.pathname = '/login'
-27 |     url.searchParams.set('next', request.nextUrl.pathname)
-28 |     return NextResponse.redirect(url)
-29 |   }
-30 | 
-31 |   if (isAuthRoute && user) {
-32 |     const url = request.nextUrl.clone()
-33 |     url.pathname = '/profile'
-34 |     return NextResponse.redirect(url)
-35 |   }
-36 | 
-37 |   return response
-38 | }
-39 | 
-40 | export const config = {
-41 |   matcher: [
-42 |     /*
-43 |      * Match all request paths except for the ones starting with:
-44 |      * - _next/static (static files)
-45 |      * - _next/image (image optimization files)
-46 |      * - favicon.ico (favicon file)
-47 |      * Feel free to modify this pattern to include more paths.
-48 |      */
-49 |     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
-50 |   ],
-51 | }
-52 |
+ 6 |   try {
+ 7 |     // Update session and get user
+ 8 |     const { response, user } = await updateSession(request)
+ 9 | 
+10 |     const isAdminRoute = request.nextUrl.pathname.startsWith('/admin')
+11 | 
+12 |     if (isAdminRoute && !user) {
+13 |       const url = request.nextUrl.clone()
+14 |       url.pathname = '/login'
+15 |       url.searchParams.set('next', request.nextUrl.pathname)
+16 |       return NextResponse.redirect(url)
+17 |     }
+18 | 
+19 |     const protectedRoutes = ['/profile', '/wishlist', '/cart']
+20 |     const isProtectedRoute = protectedRoutes.some(route => request.nextUrl.pathname.startsWith(route))
+21 | 
+22 |     const authRoutes = ['/login', '/signup']
+23 |     const isAuthRoute = authRoutes.some(route => request.nextUrl.pathname.startsWith(route))
+24 | 
+25 |     if (isProtectedRoute && !user) {
+26 |       const url = request.nextUrl.clone()
+27 |       url.pathname = '/login'
+28 |       url.searchParams.set('next', request.nextUrl.pathname)
+29 |       return NextResponse.redirect(url)
+30 |     }
+31 | 
+32 |     if (isAuthRoute && user) {
+33 |       const url = request.nextUrl.clone()
+34 |       url.pathname = '/profile'
+35 |       return NextResponse.redirect(url)
+36 |     }
+37 | 
+38 |     return response
+39 |   } catch (error) {
+40 |     console.error('Middleware execution failed:', error)
+41 |     return NextResponse.next()
+42 |   }
+43 | }
+44 | 
+45 | export const config = {
+46 |   matcher: [
+47 |     /*
+48 |      * Match all request paths except for the ones starting with:
+49 |      * - _next/static (static files)
+50 |      * - _next/image (image optimization files)
+51 |      * - favicon.ico (favicon file)
+52 |      * Feel free to modify this pattern to include more paths.
+53 |      */
+54 |     '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+55 |   ],
+56 | }
+57 |
 ```
 
 ### File: `apps/web/next-env.d.ts`
