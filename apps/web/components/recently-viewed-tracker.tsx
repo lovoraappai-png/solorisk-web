@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { useStore } from '@/lib/store-context';
 
-export function RecentlyViewedTracker({ productId }: { productId: number }) {
+export function RecentlyViewedTracker({ productId }: { productId: string }) {
   const { addToRecentlyViewed } = useStore();
 
   useEffect(() => {

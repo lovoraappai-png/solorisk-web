@@ -20,11 +20,61 @@ export default function CartPage() {
   const total = subtotal + platformFee;
 
   const handleCheckout = async () => {
-    setIsCheckingOut(true);
-    // Simulate a brief processing time
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    router.push("/order/confirmation");
-  };
+    setIsCheckingOut(true)
+    try {
+      const res = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: items.map((i) => ({ productId: i.id, quantity: i.quantity })),
+        }),
+      })
+
+      if (!res.ok) {
+        const err = await res.json()
+        alert(err.error || 'Failed to create order')
+        setIsCheckingOut(false)
+        return
+      }
+
+      const { orderId, razorpayOrderId, amount, currency, keyId } = await res.json()
+
+      const rzp = new window.Razorpay({
+        key: keyId,
+        amount,
+        currency,
+        name: 'Solo Risk',
+        description: 'Digital Assets Purchase',
+        order_id: razorpayOrderId,
+        handler: async (response) => {
+          const verifyRes = await fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              orderId,
+              razorpayOrderId: response.razorpay_order_id,
+              razorpayPaymentId: response.razorpay_payment_id,
+              razorpaySignature: response.razorpay_signature,
+            }),
+          })
+          if (verifyRes.ok) {
+            router.push(`/order/confirmation?orderId=${orderId}`)
+          } else {
+            alert('Payment verification failed. Contact support.')
+          }
+        },
+        prefill: {},
+        theme: { color: '#000000' },
+        modal: {
+          ondismiss: () => setIsCheckingOut(false),
+        },
+      })
+      rzp.open()
+    } catch (err) {
+      console.error(err)
+      setIsCheckingOut(false)
+    }
+  }
 
   return (
     <main className="min-h-screen bg-background pt-32 pb-20 px-6">

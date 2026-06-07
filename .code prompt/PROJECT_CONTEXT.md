@@ -1,11 +1,11 @@
 # Full Project Context
 
-> Generated: 2026-05-21T10:00:53.742Z
+> Generated: 2026-06-07T06:51:42.177Z
 > Mode: Full Project
-> Files: 94
-> Total Lines: 7,366
-> Total Size: 295.5 KB
-> Directories: 39
+> Files: 112
+> Total Lines: 8,561
+> Total Size: 324.5 KB
+> Directories: 50
 
 ---
 
@@ -29,21 +29,42 @@ solorisk/
 │       │   │   │   └── page.tsx
 │       │   │   ├── users/
 │       │   │   │   └── page.tsx
+│       │   │   ├── admin-overview-client.tsx
 │       │   │   ├── layout.tsx
 │       │   │   └── page.tsx
 │       │   ├── ai-content/
 │       │   │   └── page.tsx
-│       │   ├── auth/
-│       │   │   ├── callback/
+│       │   ├── api/
+│       │   │   ├── cover/
 │       │   │   │   └── route.ts
-│       │   │   └── reset-password/
-│       │   │       └── page.tsx
+│       │   │   ├── create-order/
+│       │   │   │   └── route.ts
+│       │   │   ├── cron/
+│       │   │   │   └── cleanup-orders/
+│       │   │   │       └── route.ts
+│       │   │   ├── download/
+│       │   │   │   └── route.ts
+│       │   │   ├── health/
+│       │   │   │   └── route.ts
+│       │   │   ├── products/
+│       │   │   │   └── route.ts
+│       │   │   ├── upload/
+│       │   │   │   └── route.ts
+│       │   │   ├── verify-payment/
+│       │   │   │   └── route.ts
+│       │   │   └── webhooks/
+│       │   │       └── razorpay/
+│       │   │           └── route.ts
+│       │   ├── auth/
+│       │   │   └── callback/
+│       │   │       └── route.ts
 │       │   ├── cart/
 │       │   │   └── page.tsx
 │       │   ├── login/
 │       │   │   └── page.tsx
 │       │   ├── order/
 │       │   │   └── confirmation/
+│       │   │       ├── order-confirmation-client.tsx
 │       │   │       └── page.tsx
 │       │   ├── product/
 │       │   │   ├── [id]/
@@ -64,6 +85,7 @@ solorisk/
 │       │   └── page.tsx
 │       ├── components/
 │       │   ├── admin/
+│       │   │   ├── ProductFormDialog.tsx
 │       │   │   ├── sidebar.tsx
 │       │   │   ├── theme-provider.tsx
 │       │   │   └── theme-toggle.tsx
@@ -99,12 +121,18 @@ solorisk/
 │       │   └── use-mobile.ts
 │       ├── lib/
 │       │   ├── supabase/
+│       │   │   ├── admin-guard.ts
 │       │   │   ├── client.ts
 │       │   │   ├── middleware.ts
-│       │   │   └── server.ts
+│       │   │   ├── server.ts
+│       │   │   └── service.ts
 │       │   ├── auth-provider.tsx
 │       │   ├── cart-context.tsx
 │       │   ├── data.ts
+│       │   ├── email.ts
+│       │   ├── env.ts
+│       │   ├── r2.ts
+│       │   ├── rate-limit.ts
 │       │   ├── store-context.tsx
 │       │   ├── utils.ts
 │       │   └── wishlist-context.tsx
@@ -145,7 +173,8 @@ solorisk/
 ├── skills-lock.json
 ├── supabase_schema.sql
 ├── tsconfig.json
-└── turbo.json
+├── turbo.json
+└── vercel.json
 ```
 
 ---
@@ -222,7 +251,7 @@ solorisk/
 
 ### File: `apps/web/app/admin/analytics/page.tsx`
 
-> 86 lines | 3.9 KB
+> 86 lines | 4.0 KB
 
 ```tsx
  1 | "use client";
@@ -315,7 +344,7 @@ solorisk/
 
 ### File: `apps/web/app/admin/orders/page.tsx`
 
-> 96 lines | 4.0 KB
+> 96 lines | 4.1 KB
 
 ```tsx
  1 | "use client";
@@ -418,98 +447,175 @@ solorisk/
 
 ### File: `apps/web/app/admin/products/page.tsx`
 
-> 84 lines | 3.7 KB
+> 161 lines | 6.9 KB
 
 ```tsx
- 1 | "use client";
- 2 | 
- 3 | import React, { useState } from "react";
- 4 | import Link from "next/link";
- 5 | import { motion } from "framer-motion";
- 6 | import { ShoppingBag, Plus, Search, ArrowLeft } from "lucide-react";
- 7 | 
- 8 | export default function ProductsPage() {
- 9 |   const [search, setSearch] = useState("");
-10 | 
-11 |   return (
-12 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-13 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-14 |         <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider mb-4 border-b border-border/40 pb-4">
-15 |           <Link href="/admin" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
-16 |             <ArrowLeft className="size-3.5" />
-17 |             <span>Back to Dashboard</span>
-18 |           </Link>
-19 |           <span className="text-muted-foreground/30 hidden sm:inline">|</span>
-20 |           <div className="flex items-center gap-1.5 text-primary">
-21 |             <ShoppingBag className="size-3.5" />
-22 |             <span>Catalogue</span>
-23 |           </div>
-24 |         </div>
-25 |         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-26 |           <div>
-27 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Products</h1>
-28 |             <p className="text-muted-foreground font-medium text-sm mt-1">0 products in your catalogue</p>
-29 |           </div>
-30 |           <button className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100">
-31 |             <Plus className="size-4" /> Add Product
-32 |           </button>
-33 |         </div>
-34 |       </motion.div>
-35 | 
-36 |       {/* Search */}
-37 |       <div className="relative mb-6">
-38 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
-39 |         <input
-40 |           value={search}
-41 |           onChange={(e) => setSearch(e.target.value)}
-42 |           placeholder="Search products..."
-43 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
-44 |         />
-45 |       </div>
-46 | 
-47 |       {/* Empty State */}
-48 |       <motion.div
-49 |         initial={{ opacity: 0, y: 20 }}
-50 |         animate={{ opacity: 1, y: 0 }}
-51 |         transition={{ delay: 0.1 }}
-52 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-53 |       >
-54 |         <div className="overflow-x-auto">
-55 |           <table className="w-full text-sm">
-56 |             <thead>
-57 |               <tr className="border-b border-border/40 bg-secondary/20">
-58 |                 {["Product", "Category", "Price", "Sales", "Status", "Actions"].map((h) => (
-59 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-60 |                     {h}
-61 |                   </th>
-62 |                 ))}
-63 |               </tr>
-64 |             </thead>
-65 |             <tbody>
-66 |               <tr>
-67 |                 <td colSpan={6}>
-68 |                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-69 |                     <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-70 |                       <ShoppingBag className="size-6 text-muted-foreground" />
-71 |                     </div>
-72 |                     <p className="text-sm font-bold text-muted-foreground">No products yet</p>
-73 |                     <p className="text-xs text-muted-foreground/60 mt-1">Click &quot;Add Product&quot; to add your first product.</p>
-74 |                   </div>
-75 |                 </td>
-76 |               </tr>
-77 |             </tbody>
-78 |           </table>
-79 |         </div>
-80 |       </motion.div>
-81 |     </div>
-82 |   );
-83 | }
-84 |
+  1 | 'use client'
+  2 | 
+  3 | import React, { useState, useEffect, useCallback } from 'react'
+  4 | import Link from 'next/link'
+  5 | import { motion } from 'framer-motion'
+  6 | import { ShoppingBag, Plus, Search, ArrowLeft, Pencil, Trash2 } from 'lucide-react'
+  7 | import { ProductFormDialog } from '@/components/admin/ProductFormDialog'
+  8 | import { formatCurrency } from '@/lib/utils'
+  9 | import { useRouter } from 'next/navigation'
+ 10 | 
+ 11 | export default function ProductsPage() {
+ 12 |   const [search, setSearch] = useState('')
+ 13 |   const [products, setProducts] = useState<any[]>([])
+ 14 |   const [loading, setLoading] = useState(true)
+ 15 |   const [dialogOpen, setDialogOpen] = useState(false)
+ 16 |   const [editProduct, setEditProduct] = useState<any | null>(null)
+ 17 |   const router = useRouter()
+ 18 | 
+ 19 |   const fetchProducts = useCallback(async () => {
+ 20 |     setLoading(true)
+ 21 |     const res = await fetch('/api/products')
+ 22 |     if (res.ok) {
+ 23 |       const data = await res.json()
+ 24 |       setProducts(data)
+ 25 |     }
+ 26 |     setLoading(false)
+ 27 |   }, [])
+ 28 | 
+ 29 |   useEffect(() => { fetchProducts() }, [fetchProducts])
+ 30 | 
+ 31 |   const handleDeactivate = async (id: string) => {
+ 32 |     if (!confirm('Deactivate this product? It will be hidden from the store.')) return
+ 33 |     await fetch(`/api/products?id=${id}`, { method: 'DELETE' })
+ 34 |     fetchProducts()
+ 35 |   }
+ 36 | 
+ 37 |   const filtered = products.filter((p) =>
+ 38 |     p.title.toLowerCase().includes(search.toLowerCase())
+ 39 |   )
+ 40 | 
+ 41 |   return (
+ 42 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 43 |       <ProductFormDialog
+ 44 |         open={dialogOpen}
+ 45 |         onOpenChange={(open) => { setDialogOpen(open); if (!open) setEditProduct(null) }}
+ 46 |         existingProduct={editProduct}
+ 47 |         onSuccess={fetchProducts}
+ 48 |       />
+ 49 | 
+ 50 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 51 |         <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-wider mb-4 border-b border-border/40 pb-4">
+ 52 |           <Link href="/admin" className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors">
+ 53 |             <ArrowLeft className="size-3.5" /> Back to Dashboard
+ 54 |           </Link>
+ 55 |           <span className="text-muted-foreground/30 hidden sm:inline">|</span>
+ 56 |           <div className="flex items-center gap-1.5 text-primary">
+ 57 |             <ShoppingBag className="size-3.5" /> Catalogue
+ 58 |           </div>
+ 59 |         </div>
+ 60 |         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+ 61 |           <div>
+ 62 |             <h1 className="text-3xl font-black tracking-tighter uppercase">Products</h1>
+ 63 |             <p className="text-muted-foreground font-medium text-sm mt-1">
+ 64 |               {products.length} products in your catalogue
+ 65 |             </p>
+ 66 |           </div>
+ 67 |           <button
+ 68 |             onClick={() => { setEditProduct(null); setDialogOpen(true) }}
+ 69 |             className="flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-bold hover:bg-primary/90 transition-all hover:scale-105 active:scale-100"
+ 70 |           >
+ 71 |             <Plus className="size-4" /> Add Product
+ 72 |           </button>
+ 73 |         </div>
+ 74 |       </motion.div>
+ 75 | 
+ 76 |       <div className="relative mb-6">
+ 77 |         <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+ 78 |         <input
+ 79 |           value={search}
+ 80 |           onChange={(e) => setSearch(e.target.value)}
+ 81 |           placeholder="Search products..."
+ 82 |           className="w-full pl-11 pr-4 py-3 bg-card border border-border/60 rounded-xl text-sm font-medium placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all"
+ 83 |         />
+ 84 |       </div>
+ 85 | 
+ 86 |       <motion.div
+ 87 |         initial={{ opacity: 0, y: 20 }}
+ 88 |         animate={{ opacity: 1, y: 0 }}
+ 89 |         transition={{ delay: 0.1 }}
+ 90 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+ 91 |       >
+ 92 |         <div className="overflow-x-auto">
+ 93 |           <table className="w-full text-sm">
+ 94 |             <thead>
+ 95 |               <tr className="border-b border-border/40 bg-secondary/20">
+ 96 |                 {['Product', 'Category', 'Price', 'Status', 'Actions'].map((h) => (
+ 97 |                   <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+ 98 |                     {h}
+ 99 |                   </th>
+100 |                 ))}
+101 |               </tr>
+102 |             </thead>
+103 |             <tbody>
+104 |               {loading ? (
+105 |                 <tr>
+106 |                   <td colSpan={5} className="px-6 py-20 text-center text-muted-foreground">
+107 |                     Loading...
+108 |                   </td>
+109 |                 </tr>
+110 |               ) : filtered.length === 0 ? (
+111 |                 <tr>
+112 |                   <td colSpan={5}>
+113 |                     <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+114 |                       <ShoppingBag className="size-6 text-muted-foreground mb-4" />
+115 |                       <p className="text-sm font-bold text-muted-foreground">No products yet</p>
+116 |                       <p className="text-xs text-muted-foreground/60 mt-1">
+117 |                         Click &quot;Add Product&quot; to add your first product.
+118 |                       </p>
+119 |                     </div>
+120 |                   </td>
+121 |                 </tr>
+122 |               ) : (
+123 |                 filtered.map((product) => (
+124 |                   <tr key={product.id} className="border-b border-border/20 hover:bg-secondary/10 transition-colors">
+125 |                     <td className="px-6 py-4 font-bold">{product.title}</td>
+126 |                     <td className="px-6 py-4 text-muted-foreground">{product.category}</td>
+127 |                     <td className="px-6 py-4 font-black">{formatCurrency(product.price)}</td>
+128 |                     <td className="px-6 py-4">
+129 |                       <span className={`px-2 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
+130 |                         product.status === 'active' ? 'bg-emerald-500/10 text-emerald-600' : 'bg-red-500/10 text-red-600'
+131 |                       }`}>
+132 |                         {product.status}
+133 |                       </span>
+134 |                     </td>
+135 |                     <td className="px-6 py-4">
+136 |                       <div className="flex items-center gap-2">
+137 |                         <button
+138 |                           onClick={() => { setEditProduct(product); setDialogOpen(true) }}
+139 |                           className="p-2 rounded-lg hover:bg-secondary/50 text-muted-foreground hover:text-foreground transition-colors"
+140 |                         >
+141 |                           <Pencil className="size-4" />
+142 |                         </button>
+143 |                         <button
+144 |                           onClick={() => handleDeactivate(product.id)}
+145 |                           className="p-2 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors"
+146 |                         >
+147 |                           <Trash2 className="size-4" />
+148 |                         </button>
+149 |                       </div>
+150 |                     </td>
+151 |                   </tr>
+152 |                 ))
+153 |               )}
+154 |             </tbody>
+155 |           </table>
+156 |         </div>
+157 |       </motion.div>
+158 |     </div>
+159 |   )
+160 | }
+161 |
 ```
 
 ### File: `apps/web/app/admin/settings/page.tsx`
 
-> 194 lines | 10.5 KB
+> 194 lines | 10.7 KB
 
 ```tsx
   1 | "use client";
@@ -710,7 +816,7 @@ solorisk/
 
 ### File: `apps/web/app/admin/users/page.tsx`
 
-> 75 lines | 3.2 KB
+> 75 lines | 3.3 KB
 
 ```tsx
  1 | "use client";
@@ -790,9 +896,129 @@ solorisk/
 75 |
 ```
 
+### File: `apps/web/app/admin/admin-overview-client.tsx`
+
+> 113 lines | 5.2 KB
+
+```tsx
+  1 | 'use client'
+  2 | 
+  3 | import React from 'react'
+  4 | import { motion } from 'framer-motion'
+  5 | import { DollarSign, ShoppingBag, Users, ShoppingCart, Activity, ArrowUpRight } from 'lucide-react'
+  6 | import { formatCurrency, formatDate } from '@/lib/utils'
+  7 | import Link from 'next/link'
+  8 | 
+  9 | interface Props {
+ 10 |   stats: {
+ 11 |     totalRevenue: number
+ 12 |     totalOrders: number
+ 13 |     totalProducts: number
+ 14 |     totalUsers: number
+ 15 |   }
+ 16 |   recentOrders: any[]
+ 17 | }
+ 18 | 
+ 19 | export default function AdminOverviewClient({ stats, recentOrders }: Props) {
+ 20 |   const STATS = [
+ 21 |     { label: 'Total Revenue', value: formatCurrency(stats.totalRevenue), icon: DollarSign, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
+ 22 |     { label: 'Total Orders', value: stats.totalOrders.toString(), icon: ShoppingCart, color: 'text-blue-500', bg: 'bg-blue-500/10' },
+ 23 |     { label: 'Active Products', value: stats.totalProducts.toString(), icon: ShoppingBag, color: 'text-cyan-500', bg: 'bg-cyan-500/10' },
+ 24 |     { label: 'Total Users', value: stats.totalUsers.toString(), icon: Users, color: 'text-amber-500', bg: 'bg-amber-500/10' },
+ 25 |   ]
+ 26 | 
+ 27 |   return (
+ 28 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
+ 29 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+ 30 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
+ 31 |           <Activity className="size-4" />
+ 32 |           <span>Dashboard</span>
+ 33 |         </div>
+ 34 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Overview</h1>
+ 35 |       </motion.div>
+ 36 | 
+ 37 |       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
+ 38 |         {STATS.map((stat, idx) => (
+ 39 |           <motion.div
+ 40 |             key={stat.label}
+ 41 |             initial={{ opacity: 0, y: 20 }}
+ 42 |             animate={{ opacity: 1, y: 0 }}
+ 43 |             transition={{ delay: idx * 0.07 }}
+ 44 |             className="bg-card border border-border/60 rounded-2xl p-5"
+ 45 |           >
+ 46 |             <div className="flex items-start justify-between mb-4">
+ 47 |               <div className={`size-10 rounded-xl ${stat.bg} flex items-center justify-center`}>
+ 48 |                 <stat.icon className={`size-5 ${stat.color}`} />
+ 49 |               </div>
+ 50 |             </div>
+ 51 |             <div className="text-2xl font-black tracking-tight mb-1">{stat.value}</div>
+ 52 |             <div className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{stat.label}</div>
+ 53 |           </motion.div>
+ 54 |         ))}
+ 55 |       </div>
+ 56 | 
+ 57 |       <motion.div
+ 58 |         initial={{ opacity: 0, y: 20 }}
+ 59 |         animate={{ opacity: 1, y: 0 }}
+ 60 |         transition={{ delay: 0.35 }}
+ 61 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
+ 62 |       >
+ 63 |         <div className="flex items-center justify-between px-6 py-4 border-b border-border/40">
+ 64 |           <h2 className="text-sm font-black uppercase tracking-widest">Recent Orders</h2>
+ 65 |           <Link href="/admin/orders" className="flex items-center gap-1 text-xs font-bold text-primary hover:underline">
+ 66 |             View All <ArrowUpRight className="size-3" />
+ 67 |           </Link>
+ 68 |         </div>
+ 69 |         {recentOrders.length === 0 ? (
+ 70 |           <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+ 71 |             <ShoppingCart className="size-6 text-muted-foreground mb-4" />
+ 72 |             <p className="text-sm font-bold text-muted-foreground">No orders yet</p>
+ 73 |           </div>
+ 74 |         ) : (
+ 75 |           <div className="overflow-x-auto">
+ 76 |             <table className="w-full text-sm">
+ 77 |               <thead>
+ 78 |                 <tr className="border-b border-border/40 bg-secondary/20">
+ 79 |                   {['Order', 'Customer', 'Items', 'Amount', 'Status', 'Date'].map((h) => (
+ 80 |                     <th key={h} className="text-left px-6 py-3.5 text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+ 81 |                       {h}
+ 82 |                     </th>
+ 83 |                   ))}
+ 84 |                 </tr>
+ 85 |               </thead>
+ 86 |               <tbody>
+ 87 |                 {recentOrders.map((order) => (
+ 88 |                   <tr key={order.id} className="border-b border-border/20 hover:bg-secondary/10 transition-colors">
+ 89 |                     <td className="px-6 py-4 font-mono text-xs">{order.id.slice(0, 8).toUpperCase()}</td>
+ 90 |                     <td className="px-6 py-4 font-medium">{order.profiles?.full_name || order.profiles?.email || '—'}</td>
+ 91 |                     <td className="px-6 py-4 text-muted-foreground">{order.order_items?.length ?? 0}</td>
+ 92 |                     <td className="px-6 py-4 font-black">{formatCurrency(order.amount)}</td>
+ 93 |                     <td className="px-6 py-4">
+ 94 |                       <span className={`px-2 py-1 rounded-full text-[9px] font-black uppercase tracking-widest ${
+ 95 |                         order.status === 'completed' ? 'bg-emerald-500/10 text-emerald-600'
+ 96 |                         : order.status === 'failed' ? 'bg-red-500/10 text-red-600'
+ 97 |                         : 'bg-orange-500/10 text-orange-600'
+ 98 |                       }`}>
+ 99 |                         {order.status}
+100 |                       </span>
+101 |                     </td>
+102 |                     <td className="px-6 py-4 text-muted-foreground text-xs">{formatDate(order.created_at)}</td>
+103 |                   </tr>
+104 |                 ))}
+105 |               </tbody>
+106 |             </table>
+107 |           </div>
+108 |         )}
+109 |       </motion.div>
+110 |     </div>
+111 |   )
+112 | }
+113 |
+```
+
 ### File: `apps/web/app/admin/layout.tsx`
 
-> 41 lines | 0.8 KB
+> 41 lines | 0.9 KB
 
 ```tsx
  1 | import { redirect } from 'next/navigation'
@@ -840,85 +1066,54 @@ solorisk/
 
 ### File: `apps/web/app/admin/page.tsx`
 
-> 76 lines | 3.4 KB
+> 45 lines | 1.5 KB
 
 ```tsx
- 1 | "use client";
- 2 | 
- 3 | import React from "react";
- 4 | import { motion } from "framer-motion";
- 5 | import {
- 6 |   DollarSign, ShoppingBag, Users, ShoppingCart, Activity, ArrowUpRight,
- 7 | } from "lucide-react";
- 8 | 
- 9 | const STATS = [
-10 |   { label: "Total Revenue", value: "$0.00", icon: DollarSign, color: "text-emerald-500", bg: "bg-emerald-500/10" },
-11 |   { label: "Total Orders", value: "0", icon: ShoppingCart, color: "text-blue-500", bg: "bg-blue-500/10" },
-12 |   { label: "Active Products", value: "0", icon: ShoppingBag, color: "text-cyan-500", bg: "bg-cyan-500/10" },
-13 |   { label: "Total Users", value: "0", icon: Users, color: "text-amber-500", bg: "bg-amber-500/10" },
-14 | ];
-15 | 
-16 | export default function OverviewPage() {
-17 |   return (
-18 |     <div className="p-6 md:p-8 max-w-7xl mx-auto">
-19 |       {/* Header */}
-20 |       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
-21 |         <div className="flex items-center gap-2 text-primary text-xs font-black uppercase tracking-[0.3em] mb-2">
-22 |           <Activity className="size-4" />
-23 |           <span>Dashboard</span>
-24 |         </div>
-25 |         <h1 className="text-3xl font-black tracking-tighter uppercase">Overview</h1>
-26 |         <p className="text-muted-foreground font-medium text-sm mt-1">
-27 |           Welcome to Solo Risk Admin. Connect your data to get started.
-28 |         </p>
-29 |       </motion.div>
+ 1 | import { createServiceClient } from '@/lib/supabase/service'
+ 2 | import { createClient } from '@/lib/supabase/server'
+ 3 | import { redirect } from 'next/navigation'
+ 4 | import AdminOverviewClient from './admin-overview-client'
+ 5 | 
+ 6 | export default async function OverviewPage() {
+ 7 |   const supabase = await createClient()
+ 8 |   const { data: { user } } = await supabase.auth.getUser()
+ 9 |   if (!user) redirect('/login')
+10 | 
+11 |   const service = createServiceClient()
+12 | 
+13 |   const [
+14 |     { count: totalOrders },
+15 |     { count: totalProducts },
+16 |     { count: totalUsers },
+17 |     { data: revenueData },
+18 |     { data: recentOrders },
+19 |   ] = await Promise.all([
+20 |     service.from('orders').select('*', { count: 'exact', head: true }).eq('status', 'completed'),
+21 |     service.from('products').select('*', { count: 'exact', head: true }).eq('status', 'active'),
+22 |     service.from('profiles').select('*', { count: 'exact', head: true }),
+23 |     service.from('orders').select('amount').eq('status', 'completed'),
+24 |     service
+25 |       .from('orders')
+26 |       .select('*, profiles(full_name, email), order_items(product_name, price, quantity)')
+27 |       .order('created_at', { ascending: false })
+28 |       .limit(5),
+29 |   ])
 30 | 
-31 |       {/* Stats Grid */}
-32 |       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8">
-33 |         {STATS.map((stat, idx) => (
-34 |           <motion.div
-35 |             key={stat.label}
-36 |             initial={{ opacity: 0, y: 20 }}
-37 |             animate={{ opacity: 1, y: 0 }}
-38 |             transition={{ delay: idx * 0.07 }}
-39 |             className="bg-card border border-border/60 rounded-2xl p-5"
-40 |           >
-41 |             <div className="flex items-start justify-between mb-4">
-42 |               <div className={`size-10 rounded-xl ${stat.bg} flex items-center justify-center`}>
-43 |                 <stat.icon className={`size-5 ${stat.color}`} />
-44 |               </div>
-45 |             </div>
-46 |             <div className="text-2xl font-black tracking-tight mb-1">{stat.value}</div>
-47 |             <div className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{stat.label}</div>
-48 |           </motion.div>
-49 |         ))}
-50 |       </div>
-51 | 
-52 |       {/* Empty Orders */}
-53 |       <motion.div
-54 |         initial={{ opacity: 0, y: 20 }}
-55 |         animate={{ opacity: 1, y: 0 }}
-56 |         transition={{ delay: 0.35 }}
-57 |         className="bg-card border border-border/60 rounded-2xl overflow-hidden"
-58 |       >
-59 |         <div className="flex items-center justify-between px-6 py-4 border-b border-border/40">
-60 |           <h2 className="text-sm font-black uppercase tracking-widest">Recent Orders</h2>
-61 |           <button className="flex items-center gap-1 text-xs font-bold text-primary hover:underline">
-62 |             View All <ArrowUpRight className="size-3" />
-63 |           </button>
-64 |         </div>
-65 |         <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-66 |           <div className="size-14 rounded-2xl bg-secondary/40 flex items-center justify-center mb-4">
-67 |             <ShoppingCart className="size-6 text-muted-foreground" />
-68 |           </div>
-69 |           <p className="text-sm font-bold text-muted-foreground">No orders yet</p>
-70 |           <p className="text-xs text-muted-foreground/60 mt-1">Orders will appear here once customers start purchasing.</p>
-71 |         </div>
-72 |       </motion.div>
-73 |     </div>
-74 |   );
-75 | }
-76 |
+31 |   const totalRevenue = revenueData?.reduce((sum, o) => sum + Number(o.amount), 0) ?? 0
+32 | 
+33 |   return (
+34 |     <AdminOverviewClient
+35 |       stats={{
+36 |         totalRevenue,
+37 |         totalOrders: totalOrders ?? 0,
+38 |         totalProducts: totalProducts ?? 0,
+39 |         totalUsers: totalUsers ?? 0,
+40 |       }}
+41 |       recentOrders={recentOrders ?? []}
+42 |     />
+43 |   )
+44 | }
+45 |
 ```
 
 ### File: `apps/web/app/ai-content/page.tsx`
@@ -1056,199 +1251,713 @@ solorisk/
 128 |
 ```
 
-### File: `apps/web/app/auth/callback/route.ts`
+### File: `apps/web/app/api/cover/route.ts`
 
-> 31 lines | 1.2 KB
+> 22 lines | 0.6 KB
 
 ```typescript
  1 | import { NextResponse } from 'next/server'
- 2 | // The client you created in Step 1
- 3 | import { createClient } from '@/lib/supabase/server'
+ 2 | import { getDownloadUrl } from '@/lib/r2'
+ 3 | 
+ 4 | export async function GET(request: Request) {
+ 5 |   const { searchParams } = new URL(request.url)
+ 6 |   const key = searchParams.get('key')
+ 7 | 
+ 8 |   if (!key || !key.startsWith('covers/')) {
+ 9 |     return NextResponse.json({ error: 'Invalid key' }, { status: 400 })
+10 |   }
+11 | 
+12 |   try {
+13 |     const url = await getDownloadUrl(key, 3600)
+14 |     // Redirect to the signed URL with long cache
+15 |     return NextResponse.redirect(url, {
+16 |       headers: { 'Cache-Control': 'public, max-age=3600' },
+17 |     })
+18 |   } catch {
+19 |     return NextResponse.json({ error: 'Cover not found' }, { status: 404 })
+20 |   }
+21 | }
+22 |
+```
+
+### File: `apps/web/app/api/create-order/route.ts`
+
+> 146 lines | 4.1 KB
+
+```typescript
+  1 | import { NextResponse } from 'next/server'
+  2 | import Razorpay from 'razorpay'
+  3 | import { createClient } from '@/lib/supabase/server'
+  4 | import { createServiceClient } from '@/lib/supabase/service'
+  5 | import { orderLimiter } from '@/lib/rate-limit'
+  6 | import { createHash } from 'crypto'
+  7 | 
+  8 | const razorpay = new Razorpay({
+  9 |   key_id: process.env.RAZORPAY_KEY_ID!,
+ 10 |   key_secret: process.env.RAZORPAY_KEY_SECRET!,
+ 11 | })
+ 12 | 
+ 13 | export async function POST(request: Request) {
+ 14 |   const supabase = await createClient()
+ 15 |   const { data: { user } } = await supabase.auth.getUser()
+ 16 | 
+ 17 |   if (!user) {
+ 18 |     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+ 19 |   }
+ 20 | 
+ 21 |   // Rate limit per user
+ 22 |   const { success } = await orderLimiter.limit(user.id)
+ 23 |   if (!success) {
+ 24 |     return NextResponse.json({ error: 'Too many order attempts. Please wait.' }, { status: 429 })
+ 25 |   }
+ 26 | 
+ 27 |   const body = await request.json()
+ 28 |   const items: { productId: string; quantity: number }[] = body.items
+ 29 | 
+ 30 |   if (!Array.isArray(items) || items.length === 0) {
+ 31 |     return NextResponse.json({ error: 'Cart is empty' }, { status: 400 })
+ 32 |   }
+ 33 | 
+ 34 |   const service = createServiceClient()
+ 35 | 
+ 36 |   // Fetch product prices from DB — NEVER trust client prices
+ 37 |   const productIds = items.map((i) => i.productId)
+ 38 |   const { data: products, error: productError } = await service
+ 39 |     .from('products')
+ 40 |     .select('id, price, title, status')
+ 41 |     .in('id', productIds)
+ 42 | 
+ 43 |   if (productError || !products?.length) {
+ 44 |     return NextResponse.json({ error: 'Products not found' }, { status: 404 })
+ 45 |   }
+ 46 | 
+ 47 |   const unavailable = products.filter((p) => p.status !== 'active')
+ 48 |   if (unavailable.length > 0) {
+ 49 |     return NextResponse.json(
+ 50 |       { error: `Some products are unavailable: ${unavailable.map((p) => p.title).join(', ')}` },
+ 51 |       { status: 400 }
+ 52 |     )
+ 53 |   }
+ 54 | 
+ 55 |   const priceMap = new Map(products.map((p) => [p.id, Number(p.price)]))
+ 56 |   let subtotal = 0
+ 57 |   const orderItemsData: {
+ 58 |     product_id: string
+ 59 |     product_name: string
+ 60 |     price: number
+ 61 |     quantity: number
+ 62 |   }[] = []
+ 63 | 
+ 64 |   for (const item of items) {
+ 65 |     const price = priceMap.get(item.productId)
+ 66 |     if (!price) continue
+ 67 |     const qty = Math.max(1, item.quantity ?? 1)
+ 68 |     subtotal += price * qty
+ 69 |     const product = products.find((p) => p.id === item.productId)
+ 70 |     if (product) {
+ 71 |       orderItemsData.push({
+ 72 |         product_id: product.id,
+ 73 |         product_name: product.title,
+ 74 |         price,
+ 75 |         quantity: qty,
+ 76 |       })
+ 77 |     }
+ 78 |   }
+ 79 | 
+ 80 |   const PLATFORM_FEE = 5
+ 81 |   const total = subtotal + PLATFORM_FEE
+ 82 |   const amountPaise = Math.round(total * 100)
+ 83 | 
+ 84 |   // Idempotency key based on user + cart contents
+ 85 |   const cartHash = createHash('sha256')
+ 86 |     .update(JSON.stringify(items.sort((a, b) => a.productId.localeCompare(b.productId))))
+ 87 |     .digest('hex')
+ 88 |     .slice(0, 16)
+ 89 |   const idempotencyKey = `${user.id}:${cartHash}`
+ 90 | 
+ 91 |   // Check for existing pending order with same key
+ 92 |   const { data: existingOrder } = await service
+ 93 |     .from('orders')
+ 94 |     .select('*')
+ 95 |     .eq('idempotency_key', idempotencyKey)
+ 96 |     .eq('status', 'pending')
+ 97 |     .maybeSingle()
+ 98 | 
+ 99 |   if (existingOrder) {
+100 |     return NextResponse.json({
+101 |       orderId: existingOrder.id,
+102 |       razorpayOrderId: existingOrder.razorpay_order_id,
+103 |       amount: amountPaise,
+104 |       currency: 'INR',
+105 |       keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+106 |     })
+107 |   }
+108 | 
+109 |   // Create Razorpay order
+110 |   const razorpayOrder = await razorpay.orders.create({
+111 |     amount: amountPaise,
+112 |     currency: 'INR',
+113 |     receipt: idempotencyKey.slice(0, 40),
+114 |   })
+115 | 
+116 |   // Create order in DB
+117 |   const { data: order, error: orderError } = await service
+118 |     .from('orders')
+119 |     .insert({
+120 |       user_id: user.id,
+121 |       amount: total,
+122 |       status: 'pending',
+123 |       razorpay_order_id: razorpayOrder.id,
+124 |       idempotency_key: idempotencyKey,
+125 |     })
+126 |     .select()
+127 |     .single()
+128 | 
+129 |   if (orderError || !order) {
+130 |     return NextResponse.json({ error: 'Failed to create order' }, { status: 500 })
+131 |   }
+132 | 
+133 |   // Insert order items
+134 |   await service.from('order_items').insert(
+135 |     orderItemsData.map((item) => ({ ...item, order_id: order.id }))
+136 |   )
+137 | 
+138 |   return NextResponse.json({
+139 |     orderId: order.id,
+140 |     razorpayOrderId: razorpayOrder.id,
+141 |     amount: amountPaise,
+142 |     currency: 'INR',
+143 |     keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+144 |   })
+145 | }
+146 |
+```
+
+### File: `apps/web/app/api/cron/cleanup-orders/route.ts`
+
+> 28 lines | 0.9 KB
+
+```typescript
+ 1 | import { NextResponse } from 'next/server'
+ 2 | import { createServiceClient } from '@/lib/supabase/service'
+ 3 | 
+ 4 | export async function GET(request: Request) {
+ 5 |   const authHeader = request.headers.get('authorization')
+ 6 |   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+ 7 |     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+ 8 |   }
+ 9 | 
+10 |   const service = createServiceClient()
+11 | 
+12 |   // Mark orders pending for more than 30 minutes as failed
+13 |   const cutoff = new Date(Date.now() - 30 * 60 * 1000).toISOString()
+14 |   const { error, count } = await service
+15 |     .from('orders')
+16 |     .update({ status: 'failed' })
+17 |     .eq('status', 'pending')
+18 |     .lt('created_at', cutoff)
+19 | 
+20 |   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+21 | 
+22 |   return NextResponse.json({
+23 |     success: true,
+24 |     expiredOrders: count ?? 0,
+25 |     timestamp: new Date().toISOString(),
+26 |   })
+27 | }
+28 |
+```
+
+### File: `apps/web/app/api/download/route.ts`
+
+> 62 lines | 1.8 KB
+
+```typescript
+ 1 | import { NextResponse } from 'next/server'
+ 2 | import { createClient } from '@/lib/supabase/server'
+ 3 | import { createServiceClient } from '@/lib/supabase/service'
+ 4 | import { getDownloadUrl } from '@/lib/r2'
+ 5 | import { downloadLimiter } from '@/lib/rate-limit'
+ 6 | 
+ 7 | export async function GET(request: Request) {
+ 8 |   const supabase = await createClient()
+ 9 |   const { data: { user } } = await supabase.auth.getUser()
+10 | 
+11 |   if (!user) {
+12 |     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+13 |   }
+14 | 
+15 |   const { searchParams } = new URL(request.url)
+16 |   const productId = searchParams.get('productId')
+17 | 
+18 |   if (!productId) {
+19 |     return NextResponse.json({ error: 'Missing productId' }, { status: 400 })
+20 |   }
+21 | 
+22 |   // Rate limit
+23 |   const { success } = await downloadLimiter.limit(user.id)
+24 |   if (!success) {
+25 |     return NextResponse.json(
+26 |       { error: 'Download rate limit exceeded. Try again later.' },
+27 |       { status: 429 }
+28 |     )
+29 |   }
+30 | 
+31 |   const service = createServiceClient()
+32 | 
+33 |   // Atomically claim the download using the DB function
+34 |   const { data, error } = await service.rpc('claim_download', {
+35 |     p_user_id: user.id,
+36 |     p_product_id: productId,
+37 |   })
+38 | 
+39 |   if (error) {
+40 |     if (error.message.includes('not_purchased')) {
+41 |       return NextResponse.json({ error: 'You have not purchased this product.' }, { status: 403 })
+42 |     }
+43 |     if (error.message.includes('limit_exceeded')) {
+44 |       return NextResponse.json(
+45 |         { error: 'Download limit reached for this product.' },
+46 |         { status: 403 }
+47 |       )
+48 |     }
+49 |     return NextResponse.json({ error: 'Download failed.' }, { status: 500 })
+50 |   }
+51 | 
+52 |   const r2Key = data?.[0]?.r2_key
+53 |   if (!r2Key) {
+54 |     return NextResponse.json({ error: 'File not found.' }, { status: 404 })
+55 |   }
+56 | 
+57 |   const downloadUrl = await getDownloadUrl(r2Key, 60)
+58 | 
+59 |   // Redirect directly to the signed R2 URL
+60 |   return NextResponse.redirect(downloadUrl)
+61 | }
+62 |
+```
+
+### File: `apps/web/app/api/health/route.ts`
+
+> 26 lines | 0.6 KB
+
+```typescript
+ 1 | import { NextResponse } from 'next/server'
+ 2 | import { createServiceClient } from '@/lib/supabase/service'
+ 3 | 
+ 4 | export async function GET() {
+ 5 |   const checks: Record<string, 'ok' | 'error'> = {}
+ 6 | 
+ 7 |   try {
+ 8 |     const service = createServiceClient()
+ 9 |     await service.from('profiles').select('id').limit(1)
+10 |     checks.database = 'ok'
+11 |   } catch {
+12 |     checks.database = 'error'
+13 |   }
+14 | 
+15 |   const allOk = Object.values(checks).every((v) => v === 'ok')
+16 | 
+17 |   return NextResponse.json(
+18 |     {
+19 |       status: allOk ? 'ok' : 'degraded',
+20 |       checks,
+21 |       timestamp: new Date().toISOString(),
+22 |     },
+23 |     { status: allOk ? 200 : 503 }
+24 |   )
+25 | }
+26 |
+```
+
+### File: `apps/web/app/api/products/route.ts`
+
+> 121 lines | 3.3 KB
+
+```typescript
+  1 | import { requireAdmin } from '@/lib/supabase/admin-guard'
+  2 | import { createServiceClient } from '@/lib/supabase/service'
+  3 | import { NextResponse } from 'next/server'
+  4 | 
+  5 | export async function GET() {
+  6 |   const { errorResponse } = await requireAdmin()
+  7 |   if (errorResponse) return errorResponse
+  8 | 
+  9 |   const service = createServiceClient()
+ 10 |   const { data, error } = await service
+ 11 |     .from('products')
+ 12 |     .select('*')
+ 13 |     .order('created_at', { ascending: false })
+ 14 | 
+ 15 |   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+ 16 |   return NextResponse.json(data)
+ 17 | }
+ 18 | 
+ 19 | export async function POST(request: Request) {
+ 20 |   const { userId, errorResponse } = await requireAdmin()
+ 21 |   if (errorResponse) return errorResponse
+ 22 | 
+ 23 |   const body = await request.json()
+ 24 |   const {
+ 25 |     title, description, price, category, subcategory,
+ 26 |     tags, features, r2_key, cover_r2_key, is_new,
+ 27 |     is_sale, discount, status,
+ 28 |   } = body
+ 29 | 
+ 30 |   if (!title || !description || !price || !category || !r2_key) {
+ 31 |     return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
+ 32 |   }
+ 33 | 
+ 34 |   const service = createServiceClient()
+ 35 |   const { data, error } = await service
+ 36 |     .from('products')
+ 37 |     .insert({
+ 38 |       title, description, price, category,
+ 39 |       subcategory: subcategory || null,
+ 40 |       tags: tags ?? [],
+ 41 |       features: features ?? [],
+ 42 |       r2_key,
+ 43 |       cover_r2_key: cover_r2_key || null,
+ 44 |       is_new: is_new ?? false,
+ 45 |       is_sale: is_sale ?? false,
+ 46 |       discount: discount ?? 0,
+ 47 |       status: status ?? 'active',
+ 48 |     })
+ 49 |     .select()
+ 50 |     .single()
+ 51 | 
+ 52 |   if (error) return NextResponse.json({ error }, { status: 500 })
+ 53 | 
+ 54 |   await service.rpc('insert_audit_log', {
+ 55 |     p_actor_id: userId,
+ 56 |     p_action: 'product_created',
+ 57 |     p_target_type: 'product',
+ 58 |     p_target_id: data.id,
+ 59 |     p_metadata: { title },
+ 60 |   })
+ 61 | 
+ 62 |   return NextResponse.json(data, { status: 201 })
+ 63 | }
+ 64 | 
+ 65 | export async function PATCH(request: Request) {
+ 66 |   const { userId, errorResponse } = await requireAdmin()
+ 67 |   if (errorResponse) return errorResponse
+ 68 | 
+ 69 |   const body = await request.json()
+ 70 |   const { id, ...updates } = body
+ 71 | 
+ 72 |   if (!id) return NextResponse.json({ error: 'Missing product id' }, { status: 400 })
+ 73 | 
+ 74 |   const service = createServiceClient()
+ 75 |   const { data, error } = await service
+ 76 |     .from('products')
+ 77 |     .update(updates)
+ 78 |     .eq('id', id)
+ 79 |     .select()
+ 80 |     .single()
+ 81 | 
+ 82 |   if (error) return NextResponse.json({ error }, { status: 500 })
+ 83 | 
+ 84 |   await service.rpc('insert_audit_log', {
+ 85 |     p_actor_id: userId,
+ 86 |     p_action: 'product_updated',
+ 87 |     p_target_type: 'product',
+ 88 |     p_target_id: id,
+ 89 |     p_metadata: updates,
+ 90 |   })
+ 91 | 
+ 92 |   return NextResponse.json(data)
+ 93 | }
+ 94 | 
+ 95 | export async function DELETE(request: Request) {
+ 96 |   const { userId, errorResponse } = await requireAdmin()
+ 97 |   if (errorResponse) return errorResponse
+ 98 | 
+ 99 |   const { searchParams } = new URL(request.url)
+100 |   const id = searchParams.get('id')
+101 |   if (!id) return NextResponse.json({ error: 'Missing product id' }, { status: 400 })
+102 | 
+103 |   const service = createServiceClient()
+104 |   // Soft delete — set status to inactive
+105 |   const { error } = await service
+106 |     .from('products')
+107 |     .update({ status: 'inactive' })
+108 |     .eq('id', id)
+109 | 
+110 |   if (error) return NextResponse.json({ error }, { status: 500 })
+111 | 
+112 |   await service.rpc('insert_audit_log', {
+113 |     p_actor_id: userId,
+114 |     p_action: 'product_deactivated',
+115 |     p_target_type: 'product',
+116 |     p_target_id: id,
+117 |   })
+118 | 
+119 |   return NextResponse.json({ success: true })
+120 | }
+121 |
+```
+
+### File: `apps/web/app/api/upload/route.ts`
+
+> 49 lines | 1.5 KB
+
+```typescript
+ 1 | import { requireAdmin } from '@/lib/supabase/admin-guard'
+ 2 | import { validateUpload, getUploadUrl } from '@/lib/r2'
+ 3 | import { uploadLimiter } from '@/lib/rate-limit'
+ 4 | import { createServiceClient } from '@/lib/supabase/service'
+ 5 | import { NextResponse } from 'next/server'
+ 6 | import { randomUUID } from 'crypto'
+ 7 | 
+ 8 | export async function POST(request: Request) {
+ 9 |   const { userId, errorResponse } = await requireAdmin()
+10 |   if (errorResponse) return errorResponse
+11 | 
+12 |   // Rate limit
+13 |   const { success } = await uploadLimiter.limit(userId!)
+14 |   if (!success) {
+15 |     return NextResponse.json({ error: 'Upload rate limit exceeded' }, { status: 429 })
+16 |   }
+17 | 
+18 |   const body = await request.json()
+19 |   const { contentType, size, uploadType } = body as {
+20 |     contentType: string
+21 |     size: number
+22 |     uploadType: 'template' | 'cover'
+23 |   }
+24 | 
+25 |   if (!['template', 'cover'].includes(uploadType)) {
+26 |     return NextResponse.json({ error: 'Invalid uploadType' }, { status: 400 })
+27 |   }
+28 | 
+29 |   const validation = validateUpload(uploadType, contentType, size)
+30 |   if (!validation.valid) {
+31 |     return NextResponse.json({ error: validation.error }, { status: 400 })
+32 |   }
+33 | 
+34 |   const ext = uploadType === 'cover' ? contentType.split('/')[1] : 'zip'
+35 |   const key = `${uploadType}s/${randomUUID()}.${ext}`
+36 |   const uploadUrl = await getUploadUrl(key, contentType)
+37 | 
+38 |   // Log the upload action
+39 |   const service = createServiceClient()
+40 |   await service.rpc('insert_audit_log', {
+41 |     p_actor_id: userId,
+42 |     p_action: 'upload_initiated',
+43 |     p_target_type: uploadType,
+44 |     p_target_id: key,
+45 |   })
+46 | 
+47 |   return NextResponse.json({ uploadUrl, key })
+48 | }
+49 |
+```
+
+### File: `apps/web/app/api/verify-payment/route.ts`
+
+> 83 lines | 2.5 KB
+
+```typescript
+ 1 | import { NextResponse } from 'next/server'
+ 2 | import { createClient } from '@/lib/supabase/server'
+ 3 | import { createServiceClient } from '@/lib/supabase/service'
+ 4 | import { createHmac } from 'crypto'
+ 5 | 
+ 6 | export async function POST(request: Request) {
+ 7 |   const supabase = await createClient()
+ 8 |   const { data: { user } } = await supabase.auth.getUser()
+ 9 | 
+10 |   if (!user) {
+11 |     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+12 |   }
+13 | 
+14 |   const body = await request.json()
+15 |   const { orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature } = body
+16 | 
+17 |   const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+18 |   if (!orderId || !uuidRegex.test(orderId)) {
+19 |     return NextResponse.json({ error: 'Invalid order ID format' }, { status: 400 })
+20 |   }
+21 | 
+22 |   // Verify Razorpay signature
+23 |   const expectedSignature = createHmac('sha256', process.env.RAZORPAY_KEY_SECRET!)
+24 |     .update(`${razorpayOrderId}|${razorpayPaymentId}`)
+25 |     .digest('hex')
+26 | 
+27 |   if (expectedSignature !== razorpaySignature) {
+28 |     return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400 })
+29 |   }
+30 | 
+31 |   const service = createServiceClient()
+32 | 
+33 |   // Verify the order belongs to this user
+34 |   const { data: order } = await service
+35 |     .from('orders')
+36 |     .select('*')
+37 |     .eq('id', orderId)
+38 |     .eq('user_id', user.id)
+39 |     .single()
+40 | 
+41 |   if (!order) {
+42 |     return NextResponse.json({ error: 'Order not found' }, { status: 404 })
+43 |   }
+44 | 
+45 |   if (order.status === 'completed') {
+46 |     return NextResponse.json({ success: true, alreadyCompleted: true })
+47 |   }
+48 | 
+49 |   // Update order to completed — trigger will create user_purchases
+50 |   const { error } = await service
+51 |     .from('orders')
+52 |     .update({
+53 |       status: 'completed',
+54 |       razorpay_payment_id: razorpayPaymentId,
+55 |     })
+56 |     .eq('id', orderId)
+57 | 
+58 |   if (error) {
+59 |     return NextResponse.json({ error: 'Failed to update order' }, { status: 500 })
+60 |   }
+61 | 
+62 |   // Fetch order items to send confirmation email
+63 |   const { data: orderItems } = await service
+64 |     .from('order_items')
+65 |     .select('product_name, price, quantity')
+66 |     .eq('order_id', orderId)
+67 | 
+68 |   // Send confirmation email (non-blocking)
+69 |   const { sendPurchaseConfirmation } = await import('@/lib/email')
+70 |   sendPurchaseConfirmation({
+71 |     to: user.email!,
+72 |     orderId,
+73 |     items: (orderItems ?? []).map((item: any) => ({
+74 |       product_name: item.product_name,
+75 |       price: Number(item.price),
+76 |       quantity: Number(item.quantity),
+77 |     })),
+78 |     total: Number(order.amount),
+79 |   }).catch((err) => console.error('Email send error:', err))
+80 | 
+81 |   return NextResponse.json({ success: true })
+82 | }
+83 |
+```
+
+### File: `apps/web/app/api/webhooks/razorpay/route.ts`
+
+> 56 lines | 1.6 KB
+
+```typescript
+ 1 | import { NextResponse } from 'next/server'
+ 2 | import { createServiceClient } from '@/lib/supabase/service'
+ 3 | import { createHmac } from 'crypto'
+ 4 | 
+ 5 | export async function POST(request: Request) {
+ 6 |   // Read raw body as text BEFORE parsing — signature verification requires raw body
+ 7 |   const rawBody = await request.text()
+ 8 |   const signature = request.headers.get('x-razorpay-signature') ?? ''
+ 9 | 
+10 |   const expectedSignature = createHmac('sha256', process.env.RAZORPAY_WEBHOOK_SECRET!)
+11 |     .update(rawBody)
+12 |     .digest('hex')
+13 | 
+14 |   if (expectedSignature !== signature) {
+15 |     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 })
+16 |   }
+17 | 
+18 |   const event = JSON.parse(rawBody)
+19 |   const service = createServiceClient()
+20 | 
+21 |   if (event.event === 'payment.captured') {
+22 |     const paymentEntity = event.payload.payment.entity
+23 |     const razorpayOrderId = paymentEntity.order_id
+24 |     const razorpayPaymentId = paymentEntity.id
+25 | 
+26 |     const { data: order } = await service
+27 |       .from('orders')
+28 |       .select('id, status')
+29 |       .eq('razorpay_order_id', razorpayOrderId)
+30 |       .maybeSingle()
+31 | 
+32 |     if (order && order.status !== 'completed') {
+33 |       await service
+34 |         .from('orders')
+35 |         .update({
+36 |           status: 'completed',
+37 |           razorpay_payment_id: razorpayPaymentId,
+38 |         })
+39 |         .eq('id', order.id)
+40 |     }
+41 |   }
+42 | 
+43 |   if (event.event === 'payment.failed') {
+44 |     const paymentEntity = event.payload.payment.entity
+45 |     const razorpayOrderId = paymentEntity.order_id
+46 | 
+47 |     await service
+48 |       .from('orders')
+49 |       .update({ status: 'failed' })
+50 |       .eq('razorpay_order_id', razorpayOrderId)
+51 |       .eq('status', 'pending')
+52 |   }
+53 | 
+54 |   return NextResponse.json({ received: true })
+55 | }
+56 |
+```
+
+### File: `apps/web/app/auth/callback/route.ts`
+
+> 41 lines | 1.4 KB
+
+```typescript
+ 1 | import { NextResponse } from 'next/server'
+ 2 | import { createClient } from '@/lib/supabase/server'
+ 3 | import { createServiceClient } from '@/lib/supabase/service'
  4 | 
  5 | export async function GET(request: Request) {
  6 |   const { searchParams, origin } = new URL(request.url)
  7 |   const code = searchParams.get('code')
- 8 |   // if "next" is in search params, use it as the redirection URL
- 9 |   const next = searchParams.get('next') ?? '/'
-10 | 
-11 |   if (code) {
-12 |     const supabase = await createClient()
-13 |     const { error } = await supabase.auth.exchangeCodeForSession(code)
-14 |     if (!error) {
-15 |       const forwardedHost = request.headers.get('x-forwarded-host') // confirmation_url is processed server-side
-16 |       const isLocalEnv = process.env.NODE_ENV === 'development'
-17 |       if (isLocalEnv) {
-18 |         // we can be sure that origin is http://localhost:3000
-19 |         return NextResponse.redirect(`${origin}${next}`)
-20 |       } else if (forwardedHost) {
-21 |         return NextResponse.redirect(`https://${forwardedHost}${next}`)
-22 |       } else {
-23 |         return NextResponse.redirect(`${origin}${next}`)
-24 |       }
-25 |     }
-26 |   }
-27 | 
-28 |   // return the user to an error page with instructions
-29 |   return NextResponse.redirect(`${origin}/login?error=Could not authenticate user`)
-30 | }
-31 |
-```
-
-### File: `apps/web/app/auth/reset-password/page.tsx`
-
-> 145 lines | 6.0 KB
-
-```tsx
-  1 | "use client";
-  2 | 
-  3 | import React, { useState } from "react";
-  4 | import { motion } from "framer-motion";
-  5 | import { FiLock, FiArrowRight } from "react-icons/fi";
-  6 | import { Button } from "@/components/ui/button";
-  7 | import { Input } from "@/components/ui/input";
-  8 | import { Label } from "@/components/ui/label";
-  9 | import { useForm } from "react-hook-form";
- 10 | import { zodResolver } from "@hookform/resolvers/zod";
- 11 | import * as z from "zod";
- 12 | import { cn } from "@/lib/utils";
- 13 | import { createClient } from "@/lib/supabase/client";
- 14 | import { useRouter } from "next/navigation";
- 15 | import Link from "next/link";
- 16 | 
- 17 | const resetSchema = z.object({
- 18 |   password: z.string().min(8, "Password must be at least 8 characters"),
- 19 |   confirmPassword: z.string(),
- 20 | }).refine((data) => data.password === data.confirmPassword, {
- 21 |   message: "Passwords don't match",
- 22 |   path: ["confirmPassword"],
- 23 | });
- 24 | 
- 25 | type ResetFormValues = z.infer<typeof resetSchema>;
- 26 | 
- 27 | export default function ResetPasswordPage() {
- 28 |   const [isLoading, setIsLoading] = useState(false);
- 29 |   const [error, setError] = useState<string | null>(null);
- 30 |   const [message, setMessage] = useState<string | null>(null);
- 31 |   const router = useRouter();
- 32 |   const supabase = createClient();
- 33 | 
- 34 |   const form = useForm<ResetFormValues>({
- 35 |     resolver: zodResolver(resetSchema),
- 36 |   });
- 37 | 
- 38 |   const onSubmit = async (data: ResetFormValues) => {
- 39 |     setIsLoading(true);
- 40 |     setError(null);
- 41 |     setMessage(null);
- 42 |     try {
- 43 |       const { error } = await supabase.auth.updateUser({
- 44 |         password: data.password,
- 45 |       });
- 46 | 
- 47 |       if (error) throw error;
- 48 | 
- 49 |       setMessage("Password has been reset successfully. Redirecting to login...");
- 50 |       setTimeout(() => {
- 51 |         router.push("/login");
- 52 |       }, 2000);
- 53 |     } catch (err: any) {
- 54 |       setError(err.message || "An error occurred");
- 55 |     } finally {
- 56 |       setIsLoading(false);
- 57 |     }
- 58 |   };
- 59 | 
- 60 |   return (
- 61 |     <main className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden pt-20">
- 62 |       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
- 63 |       
- 64 |       <motion.div
- 65 |         initial={{ opacity: 0, scale: 0.95 }}
- 66 |         animate={{ opacity: 1, scale: 1 }}
- 67 |         className="w-full max-w-lg"
- 68 |       >
- 69 |         <div className="bg-background border border-border/40 rounded-[2.5rem] shadow-2xl p-8 md:p-12">
- 70 |           <div className="text-center mb-10">
- 71 |             <Link href="/" className="inline-block text-2xl font-black tracking-tighter mb-4">SOLO RISK</Link>
- 72 |             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Reset Password</h1>
- 73 |             <p className="text-muted-foreground font-medium">Enter your new password below.</p>
- 74 |           </div>
- 75 | 
- 76 |           {error && (
- 77 |             <div className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-widest text-center">
- 78 |               {error}
- 79 |             </div>
- 80 |           )}
- 81 | 
- 82 |           {message && (
- 83 |             <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 text-[10px] font-black uppercase tracking-widest text-center">
- 84 |               {message}
- 85 |             </div>
- 86 |           )}
- 87 | 
- 88 |           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
- 89 |             <div className="space-y-1.5">
- 90 |               <Label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">New Password</Label>
- 91 |               <div className="relative">
- 92 |                 <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
- 93 |                 <Input 
- 94 |                   type="password" 
- 95 |                   placeholder="••••••••" 
- 96 |                   className={cn(
- 97 |                     "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm focus:ring-2 focus:ring-primary/20",
- 98 |                     form.formState.errors.password && "border-destructive/50 bg-destructive/5"
- 99 |                   )}
-100 |                   {...form.register("password")}
-101 |                 />
-102 |               </div>
-103 |               {form.formState.errors.password && (
-104 |                 <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-105 |                   {form.formState.errors.password.message}
-106 |                 </p>
-107 |               )}
-108 |             </div>
-109 | 
-110 |             <div className="space-y-1.5">
-111 |               <Label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Confirm Password</Label>
-112 |               <div className="relative">
-113 |                 <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-114 |                 <Input 
-115 |                   type="password" 
-116 |                   placeholder="••••••••" 
-117 |                   className={cn(
-118 |                     "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm focus:ring-2 focus:ring-primary/20",
-119 |                     form.formState.errors.confirmPassword && "border-destructive/50 bg-destructive/5"
-120 |                   )}
-121 |                   {...form.register("confirmPassword")}
-122 |                 />
-123 |               </div>
-124 |               {form.formState.errors.confirmPassword && (
-125 |                 <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-126 |                   {form.formState.errors.confirmPassword.message}
-127 |                 </p>
-128 |               )}
-129 |             </div>
-130 | 
-131 |             <Button 
-132 |               type="submit" 
-133 |               className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-134 |               disabled={isLoading}
-135 |             >
-136 |               {isLoading ? "Updating..." : "Reset Password"}
-137 |               {!isLoading && <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />}
-138 |             </Button>
-139 |           </form>
-140 |         </div>
-141 |       </motion.div>
-142 |     </main>
-143 |   );
-144 | }
-145 |
+ 8 |   const next = searchParams.get('next') ?? '/profile'
+ 9 | 
+10 |   if (code) {
+11 |     const supabase = await createClient()
+12 |     const { data, error } = await supabase.auth.exchangeCodeForSession(code)
+13 | 
+14 |     if (!error && data.user) {
+15 |       // Use service client to bypass RLS for role assignment
+16 |       const service = createServiceClient()
+17 |       const adminEmails = (process.env.ADMIN_EMAILS ?? '')
+18 |         .split(',')
+19 |         .map((e) => e.trim())
+20 |         .filter(Boolean)
+21 | 
+22 |       if (adminEmails.includes(data.user.email ?? '')) {
+23 |         await service
+24 |           .from('profiles')
+25 |           .update({ role: 'admin' })
+26 |           .eq('id', data.user.id)
+27 |       }
+28 | 
+29 |       const forwardedHost = request.headers.get('x-forwarded-host')
+30 |       if (process.env.NODE_ENV === 'development') {
+31 |         return NextResponse.redirect(`${origin}${next}`)
+32 |       } else if (forwardedHost) {
+33 |         return NextResponse.redirect(`https://${forwardedHost}${next}`)
+34 |       }
+35 |       return NextResponse.redirect(`${origin}${next}`)
+36 |     }
+37 |   }
+38 | 
+39 |   return NextResponse.redirect(`${origin}/login?error=Could not authenticate user`)
+40 | }
+41 |
 ```
 
 ### File: `apps/web/app/cart/page.tsx`
 
-> 220 lines | 11.1 KB
+> 270 lines | 12.8 KB
 
 ```tsx
   1 | "use client";
@@ -1273,1195 +1982,946 @@ solorisk/
  20 |   const total = subtotal + platformFee;
  21 | 
  22 |   const handleCheckout = async () => {
- 23 |     setIsCheckingOut(true);
- 24 |     // Simulate a brief processing time
- 25 |     await new Promise(resolve => setTimeout(resolve, 1500));
- 26 |     router.push("/order/confirmation");
- 27 |   };
- 28 | 
- 29 |   return (
- 30 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
- 31 |       <div className="container mx-auto max-w-7xl">
- 32 |         <motion.div
- 33 |            initial={{ opacity: 0, y: 10 }}
- 34 |            animate={{ opacity: 1, y: 0 }}
- 35 |            className="flex items-center gap-4 mb-12"
- 36 |         >
- 37 |           <Link href="/product" className="text-muted-foreground hover:text-foreground flex items-center gap-2 font-bold text-xs uppercase tracking-widest transition-colors">
- 38 |             <FiArrowLeft /> Continue Shopping
- 39 |           </Link>
- 40 |         </motion.div>
+ 23 |     setIsCheckingOut(true)
+ 24 |     try {
+ 25 |       const res = await fetch('/api/create-order', {
+ 26 |         method: 'POST',
+ 27 |         headers: { 'Content-Type': 'application/json' },
+ 28 |         body: JSON.stringify({
+ 29 |           items: items.map((i) => ({ productId: i.id, quantity: i.quantity })),
+ 30 |         }),
+ 31 |       })
+ 32 | 
+ 33 |       if (!res.ok) {
+ 34 |         const err = await res.json()
+ 35 |         alert(err.error || 'Failed to create order')
+ 36 |         setIsCheckingOut(false)
+ 37 |         return
+ 38 |       }
+ 39 | 
+ 40 |       const { orderId, razorpayOrderId, amount, currency, keyId } = await res.json()
  41 | 
- 42 |         <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-16 uppercase leading-none">
- 43 |           Your <span className="text-muted-foreground">Cart.</span>
- 44 |         </h1>
- 45 | 
- 46 |         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
- 47 |           {/* Cart Content */}
- 48 |           <div className="lg:col-span-8">
- 49 |             {items.length === 0 ? (
- 50 |               <motion.div 
- 51 |                 initial={{ opacity: 0, y: 20 }}
- 52 |                 animate={{ opacity: 1, y: 0 }}
- 53 |                 className="py-24 md:py-32 text-center bg-secondary/5 border border-border/40 border-dashed rounded-[3rem] px-6"
- 54 |               >
- 55 |                 <div className="relative inline-block mb-10">
- 56 |                   <div className="size-24 rounded-full bg-secondary/20 flex items-center justify-center mx-auto relative z-10 transition-transform group-hover:scale-110">
- 57 |                     <FiShoppingCart className="size-10 text-muted-foreground" />
- 58 |                   </div>
- 59 |                   <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
- 60 |                 </div>
- 61 |                 <h3 className="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase">Your space is <span className="text-muted-foreground">Empty.</span></h3>
- 62 |                 <p className="text-muted-foreground font-medium mb-12 max-w-md mx-auto leading-relaxed">
- 63 |                   Discover premium digital assets to accelerate your next project. Our marketplace is filled with high-quality kits waiting for you.
- 64 |                 </p>
- 65 |                 <Link 
- 66 |                   href="/product" 
- 67 |                   className={cn(
- 68 |                     buttonVariants({ size: "lg" }), 
- 69 |                     "h-16 px-12 rounded-2xl font-black uppercase tracking-tight shadow-xl shadow-primary/20 hover:scale-105 transition-all"
- 70 |                   )}
- 71 |                 >
- 72 |                   Explore Showcase
- 73 |                 </Link>
- 74 |                 
- 75 |                 <div className="mt-16 pt-16 border-t border-border/20 grid grid-cols-1 sm:grid-cols-3 gap-8">
- 76 |                    <div className="flex flex-col items-center">
- 77 |                       <div className="h-1 bg-primary/20 w-12 rounded-full mb-4" />
- 78 |                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Instant Delivery</p>
- 79 |                    </div>
- 80 |                    <div className="flex flex-col items-center">
- 81 |                       <div className="h-1 bg-primary/20 w-12 rounded-full mb-4" />
- 82 |                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Premium Code</p>
- 83 |                    </div>
- 84 |                    <div className="flex flex-col items-center">
- 85 |                       <div className="h-1 bg-primary/20 w-12 rounded-full mb-4" />
- 86 |                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Lifetime Access</p>
- 87 |                    </div>
- 88 |                 </div>
- 89 |               </motion.div>
- 90 |             ) : (
- 91 |               <div className="space-y-8">
- 92 |                 <AnimatePresence mode="popLayout">
- 93 |                   {items.map((item) => (
- 94 |                     <motion.div
- 95 |                       key={`cart-item-${item.id}`}
- 96 |                       layout
- 97 |                       initial={{ opacity: 0, x: -20 }}
- 98 |                       animate={{ opacity: 1, x: 0 }}
- 99 |                       exit={{ opacity: 0, x: 20 }}
-100 |                       className="group p-8 md:p-10 border border-border/40 rounded-[2.5rem] bg-secondary/5 hover:bg-background transition-all hover:shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-8"
-101 |                     >
-102 |                       <div className="flex items-center gap-8">
-103 |                         <div className="size-24 bg-card rounded-3xl flex items-center justify-center text-foreground/5 font-black text-4xl select-none group-hover:text-primary/10 transition-colors">
-104 |                           SR
-105 |                         </div>
-106 |                         <div>
-107 |                           <p className="text-xs font-bold text-primary uppercase tracking-widest mb-1">{item.category}</p>
-108 |                           <h3 className="text-xl md:text-2xl font-black tracking-tighter mb-2">{item.title}</h3>
-109 |                           <p className="text-lg font-bold">${item.price}</p>
-110 |                         </div>
-111 |                       </div>
-112 | 
-113 |                       <div className="flex items-center justify-between md:justify-end gap-10">
-114 |                         <div className="flex items-center gap-2 bg-background border border-border/40 rounded-2xl p-1 shrink-0">
-115 |                           <Button 
-116 |                             variant="ghost" 
-117 |                             size="icon" 
-118 |                             className="size-10 rounded-xl"
-119 |                             onClick={() => updateQuantity(item.id, -1)}
-120 |                           >
-121 |                             <FiMinus />
-122 |                           </Button>
-123 |                           <span className="w-10 text-center font-black text-lg">{item.quantity}</span>
-124 |                           <Button 
-125 |                             variant="ghost" 
-126 |                             size="icon" 
-127 |                             className="size-10 rounded-xl"
-128 |                             onClick={() => updateQuantity(item.id, 1)}
-129 |                           >
-130 |                             <FiPlus />
-131 |                           </Button>
-132 |                         </div>
-133 | 
-134 |                         <div className="flex items-center gap-6">
-135 |                            <div className="text-right hidden sm:block">
-136 |                               <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Subtotal</p>
-137 |                               <p className="text-xl font-black">${item.price * item.quantity}</p>
-138 |                            </div>
-139 |                            <Button 
-140 |                             variant="ghost" 
-141 |                             size="icon" 
-142 |                             className="size-12 rounded-2xl text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-143 |                             onClick={() => removeItem(item.id)}
-144 |                           >
-145 |                             <FiTrash2 className="size-5" />
-146 |                           </Button>
-147 |                         </div>
-148 |                       </div>
-149 |                     </motion.div>
-150 |                   ))}
-151 |                 </AnimatePresence>
-152 |               </div>
-153 |             )}
-154 |           </div>
-155 | 
-156 |           {/* Summary Sidebar */}
-157 |           <div className="lg:col-span-4 lg:sticky lg:top-32 h-fit">
-158 |             <div className="bg-foreground text-background rounded-[3rem] p-10 md:p-12 border border-foreground">
-159 |               <h2 className="text-3xl font-black mb-10 tracking-tighter uppercase">Summary</h2>
-160 |               
-161 |               <div className="space-y-6">
-162 |                 <div className="flex justify-between font-bold text-lg">
-163 |                   <span className="text-background/50">Subtotal</span>
-164 |                   <span>${subtotal}</span>
-165 |                 </div>
-166 |                 <div className="flex justify-between font-bold text-lg">
-167 |                   <span className="text-background/50">Platform Fee</span>
-168 |                   <span>${platformFee}</span>
-169 |                 </div>
-170 |                 <Separator className="bg-background/20 my-8" />
-171 |                 <div className="flex justify-between items-end">
-172 |                   <div>
-173 |                     <p className="text-xs font-bold uppercase tracking-widest text-background/50 mb-1">Total</p>
-174 |                     <p className="text-5xl font-black tracking-tighter">${total}</p>
-175 |                   </div>
-176 |                   <span className="text-xs font-bold uppercase tracking-widest text-background/50 mb-2">USD</span>
-177 |                 </div>
-178 | 
-179 |                 <div className="pt-10 space-y-4">
-180 |                   <Button 
-181 |                     onClick={handleCheckout}
-182 |                     disabled={isCheckingOut || items.length === 0}
-183 |                     className="w-full h-16 rounded-2xl bg-primary-foreground text-primary text-lg font-black uppercase tracking-tight hover:scale-[1.02] transition-all disabled:opacity-50 disabled:scale-100"
-184 |                   >
-185 |                     {isCheckingOut ? (
-186 |                       <motion.div
-187 |                         animate={{ rotate: 360 }}
-188 |                         transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-189 |                         className="size-6 border-b-2 border-primary rounded-full"
-190 |                       />
-191 |                     ) : (
-192 |                       "Checkout Now"
-193 |                     )}
-194 |                   </Button>
-195 |                   <div className="flex items-center justify-center gap-2 text-background/40">
-196 |                     <FiShield className="size-4" />
-197 |                     <span className="text-[10px] font-bold uppercase tracking-widest">Secured by Stripe Architecture</span>
-198 |                   </div>
-199 |                 </div>
-200 |               </div>
-201 |             </div>
-202 | 
-203 |             <div className="mt-8 p-10 border border-border/40 rounded-[2.5rem] bg-secondary/5">
-204 |               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">Promo Code</p>
-205 |               <div className="flex gap-2">
-206 |                 <input 
-207 |                   type="text" 
-208 |                   placeholder="CODE"
-209 |                   className="bg-background border border-border/40 rounded-xl px-4 py-3 text-sm font-bold uppercase w-full outline-none focus:border-primary transition-colors"
-210 |                 />
-211 |                 <Button variant="outline" className="rounded-xl px-6 h-auto font-bold h-12">Apply</Button>
-212 |               </div>
-213 |             </div>
-214 |           </div>
-215 |         </div>
-216 |       </div>
-217 |     </main>
-218 |   );
-219 | }
-220 |
+ 42 |       const rzp = new window.Razorpay({
+ 43 |         key: keyId,
+ 44 |         amount,
+ 45 |         currency,
+ 46 |         name: 'Solo Risk',
+ 47 |         description: 'Digital Assets Purchase',
+ 48 |         order_id: razorpayOrderId,
+ 49 |         handler: async (response) => {
+ 50 |           const verifyRes = await fetch('/api/verify-payment', {
+ 51 |             method: 'POST',
+ 52 |             headers: { 'Content-Type': 'application/json' },
+ 53 |             body: JSON.stringify({
+ 54 |               orderId,
+ 55 |               razorpayOrderId: response.razorpay_order_id,
+ 56 |               razorpayPaymentId: response.razorpay_payment_id,
+ 57 |               razorpaySignature: response.razorpay_signature,
+ 58 |             }),
+ 59 |           })
+ 60 |           if (verifyRes.ok) {
+ 61 |             router.push(`/order/confirmation?orderId=${orderId}`)
+ 62 |           } else {
+ 63 |             alert('Payment verification failed. Contact support.')
+ 64 |           }
+ 65 |         },
+ 66 |         prefill: {},
+ 67 |         theme: { color: '#000000' },
+ 68 |         modal: {
+ 69 |           ondismiss: () => setIsCheckingOut(false),
+ 70 |         },
+ 71 |       })
+ 72 |       rzp.open()
+ 73 |     } catch (err) {
+ 74 |       console.error(err)
+ 75 |       setIsCheckingOut(false)
+ 76 |     }
+ 77 |   }
+ 78 | 
+ 79 |   return (
+ 80 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
+ 81 |       <div className="container mx-auto max-w-7xl">
+ 82 |         <motion.div
+ 83 |            initial={{ opacity: 0, y: 10 }}
+ 84 |            animate={{ opacity: 1, y: 0 }}
+ 85 |            className="flex items-center gap-4 mb-12"
+ 86 |         >
+ 87 |           <Link href="/product" className="text-muted-foreground hover:text-foreground flex items-center gap-2 font-bold text-xs uppercase tracking-widest transition-colors">
+ 88 |             <FiArrowLeft /> Continue Shopping
+ 89 |           </Link>
+ 90 |         </motion.div>
+ 91 | 
+ 92 |         <h1 className="text-5xl md:text-7xl font-black tracking-tighter mb-16 uppercase leading-none">
+ 93 |           Your <span className="text-muted-foreground">Cart.</span>
+ 94 |         </h1>
+ 95 | 
+ 96 |         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+ 97 |           {/* Cart Content */}
+ 98 |           <div className="lg:col-span-8">
+ 99 |             {items.length === 0 ? (
+100 |               <motion.div 
+101 |                 initial={{ opacity: 0, y: 20 }}
+102 |                 animate={{ opacity: 1, y: 0 }}
+103 |                 className="py-24 md:py-32 text-center bg-secondary/5 border border-border/40 border-dashed rounded-[3rem] px-6"
+104 |               >
+105 |                 <div className="relative inline-block mb-10">
+106 |                   <div className="size-24 rounded-full bg-secondary/20 flex items-center justify-center mx-auto relative z-10 transition-transform group-hover:scale-110">
+107 |                     <FiShoppingCart className="size-10 text-muted-foreground" />
+108 |                   </div>
+109 |                   <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full" />
+110 |                 </div>
+111 |                 <h3 className="text-3xl md:text-4xl font-black tracking-tight mb-4 uppercase">Your space is <span className="text-muted-foreground">Empty.</span></h3>
+112 |                 <p className="text-muted-foreground font-medium mb-12 max-w-md mx-auto leading-relaxed">
+113 |                   Discover premium digital assets to accelerate your next project. Our marketplace is filled with high-quality kits waiting for you.
+114 |                 </p>
+115 |                 <Link 
+116 |                   href="/product" 
+117 |                   className={cn(
+118 |                     buttonVariants({ size: "lg" }), 
+119 |                     "h-16 px-12 rounded-2xl font-black uppercase tracking-tight shadow-xl shadow-primary/20 hover:scale-105 transition-all"
+120 |                   )}
+121 |                 >
+122 |                   Explore Showcase
+123 |                 </Link>
+124 |                 
+125 |                 <div className="mt-16 pt-16 border-t border-border/20 grid grid-cols-1 sm:grid-cols-3 gap-8">
+126 |                    <div className="flex flex-col items-center">
+127 |                       <div className="h-1 bg-primary/20 w-12 rounded-full mb-4" />
+128 |                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Instant Delivery</p>
+129 |                    </div>
+130 |                    <div className="flex flex-col items-center">
+131 |                       <div className="h-1 bg-primary/20 w-12 rounded-full mb-4" />
+132 |                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Premium Code</p>
+133 |                    </div>
+134 |                    <div className="flex flex-col items-center">
+135 |                       <div className="h-1 bg-primary/20 w-12 rounded-full mb-4" />
+136 |                       <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Lifetime Access</p>
+137 |                    </div>
+138 |                 </div>
+139 |               </motion.div>
+140 |             ) : (
+141 |               <div className="space-y-8">
+142 |                 <AnimatePresence mode="popLayout">
+143 |                   {items.map((item) => (
+144 |                     <motion.div
+145 |                       key={`cart-item-${item.id}`}
+146 |                       layout
+147 |                       initial={{ opacity: 0, x: -20 }}
+148 |                       animate={{ opacity: 1, x: 0 }}
+149 |                       exit={{ opacity: 0, x: 20 }}
+150 |                       className="group p-8 md:p-10 border border-border/40 rounded-[2.5rem] bg-secondary/5 hover:bg-background transition-all hover:shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-8"
+151 |                     >
+152 |                       <div className="flex items-center gap-8">
+153 |                         <div className="size-24 bg-card rounded-3xl flex items-center justify-center text-foreground/5 font-black text-4xl select-none group-hover:text-primary/10 transition-colors">
+154 |                           SR
+155 |                         </div>
+156 |                         <div>
+157 |                           <p className="text-xs font-bold text-primary uppercase tracking-widest mb-1">{item.category}</p>
+158 |                           <h3 className="text-xl md:text-2xl font-black tracking-tighter mb-2">{item.title}</h3>
+159 |                           <p className="text-lg font-bold">${item.price}</p>
+160 |                         </div>
+161 |                       </div>
+162 | 
+163 |                       <div className="flex items-center justify-between md:justify-end gap-10">
+164 |                         <div className="flex items-center gap-2 bg-background border border-border/40 rounded-2xl p-1 shrink-0">
+165 |                           <Button 
+166 |                             variant="ghost" 
+167 |                             size="icon" 
+168 |                             className="size-10 rounded-xl"
+169 |                             onClick={() => updateQuantity(item.id, -1)}
+170 |                           >
+171 |                             <FiMinus />
+172 |                           </Button>
+173 |                           <span className="w-10 text-center font-black text-lg">{item.quantity}</span>
+174 |                           <Button 
+175 |                             variant="ghost" 
+176 |                             size="icon" 
+177 |                             className="size-10 rounded-xl"
+178 |                             onClick={() => updateQuantity(item.id, 1)}
+179 |                           >
+180 |                             <FiPlus />
+181 |                           </Button>
+182 |                         </div>
+183 | 
+184 |                         <div className="flex items-center gap-6">
+185 |                            <div className="text-right hidden sm:block">
+186 |                               <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Subtotal</p>
+187 |                               <p className="text-xl font-black">${item.price * item.quantity}</p>
+188 |                            </div>
+189 |                            <Button 
+190 |                             variant="ghost" 
+191 |                             size="icon" 
+192 |                             className="size-12 rounded-2xl text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+193 |                             onClick={() => removeItem(item.id)}
+194 |                           >
+195 |                             <FiTrash2 className="size-5" />
+196 |                           </Button>
+197 |                         </div>
+198 |                       </div>
+199 |                     </motion.div>
+200 |                   ))}
+201 |                 </AnimatePresence>
+202 |               </div>
+203 |             )}
+204 |           </div>
+205 | 
+206 |           {/* Summary Sidebar */}
+207 |           <div className="lg:col-span-4 lg:sticky lg:top-32 h-fit">
+208 |             <div className="bg-foreground text-background rounded-[3rem] p-10 md:p-12 border border-foreground">
+209 |               <h2 className="text-3xl font-black mb-10 tracking-tighter uppercase">Summary</h2>
+210 |               
+211 |               <div className="space-y-6">
+212 |                 <div className="flex justify-between font-bold text-lg">
+213 |                   <span className="text-background/50">Subtotal</span>
+214 |                   <span>${subtotal}</span>
+215 |                 </div>
+216 |                 <div className="flex justify-between font-bold text-lg">
+217 |                   <span className="text-background/50">Platform Fee</span>
+218 |                   <span>${platformFee}</span>
+219 |                 </div>
+220 |                 <Separator className="bg-background/20 my-8" />
+221 |                 <div className="flex justify-between items-end">
+222 |                   <div>
+223 |                     <p className="text-xs font-bold uppercase tracking-widest text-background/50 mb-1">Total</p>
+224 |                     <p className="text-5xl font-black tracking-tighter">${total}</p>
+225 |                   </div>
+226 |                   <span className="text-xs font-bold uppercase tracking-widest text-background/50 mb-2">USD</span>
+227 |                 </div>
+228 | 
+229 |                 <div className="pt-10 space-y-4">
+230 |                   <Button 
+231 |                     onClick={handleCheckout}
+232 |                     disabled={isCheckingOut || items.length === 0}
+233 |                     className="w-full h-16 rounded-2xl bg-primary-foreground text-primary text-lg font-black uppercase tracking-tight hover:scale-[1.02] transition-all disabled:opacity-50 disabled:scale-100"
+234 |                   >
+235 |                     {isCheckingOut ? (
+236 |                       <motion.div
+237 |                         animate={{ rotate: 360 }}
+238 |                         transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+239 |                         className="size-6 border-b-2 border-primary rounded-full"
+240 |                       />
+241 |                     ) : (
+242 |                       "Checkout Now"
+243 |                     )}
+244 |                   </Button>
+245 |                   <div className="flex items-center justify-center gap-2 text-background/40">
+246 |                     <FiShield className="size-4" />
+247 |                     <span className="text-[10px] font-bold uppercase tracking-widest">Secured by Stripe Architecture</span>
+248 |                   </div>
+249 |                 </div>
+250 |               </div>
+251 |             </div>
+252 | 
+253 |             <div className="mt-8 p-10 border border-border/40 rounded-[2.5rem] bg-secondary/5">
+254 |               <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">Promo Code</p>
+255 |               <div className="flex gap-2">
+256 |                 <input 
+257 |                   type="text" 
+258 |                   placeholder="CODE"
+259 |                   className="bg-background border border-border/40 rounded-xl px-4 py-3 text-sm font-bold uppercase w-full outline-none focus:border-primary transition-colors"
+260 |                 />
+261 |                 <Button variant="outline" className="rounded-xl px-6 h-auto font-bold h-12">Apply</Button>
+262 |               </div>
+263 |             </div>
+264 |           </div>
+265 |         </div>
+266 |       </div>
+267 |     </main>
+268 |   );
+269 | }
+270 |
 ```
 
 ### File: `apps/web/app/login/page.tsx`
 
-> 476 lines | 21.0 KB
+> 140 lines | 5.0 KB
 
 ```tsx
-  1 | "use client";
+  1 | 'use client'
   2 | 
-  3 | import React, { useState, useEffect, Suspense } from "react";
-  4 | import { motion, AnimatePresence } from "motion/react";
-  5 | import { X } from "lucide-react";
-  6 | import { FiMail, FiLock, FiUser, FiArrowRight } from "react-icons/fi";
-  7 | import { FcGoogle } from "react-icons/fc";
-  8 | import { Button } from "@/components/ui/button";
-  9 | import { Input } from "@/components/ui/input";
- 10 | import { Label } from "@/components/ui/label";
- 11 | import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
- 12 | import Link from "next/link";
- 13 | import { useForm } from "react-hook-form";
- 14 | import { zodResolver } from "@hookform/resolvers/zod";
- 15 | import * as z from "zod";
- 16 | import { cn } from "@/lib/utils";
- 17 | import { useRouter, useSearchParams } from "next/navigation";
- 18 | import { createClient } from "@/lib/supabase/client";
- 19 | 
- 20 | const loginSchema = z.object({
- 21 |   email: z.string().email("Invalid email address"),
- 22 |   password: z.string().min(8, "Password must be at least 8 characters"),
- 23 | });
- 24 | 
- 25 | const signupSchema = z.object({
- 26 |   firstName: z.string().min(2, "Required"),
- 27 |   lastName: z.string().min(1, "Required"),
- 28 |   email: z.string().email("Invalid email address"),
- 29 |   password: z.string().min(8, "Password must be at least 8 characters"),
- 30 | });
- 31 | 
- 32 | type LoginFormValues = z.infer<typeof loginSchema>;
- 33 | type SignupFormValues = z.infer<typeof signupSchema>;
- 34 | 
- 35 | function LoginContent() {
- 36 |   const [activeTab, setActiveTab] = useState("login");
- 37 |   const [isLoading, setIsLoading] = useState(false);
- 38 |   const [error, setError] = useState<string | null>(null);
- 39 |   const [message, setMessage] = useState<string | null>(null);
- 40 |   const router = useRouter();
- 41 |   const searchParams = useSearchParams();
- 42 |   const supabase = createClient();
+  3 | import React, { useState, useEffect, Suspense } from 'react'
+  4 | import { motion } from 'motion/react'
+  5 | import { FcGoogle } from 'react-icons/fc'
+  6 | import { Button } from '@/components/ui/button'
+  7 | import Link from 'next/link'
+  8 | import { useSearchParams } from 'next/navigation'
+  9 | import { createClient } from '@/lib/supabase/client'
+ 10 | import { X } from 'lucide-react'
+ 11 | 
+ 12 | function LoginContent() {
+ 13 |   const [isLoading, setIsLoading] = useState(false)
+ 14 |   const [error, setError] = useState<string | null>(null)
+ 15 |   const [message, setMessage] = useState<string | null>(null)
+ 16 |   const searchParams = useSearchParams()
+ 17 |   const supabase = createClient()
+ 18 | 
+ 19 |   useEffect(() => {
+ 20 |     const urlError = searchParams.get('error')
+ 21 |     if (urlError) setError(urlError)
+ 22 |     const urlMsg = searchParams.get('message')
+ 23 |     if (urlMsg) setMessage(urlMsg)
+ 24 |   }, [searchParams])
+ 25 | 
+ 26 |   const handleGoogleLogin = async () => {
+ 27 |     setIsLoading(true)
+ 28 |     setError(null)
+ 29 |     try {
+ 30 |       const next = searchParams.get('next') ?? '/profile'
+ 31 |       const { error } = await supabase.auth.signInWithOAuth({
+ 32 |         provider: 'google',
+ 33 |         options: {
+ 34 |           redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
+ 35 |         },
+ 36 |       })
+ 37 |       if (error) throw error
+ 38 |     } catch (err: any) {
+ 39 |       setError(err.message || 'An error occurred during Google login')
+ 40 |       setIsLoading(false)
+ 41 |     }
+ 42 |   }
  43 | 
- 44 |   // Check for errors in URL (e.g. from callback)
- 45 |   useEffect(() => {
- 46 |     const urlError = searchParams.get('error');
- 47 |     if (urlError) setError(urlError);
- 48 |     
- 49 |     const urlMsg = searchParams.get('message');
- 50 |     if (urlMsg) setMessage(urlMsg);
- 51 |   }, [searchParams]);
- 52 | 
- 53 |   const loginForm = useForm<LoginFormValues>({
- 54 |     resolver: zodResolver(loginSchema),
- 55 |   });
- 56 | 
- 57 |   const signupForm = useForm<SignupFormValues>({
- 58 |     resolver: zodResolver(signupSchema),
- 59 |   });
- 60 | 
- 61 |   const onLoginSubmit = async (data: LoginFormValues) => {
- 62 |     setIsLoading(true);
- 63 |     setError(null);
- 64 |     try {
- 65 |       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
- 66 |         email: data.email,
- 67 |         password: data.password,
- 68 |       });
+ 44 |   return (
+ 45 |     <main className="min-h-screen bg-background flex flex-col items-center justify-center p-6 relative overflow-hidden">
+ 46 |       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
+ 47 | 
+ 48 |       <motion.div
+ 49 |         initial={{ opacity: 0, scale: 0.95 }}
+ 50 |         animate={{ opacity: 1, scale: 1 }}
+ 51 |         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+ 52 |         className="w-full max-w-lg"
+ 53 |       >
+ 54 |         <div className="bg-background border border-border/40 rounded-[2.5rem] shadow-2xl p-8 md:p-12 relative overflow-hidden">
+ 55 |           <Link
+ 56 |             href="/"
+ 57 |             className="absolute top-6 right-6 p-2 rounded-full hover:bg-secondary/20 transition-colors text-muted-foreground hover:text-foreground z-10"
+ 58 |           >
+ 59 |             <X className="size-6" />
+ 60 |           </Link>
+ 61 | 
+ 62 |           <div className="text-center mb-10">
+ 63 |             <Link href="/" className="inline-block text-2xl font-black tracking-tighter mb-4">
+ 64 |               SOLO RISK
+ 65 |             </Link>
+ 66 |             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Welcome Back</h1>
+ 67 |             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
+ 68 |           </div>
  69 | 
- 70 |       if (authError) throw authError;
- 71 | 
- 72 |       // Fetch profile to check role
- 73 |       const { data: profileData } = await supabase
- 74 |         .from('profiles')
- 75 |         .select('role')
- 76 |         .eq('id', authData.user.id)
- 77 |         .single();
- 78 | 
- 79 |       if (profileData?.role === 'admin') {
- 80 |         router.push('/admin');
- 81 |       } else {
- 82 |         router.push('/profile');
- 83 |       }
- 84 |     } catch (err: any) {
- 85 |       setError(err.message || "An error occurred during login");
- 86 |     } finally {
- 87 |       setIsLoading(false);
- 88 |     }
- 89 |   };
- 90 | 
- 91 |   const onSignupSubmit = async (data: SignupFormValues) => {
- 92 |     setIsLoading(true);
- 93 |     setError(null);
- 94 |     try {
- 95 |       const { data: authData, error: authError } = await supabase.auth.signUp({
- 96 |         email: data.email,
- 97 |         password: data.password,
- 98 |         options: {
- 99 |           data: {
-100 |             full_name: `${data.firstName} ${data.lastName}`,
-101 |           }
-102 |         }
-103 |       });
-104 | 
-105 |       if (authError) throw authError;
-106 |       
-107 |       if (authData.session) {
-108 |         router.push('/profile');
-109 |       } else {
-110 |         setError("Please check your email to confirm your account.");
-111 |       }
-112 |     } catch (err: any) {
-113 |       setError(err.message || "An error occurred during signup");
-114 |     } finally {
-115 |       setIsLoading(false);
-116 |     }
-117 |   };
-118 | 
-119 |   const handleGoogleLogin = async () => {
-120 |     setIsLoading(true);
-121 |     setError(null);
-122 |     try {
-123 |       const { error } = await supabase.auth.signInWithOAuth({
-124 |         provider: 'google',
-125 |         options: {
-126 |           redirectTo: `${window.location.origin}/auth/callback`,
-127 |         }
-128 |       });
-129 |       if (error) throw error;
-130 |     } catch (err: any) {
-131 |       setError(err.message || "An error occurred during Google login");
-132 |       setIsLoading(false);
-133 |     }
-134 |   };
-135 | 
-136 |   const handleForgotPassword = async () => {
-137 |     const email = loginForm.getValues("email");
-138 |     if (!email) {
-139 |       setError("Please enter your email address first.");
-140 |       return;
-141 |     }
-142 |     
-143 |     setIsLoading(true);
-144 |     setError(null);
-145 |     setMessage(null);
-146 |     try {
-147 |       const { error } = await supabase.auth.resetPasswordForEmail(email, {
-148 |         redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
-149 |       });
-150 |       if (error) throw error;
-151 |       setMessage("Password reset link has been sent to your email.");
-152 |     } catch (err: any) {
-153 |       setError(err.message || "An error occurred");
-154 |     } finally {
-155 |       setIsLoading(false);
-156 |     }
-157 |   };
-158 | 
-159 |   return (
-160 |     <main className="min-h-screen bg-background flex flex-col items-center justify-start md:justify-center p-6 relative overflow-y-auto pt-28 pb-12">
-161 |       {/* Decorative background */}
-162 |       <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10" />
-163 |       
-164 |       <motion.div
-165 |         initial={{ opacity: 0, scale: 0.95 }}
-166 |         animate={{ opacity: 1, scale: 1 }}
-167 |         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-168 |         className="w-full max-w-lg"
-169 |       >
-170 |         <div className="bg-background border border-border/40 rounded-[2.5rem] shadow-2xl p-8 md:p-12 relative overflow-hidden">
-171 |           {/* Close Button */}
-172 |           <Link 
-173 |             href="/" 
-174 |             className="absolute top-6 right-6 p-2 rounded-full hover:bg-secondary/20 transition-colors text-muted-foreground hover:text-foreground z-10"
-175 |           >
-176 |             <X className="size-6" />
-177 |           </Link>
-178 |           <div className="text-center mb-10">
-179 |             <Link href="/" className="inline-block text-2xl font-black tracking-tighter mb-4">SOLO RISK</Link>
-180 |             <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Welcome Back</h1>
-181 |             <p className="text-muted-foreground font-medium">Elevate your digital presence.</p>
-182 |           </div>
-183 | 
-184 |           {error && (
-185 |             <motion.div 
-186 |               initial={{ opacity: 0, height: 0 }}
-187 |               animate={{ opacity: 1, height: 'auto' }}
-188 |               className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-widest text-center"
-189 |             >
-190 |               {error}
-191 |             </motion.div>
-192 |           )}
-193 | 
-194 |           {message && (
-195 |             <motion.div 
-196 |               initial={{ opacity: 0, height: 0 }}
-197 |               animate={{ opacity: 1, height: 'auto' }}
-198 |               className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest text-center"
-199 |             >
-200 |               {message}
-201 |             </motion.div>
-202 |           )}
-203 | 
-204 |           <div className="mb-8">
-205 |             <Button 
-206 |               onClick={handleGoogleLogin}
-207 |               variant="outline" 
-208 |               className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
-209 |               disabled={isLoading}
-210 |             >
-211 |               {isLoading ? (
-212 |                 <motion.div
-213 |                   animate={{ rotate: 360 }}
-214 |                   transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-215 |                   className="size-4 border-b-2 border-foreground rounded-full"
-216 |                 />
-217 |               ) : (
-218 |                 <>
-219 |                   <FcGoogle className="size-5" />
-220 |                   <span className="text-sm">Continue with Google</span>
-221 |                 </>
-222 |               )}
-223 |             </Button>
-224 | 
-225 |             <div className="relative mt-8">
-226 |               <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-px bg-border/20" />
-227 |               <span className="relative z-10 bg-background px-4 mx-auto block w-max text-[10px] font-black text-muted-foreground uppercase tracking-widest">Or continue with email</span>
-228 |             </div>
-229 |           </div>
-230 | 
-231 |           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex flex-col items-stretch">
-232 |             <TabsList 
-233 |               className="grid w-full grid-cols-2 h-12 rounded-xl bg-secondary/20 p-1 mb-8"
-234 |             >
-235 |               <TabsTrigger 
-236 |                 value="login" 
-237 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
-238 |               >
-239 |                 Login
-240 |               </TabsTrigger>
-241 |               <TabsTrigger 
-242 |                 value="signup" 
-243 |                 className="rounded-lg font-bold uppercase tracking-tight text-[10px] data-[state=active]:bg-background data-[state=active]:shadow-md transition-all"
-244 |               >
-245 |                 Signup
-246 |               </TabsTrigger>
-247 |             </TabsList>
-248 | 
-249 |             <AnimatePresence mode="wait" initial={false}>
-250 |               <motion.div
-251 |                 key={activeTab}
-252 |                 initial={{ opacity: 0, y: 10 }}
-253 |                 animate={{ opacity: 1, y: 0 }}
-254 |                 exit={{ opacity: 0, y: -10 }}
-255 |                 transition={{ duration: 0.2, ease: "easeOut" }}
-256 |                 className="w-full"
-257 |               >
-258 |                 {activeTab === "login" ? (
-259 |                   <div className="w-full">
-260 |                     <form onSubmit={loginForm.handleSubmit(onLoginSubmit)} className="space-y-5">
-261 |                       <div className="space-y-1.5">
-262 |                         <Label htmlFor="login-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
-263 |                         <div className="relative">
-264 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-265 |                           <Input 
-266 |                             id="login-email"
-267 |                             type="email"
-268 |                             placeholder="name@example.com" 
-269 |                             className={cn(
-270 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-271 |                               loginForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
-272 |                             )}
-273 |                             {...loginForm.register("email")}
-274 |                           />
-275 |                         </div>
-276 |                         {loginForm.formState.errors.email && (
-277 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-278 |                             {loginForm.formState.errors.email.message}
-279 |                           </p>
-280 |                         )}
-281 |                       </div>
-282 |                       <div className="space-y-1.5">
-283 |                         <div className="flex justify-between items-center px-1">
-284 |                           <Label htmlFor="login-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60">Password</Label>
-285 |                           <button 
-286 |                             type="button" 
-287 |                             onClick={handleForgotPassword}
-288 |                             className="text-[10px] font-black uppercase tracking-widest text-primary hover:underline"
-289 |                             disabled={isLoading}
-290 |                           >
-291 |                             Forgot?
-292 |                           </button>
-293 |                         </div>
-294 |                         <div className="relative">
-295 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-296 |                           <Input 
-297 |                             id="login-password"
-298 |                             type="password" 
-299 |                             placeholder="••••••••" 
-300 |                             className={cn(
-301 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-302 |                               loginForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
-303 |                             )}
-304 |                             {...loginForm.register("password")}
-305 |                           />
-306 |                         </div>
-307 |                         {loginForm.formState.errors.password && (
-308 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-309 |                             {loginForm.formState.errors.password.message}
-310 |                           </p>
-311 |                         )}
-312 |                       </div>
-313 |                       <Button 
-314 |                         type="submit" 
-315 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-316 |                         disabled={isLoading}
-317 |                       >
-318 |                         {isLoading ? (
-319 |                           <motion.div
-320 |                             animate={{ rotate: 360 }}
-321 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-322 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
-323 |                           />
-324 |                         ) : (
-325 |                           <>
-326 |                             Sign In
-327 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-328 |                           </>
-329 |                         )}
-330 |                       </Button>
-331 |                       <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
-332 |                         Don&apos;t have an account?{" "}
-333 |                         <button 
-334 |                           type="button" 
-335 |                           onClick={() => setActiveTab("signup")}
-336 |                           className="text-primary hover:underline"
-337 |                         >
-338 |                           Sign Up
-339 |                         </button>
-340 |                       </p>
-341 |                     </form>
-342 |                   </div>
-343 |                 ) : (
-344 |                   <div className="w-full">
-345 |                     <form onSubmit={signupForm.handleSubmit(onSignupSubmit)} className="space-y-4">
-346 |                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-347 |                         <div className="space-y-1.5">
-348 |                           <Label htmlFor="signup-first-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">First Name</Label>
-349 |                           <div className="relative">
-350 |                             <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-351 |                             <Input 
-352 |                               id="signup-first-name"
-353 |                               placeholder="John" 
-354 |                               className={cn(
-355 |                                 "h-12 pl-11 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-356 |                                 signupForm.formState.errors.firstName && "border-destructive/50 bg-destructive/5"
-357 |                               )}
-358 |                               {...signupForm.register("firstName")}
-359 |                             />
-360 |                           </div>
-361 |                         </div>
-362 |                         <div className="space-y-1.5">
-363 |                           <Label htmlFor="signup-last-name" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Last Name</Label>
-364 |                           <Input 
-365 |                             id="signup-last-name"
-366 |                             placeholder="Doe" 
-367 |                             className={cn(
-368 |                               "h-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-369 |                               signupForm.formState.errors.lastName && "border-destructive/50 bg-destructive/5"
-370 |                             )}
-371 |                             {...signupForm.register("lastName")}
-372 |                           />
-373 |                         </div>
-374 |                       </div>
-375 |                       <div className="space-y-1.5">
-376 |                         <Label htmlFor="signup-email" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Email</Label>
-377 |                         <div className="relative">
-378 |                           <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-379 |                           <Input 
-380 |                             id="signup-email"
-381 |                             type="email"
-382 |                             placeholder="name@example.com" 
-383 |                             className={cn(
-384 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-385 |                               signupForm.formState.errors.email && "border-destructive/50 bg-destructive/5"
-386 |                             )}
-387 |                             {...signupForm.register("email")}
-388 |                           />
-389 |                         </div>
-390 |                         {signupForm.formState.errors.email && (
-391 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-392 |                             {signupForm.formState.errors.email.message}
-393 |                           </p>
-394 |                         )}
-395 |                       </div>
-396 |                       <div className="space-y-1.5">
-397 |                         <Label htmlFor="signup-password" className="text-[10px] font-black uppercase tracking-[0.2em] opacity-60 ml-1">Password</Label>
-398 |                         <div className="relative">
-399 |                           <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-400 |                           <Input 
-401 |                             id="signup-password"
-402 |                             type="password" 
-403 |                             placeholder="••••••••" 
-404 |                             className={cn(
-405 |                               "h-12 pl-12 rounded-xl border-border/40 bg-secondary/5 font-medium text-sm transition-all focus:ring-2 focus:ring-primary/20",
-406 |                               signupForm.formState.errors.password && "border-destructive/50 bg-destructive/5"
-407 |                             )}
-408 |                             {...signupForm.register("password")}
-409 |                           />
-410 |                         </div>
-411 |                         {signupForm.formState.errors.password && (
-412 |                           <p className="text-[10px] font-bold text-destructive uppercase tracking-widest pl-4 mt-1">
-413 |                             {signupForm.formState.errors.password.message}
-414 |                           </p>
-415 |                         )}
-416 |                       </div>
-417 |                       <Button 
-418 |                         type="submit" 
-419 |                         className="w-full h-12 rounded-xl text-sm font-bold group mt-2"
-420 |                         disabled={isLoading}
-421 |                       >
-422 |                         {isLoading ? (
-423 |                           <motion.div
-424 |                             animate={{ rotate: 360 }}
-425 |                             transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-426 |                             className="size-4 border-b-2 border-primary-foreground rounded-full"
-427 |                           />
-428 |                         ) : (
-429 |                           <>
-430 |                             Create Account
-431 |                             <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-432 |                           </>
-433 |                         )}
-434 |                       </Button>
-435 |                       <p className="text-center text-[10px] font-black uppercase tracking-widest text-muted-foreground mt-4">
-436 |                         Already have an account?{" "}
-437 |                         <button 
-438 |                           type="button" 
-439 |                           onClick={() => setActiveTab("login")}
-440 |                           className="text-primary hover:underline"
-441 |                         >
-442 |                           Log In
-443 |                         </button>
-444 |                       </p>
-445 |                     </form>
-446 |                   </div>
-447 |                 )}
-448 |               </motion.div>
-449 |             </AnimatePresence>
-450 |           </Tabs>
-451 | 
-452 |           <p className="mt-10 text-center text-xs font-medium text-muted-foreground">
-453 |             By continuing, you agree to Solo Risk&apos;s <Link href="#" className="text-foreground hover:underline">Terms of Service</Link> and <Link href="#" className="text-foreground hover:underline">Privacy Policy</Link>.
-454 |           </p>
-455 |         </div>
-456 |       </motion.div>
-457 |     </main>
-458 |   );
-459 | }
-460 | 
-461 | export default function LoginPage() {
-462 |   return (
-463 |     <Suspense fallback={
-464 |       <div className="min-h-screen flex items-center justify-center">
-465 |         <motion.div 
-466 |           animate={{ rotate: 360 }}
-467 |           transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-468 |           className="size-8 border-b-2 border-primary rounded-full"
-469 |         />
-470 |       </div>
-471 |     }>
-472 |       <LoginContent />
-473 |     </Suspense>
-474 |   );
-475 | }
-476 |
+ 70 |           {error && (
+ 71 |             <motion.div
+ 72 |               initial={{ opacity: 0, height: 0 }}
+ 73 |               animate={{ opacity: 1, height: 'auto' }}
+ 74 |               className="mb-6 p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-[10px] font-black uppercase tracking-widest text-center"
+ 75 |             >
+ 76 |               {error}
+ 77 |             </motion.div>
+ 78 |           )}
+ 79 | 
+ 80 |           {message && (
+ 81 |             <motion.div
+ 82 |               initial={{ opacity: 0, height: 0 }}
+ 83 |               animate={{ opacity: 1, height: 'auto' }}
+ 84 |               className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-widest text-center"
+ 85 |             >
+ 86 |               {message}
+ 87 |             </motion.div>
+ 88 |           )}
+ 89 | 
+ 90 |           <Button
+ 91 |             onClick={handleGoogleLogin}
+ 92 |             variant="outline"
+ 93 |             className="w-full h-14 rounded-xl border-border/40 font-bold gap-3 flex items-center justify-center hover:bg-secondary/10 transition-all active:scale-[0.98] focus:ring-2 focus:ring-primary/20"
+ 94 |             disabled={isLoading}
+ 95 |           >
+ 96 |             {isLoading ? (
+ 97 |               <motion.div
+ 98 |                 animate={{ rotate: 360 }}
+ 99 |                 transition={{ repeat: Infinity, duration: 1, ease: 'linear' }}
+100 |                 className="size-4 border-b-2 border-foreground rounded-full"
+101 |               />
+102 |             ) : (
+103 |               <>
+104 |                 <FcGoogle className="size-5" />
+105 |                 <span className="text-sm">Continue with Google</span>
+106 |               </>
+107 |             )}
+108 |           </Button>
+109 | 
+110 |           <p className="mt-10 text-center text-xs font-medium text-muted-foreground">
+111 |             By continuing, you agree to Solo Risk&apos;s{' '}
+112 |             <Link href="#" className="text-foreground hover:underline">
+113 |               Terms of Service
+114 |             </Link>{' '}
+115 |             and{' '}
+116 |             <Link href="#" className="text-foreground hover:underline">
+117 |               Privacy Policy
+118 |             </Link>
+119 |             .
+120 |           </p>
+121 |         </div>
+122 |       </motion.div>
+123 |     </main>
+124 |   )
+125 | }
+126 | 
+127 | export default function LoginPage() {
+128 |   return (
+129 |     <Suspense
+130 |       fallback={
+131 |         <div className="min-h-screen flex items-center justify-center">
+132 |           <div className="size-8 border-b-2 border-primary rounded-full animate-spin" />
+133 |         </div>
+134 |       }
+135 |     >
+136 |       <LoginContent />
+137 |     </Suspense>
+138 |   )
+139 | }
+140 |
+```
+
+### File: `apps/web/app/order/confirmation/order-confirmation-client.tsx`
+
+> 175 lines | 7.7 KB
+
+```tsx
+  1 | 'use client'
+  2 | 
+  3 | import React from 'react'
+  4 | import { motion } from 'motion/react'
+  5 | import { FiCheckCircle, FiPackage, FiTruck, FiCalendar, FiArrowRight, FiDownload } from 'react-icons/fi'
+  6 | import Link from 'next/link'
+  7 | import { Button } from '@/components/ui/button'
+  8 | import { Separator } from '@/components/ui/separator'
+  9 | import { formatDate, formatCurrency } from '@/lib/utils'
+ 10 | 
+ 11 | export default function OrderConfirmationClient({ order }: { order: any }) {
+ 12 |   return (
+ 13 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
+ 14 |       <div className="container mx-auto max-w-4xl">
+ 15 |         <motion.div
+ 16 |           initial={{ opacity: 0, scale: 0.95 }}
+ 17 |           animate={{ opacity: 1, scale: 1 }}
+ 18 |           transition={{ duration: 0.5 }}
+ 19 |           className="text-center mb-16"
+ 20 |         >
+ 21 |           <div className="relative inline-block mb-8">
+ 22 |             <motion.div
+ 23 |               initial={{ scale: 0 }}
+ 24 |               animate={{ scale: 1 }}
+ 25 |               transition={{ delay: 0.2, type: 'spring', stiffness: 200 }}
+ 26 |               className="size-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto"
+ 27 |             >
+ 28 |               <FiCheckCircle className="size-12 text-primary" />
+ 29 |             </motion.div>
+ 30 |             <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full -z-10" />
+ 31 |           </div>
+ 32 |           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-4">
+ 33 |             Payment <span className="text-primary">Successful.</span>
+ 34 |           </h1>
+ 35 |           <p className="text-muted-foreground font-medium text-lg max-w-xl mx-auto leading-relaxed">
+ 36 |             Your order has been confirmed. Download your assets from your profile.
+ 37 |           </p>
+ 38 |         </motion.div>
+ 39 | 
+ 40 |         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+ 41 |           <div className="md:col-span-8 space-y-6">
+ 42 |             <motion.div
+ 43 |               initial={{ opacity: 0, x: -20 }}
+ 44 |               animate={{ opacity: 1, x: 0 }}
+ 45 |               transition={{ delay: 0.3 }}
+ 46 |               className="bg-secondary/5 border border-border/40 rounded-[2.5rem] p-8 md:p-10"
+ 47 |             >
+ 48 |               <h2 className="text-xl font-black uppercase tracking-tight mb-8 flex items-center gap-3">
+ 49 |                 <FiPackage className="text-primary" /> Order Summary
+ 50 |               </h2>
+ 51 |               <div className="space-y-6">
+ 52 |                 {order.order_items.map((item: any) => (
+ 53 |                   <div key={item.id} className="flex justify-between items-center">
+ 54 |                     <div className="flex gap-4">
+ 55 |                       <div className="size-12 bg-background border border-border/40 rounded-xl flex items-center justify-center font-black text-xs text-muted-foreground">
+ 56 |                         SR
+ 57 |                       </div>
+ 58 |                       <div>
+ 59 |                         <p className="font-bold">{item.product_name}</p>
+ 60 |                         {item.quantity > 1 && (
+ 61 |                           <p className="text-xs text-muted-foreground uppercase tracking-widest">
+ 62 |                             Qty: {item.quantity}
+ 63 |                           </p>
+ 64 |                         )}
+ 65 |                       </div>
+ 66 |                     </div>
+ 67 |                     <p className="font-black">{formatCurrency(item.price * item.quantity)}</p>
+ 68 |                   </div>
+ 69 |                 ))}
+ 70 |                 <Separator className="bg-border/40 my-6" />
+ 71 |                 <div className="space-y-4">
+ 72 |                   <div className="flex justify-between text-sm font-medium">
+ 73 |                     <span className="text-muted-foreground">Subtotal</span>
+ 74 |                     <span>{formatCurrency(order.amount - 5)}</span>
+ 75 |                   </div>
+ 76 |                   <div className="flex justify-between text-sm font-medium">
+ 77 |                     <span className="text-muted-foreground">Platform Fee</span>
+ 78 |                     <span>{formatCurrency(5)}</span>
+ 79 |                   </div>
+ 80 |                   <div className="flex justify-between text-xl font-black pt-4">
+ 81 |                     <span>Total Amount</span>
+ 82 |                     <span className="text-primary">{formatCurrency(order.amount)}</span>
+ 83 |                   </div>
+ 84 |                 </div>
+ 85 |               </div>
+ 86 |             </motion.div>
+ 87 | 
+ 88 |             <motion.div
+ 89 |               initial={{ opacity: 0, x: -20 }}
+ 90 |               animate={{ opacity: 1, x: 0 }}
+ 91 |               transition={{ delay: 0.4 }}
+ 92 |               className="bg-secondary/20 rounded-[2rem] p-8 flex flex-col sm:flex-row justify-between items-center gap-6"
+ 93 |             >
+ 94 |               <div className="flex items-center gap-4">
+ 95 |                 <div className="size-12 rounded-2xl bg-foreground text-background flex items-center justify-center">
+ 96 |                   <FiDownload className="size-6" />
+ 97 |                 </div>
+ 98 |                 <div>
+ 99 |                   <h3 className="font-black uppercase text-xs tracking-widest mb-1">
+100 |                     Download Assets
+101 |                   </h3>
+102 |                   <p className="text-sm text-muted-foreground font-medium">
+103 |                     Access your files in your profile dashboard.
+104 |                   </p>
+105 |                 </div>
+106 |               </div>
+107 |               <Link href="/profile">
+108 |                 <Button
+109 |                   variant="outline"
+110 |                   className="rounded-xl font-bold uppercase tracking-tight py-6 px-8 border-foreground hover:bg-foreground hover:text-background transition-all"
+111 |                 >
+112 |                   Go to Downloads
+113 |                 </Button>
+114 |               </Link>
+115 |             </motion.div>
+116 |           </div>
+117 | 
+118 |           <div className="md:col-span-4 space-y-6">
+119 |             <motion.div
+120 |               initial={{ opacity: 0, x: 20 }}
+121 |               animate={{ opacity: 1, x: 0 }}
+122 |               transition={{ delay: 0.5 }}
+123 |               className="bg-foreground text-background rounded-[2.5rem] p-8"
+124 |             >
+125 |               <div className="space-y-8">
+126 |                 <div>
+127 |                   <p className="text-[10px] font-black uppercase tracking-widest text-background/50 mb-2">
+128 |                     Order ID
+129 |                   </p>
+130 |                   <p className="font-black tracking-tight text-sm font-mono">
+131 |                     {order.id.slice(0, 8).toUpperCase()}
+132 |                   </p>
+133 |                 </div>
+134 |                 <div>
+135 |                   <p className="text-[10px] font-black uppercase tracking-widest text-background/50 mb-2">
+136 |                     Order Date
+137 |                   </p>
+138 |                   <p className="font-black tracking-tight">{formatDate(order.created_at)}</p>
+139 |                 </div>
+140 |                 <div>
+141 |                   <p className="text-[10px] font-black uppercase tracking-widest text-background/50 mb-2 flex items-center gap-1">
+142 |                     <FiCalendar className="size-3" /> Delivery
+143 |                   </p>
+144 |                   <p className="font-black tracking-tight text-primary">Instant via email</p>
+145 |                 </div>
+146 |                 <div>
+147 |                   <p className="text-[10px] font-black uppercase tracking-widest text-background/50 mb-2 flex items-center gap-1">
+148 |                     <FiTruck className="size-3" /> Method
+149 |                   </p>
+150 |                   <p className="font-black tracking-tight uppercase">Digital Transfer</p>
+151 |                 </div>
+152 |               </div>
+153 |             </motion.div>
+154 |           </div>
+155 |         </div>
+156 | 
+157 |         <motion.div
+158 |           initial={{ opacity: 0, y: 20 }}
+159 |           animate={{ opacity: 1, y: 0 }}
+160 |           transition={{ delay: 0.7 }}
+161 |           className="mt-16 text-center"
+162 |         >
+163 |           <Link
+164 |             href="/product"
+165 |             className="inline-flex items-center gap-3 text-sm font-black uppercase tracking-widest hover:text-primary transition-colors group"
+166 |           >
+167 |             <FiArrowRight className="rotate-180 group-hover:-translate-x-2 transition-transform" />
+168 |             Back to Marketplace
+169 |           </Link>
+170 |         </motion.div>
+171 |       </div>
+172 |     </main>
+173 |   )
+174 | }
+175 |
 ```
 
 ### File: `apps/web/app/order/confirmation/page.tsx`
 
-> 203 lines | 9.0 KB
+> 31 lines | 0.9 KB
 
 ```tsx
-  1 | "use client";
-  2 | 
-  3 | import React, { useEffect, useState, useRef } from "react";
-  4 | import { motion } from "motion/react";
-  5 | import { FiCheckCircle, FiPackage, FiTruck, FiCalendar, FiArrowRight, FiDownload } from "react-icons/fi";
-  6 | import Link from "next/link";
-  7 | import { Button } from "@/components/ui/button";
-  8 | import { Separator } from "@/components/ui/separator";
-  9 | import { useCart } from "@/lib/cart-context";
- 10 | 
- 11 | export default function OrderConfirmationPage() {
- 12 |   const { items, clearCart } = useCart();
- 13 |   const [orderId] = useState(() => `SR-${Math.random().toString(36).substring(2, 9).toUpperCase()}`);
- 14 |   const [orderDate] = useState(() => new Date().toLocaleDateString('en-US', { month: 'long', day: '2-digit', year: 'numeric' }));
- 15 |   const [deliveryDate] = useState("Instant via email");
- 16 |   const [orderItems, setOrderItems] = useState<any[]>([]);
- 17 |   const [subtotal, setSubtotal] = useState(0);
- 18 |   const hasProcessed = useRef(false);
- 19 | 
- 20 |   useEffect(() => {
- 21 |     // Capture items before clearing
- 22 |     if (items.length > 0 && !hasProcessed.current) {
- 23 |       const capturedItems = [...items];
- 24 |       hasProcessed.current = true;
- 25 |       
- 26 |       requestAnimationFrame(() => {
- 27 |         setOrderItems(capturedItems);
- 28 |         setSubtotal(capturedItems.reduce((acc, item) => acc + (item.price * item.quantity), 0));
- 29 |       });
- 30 |       
- 31 |       // Clear cart after capturing items for summary
- 32 |       const timer = setTimeout(() => {
- 33 |         clearCart();
- 34 |       }, 500);
- 35 |       return () => clearTimeout(timer);
- 36 |     }
- 37 |   }, [items, clearCart]);
- 38 | 
- 39 |   const platformFee = orderItems.length > 0 ? 5 : 0;
- 40 |   const total = subtotal + platformFee;
- 41 | 
- 42 |   return (
- 43 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
- 44 |       <div className="container mx-auto max-w-4xl">
- 45 |         <motion.div
- 46 |           initial={{ opacity: 0, scale: 0.95 }}
- 47 |           animate={{ opacity: 1, scale: 1 }}
- 48 |           transition={{ duration: 0.5 }}
- 49 |           className="text-center mb-16"
- 50 |         >
- 51 |           <div className="relative inline-block mb-8">
- 52 |             <motion.div
- 53 |               initial={{ scale: 0 }}
- 54 |               animate={{ scale: 1 }}
- 55 |               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
- 56 |               className="size-24 rounded-full bg-primary/10 flex items-center justify-center mx-auto"
- 57 |             >
- 58 |               <FiCheckCircle className="size-12 text-primary" />
- 59 |             </motion.div>
- 60 |             <div className="absolute inset-0 bg-primary/20 blur-3xl rounded-full -z-10" />
- 61 |           </div>
- 62 |           
- 63 |           <h1 className="text-4xl md:text-6xl font-black tracking-tighter uppercase mb-4">
- 64 |             Payment <span className="text-primary">Successful.</span>
- 65 |           </h1>
- 66 |           <p className="text-muted-foreground font-medium text-lg max-w-xl mx-auto leading-relaxed">
- 67 |             Thank you for your purchase. Your order has been processed and your digital assets are being prepared for delivery.
- 68 |           </p>
- 69 |         </motion.div>
- 70 | 
- 71 |         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
- 72 |           {/* Order Info Cards */}
- 73 |           <div className="md:col-span-8 space-y-6">
- 74 |             <motion.div
- 75 |               initial={{ opacity: 0, x: -20 }}
- 76 |               animate={{ opacity: 1, x: 0 }}
- 77 |               transition={{ delay: 0.3 }}
- 78 |               className="bg-secondary/5 border border-border/40 rounded-[2.5rem] p-8 md:p-10"
- 79 |             >
- 80 |               <h2 className="text-xl font-black uppercase tracking-tight mb-8 flex items-center gap-3">
- 81 |                 <FiPackage className="text-primary" /> Order Summary
- 82 |               </h2>
- 83 |               <div className="space-y-6">
- 84 |                 {orderItems.map((item) => (
- 85 |                   <div key={`order-item-${item.id}`} className="flex justify-between items-center">
- 86 |                     <div className="flex gap-4">
- 87 |                       <div className="size-12 bg-background border border-border/40 rounded-xl flex items-center justify-center font-black text-xs text-muted-foreground">
- 88 |                         SR
- 89 |                       </div>
- 90 |                       <div>
- 91 |                         <p className="font-bold">{item.title}</p>
- 92 |                         <p className="text-xs text-muted-foreground uppercase tracking-widest">Qty: {item.quantity}</p>
- 93 |                       </div>
- 94 |                     </div>
- 95 |                     <p className="font-black">${item.price * item.quantity}</p>
- 96 |                   </div>
- 97 |                 ))}
- 98 |                 
- 99 |                 <Separator className="bg-border/40 my-6" />
-100 |                 
-101 |                 <div className="space-y-4">
-102 |                   <div className="flex justify-between text-sm font-medium">
-103 |                     <span className="text-muted-foreground">Subtotal</span>
-104 |                     <span>${subtotal}</span>
-105 |                   </div>
-106 |                   <div className="flex justify-between text-sm font-medium">
-107 |                     <span className="text-muted-foreground">Platform Fee</span>
-108 |                     <span>${platformFee}</span>
-109 |                   </div>
-110 |                   <div className="flex justify-between text-xl font-black pt-4">
-111 |                     <span>Total Amount</span>
-112 |                     <span className="text-primary">${total}</span>
-113 |                   </div>
-114 |                 </div>
-115 |               </div>
-116 |             </motion.div>
-117 | 
-118 |             <motion.div
-119 |               initial={{ opacity: 0, x: -20 }}
-120 |               animate={{ opacity: 1, x: 0 }}
-121 |               transition={{ delay: 0.4 }}
-122 |               className="bg-secondary/20 rounded-[2rem] p-8 flex flex-col sm:flex-row justify-between items-center gap-6"
-123 |             >
-124 |               <div className="flex items-center gap-4">
-125 |                 <div className="size-12 rounded-2xl bg-foreground text-background flex items-center justify-center">
-126 |                   <FiDownload className="size-6" />
-127 |                 </div>
-128 |                 <div>
-129 |                   <h3 className="font-black uppercase text-xs tracking-widest mb-1">Download Assets</h3>
-130 |                   <p className="text-sm text-muted-foreground font-medium">Access your files immediately in your dashboard.</p>
-131 |                 </div>
-132 |               </div>
-133 |               <Button variant="outline" className="rounded-xl font-bold uppercase tracking-tight py-6 px-8 border-foreground hover:bg-foreground hover:text-background transition-all">
-134 |                 Download Now
-135 |               </Button>
-136 |             </motion.div>
-137 |           </div>
-138 | 
-139 |           {/* Details Sidebar */}
-140 |           <div className="md:col-span-4 space-y-6">
-141 |             <motion.div
-142 |               initial={{ opacity: 0, x: 20 }}
-143 |               animate={{ opacity: 1, x: 0 }}
-144 |               transition={{ delay: 0.5 }}
-145 |               className="bg-foreground text-background rounded-[2.5rem] p-8"
-146 |             >
-147 |               <div className="space-y-8">
-148 |                 <div>
-149 |                   <p className="text-[10px] font-black uppercase tracking-widest text-background/50 mb-2">Order ID</p>
-150 |                   <p className="font-black tracking-tight">{orderId}</p>
-151 |                 </div>
-152 |                 <div>
-153 |                   <p className="text-[10px] font-black uppercase tracking-widest text-background/50 mb-2">Order Date</p>
-154 |                   <p className="font-black tracking-tight">{orderDate}</p>
-155 |                 </div>
-156 |                 <div>
-157 |                   <p className="text-[10px] font-black uppercase tracking-widest text-background/50 mb-2 flex items-center gap-1">
-158 |                     <FiCalendar className="size-3" /> Delivery
-159 |                   </p>
-160 |                   <p className="font-black tracking-tight text-primary">{deliveryDate}</p>
-161 |                 </div>
-162 |                 <div>
-163 |                   <p className="text-[10px] font-black uppercase tracking-widest text-background/50 mb-2 flex items-center gap-1">
-164 |                     <FiTruck className="size-3" /> Method
-165 |                   </p>
-166 |                   <p className="font-black tracking-tight uppercase">Digital Transfer</p>
-167 |                 </div>
-168 |               </div>
-169 |             </motion.div>
-170 | 
-171 |             <motion.div
-172 |               initial={{ opacity: 0, x: 20 }}
-173 |               animate={{ opacity: 1, x: 0 }}
-174 |               transition={{ delay: 0.6 }}
-175 |               className="p-8 border border-border/40 rounded-[2.5rem] bg-secondary/5"
-176 |             >
-177 |               <h4 className="font-black uppercase text-xs tracking-widest mb-4">Need Help?</h4>
-178 |               <p className="text-xs text-muted-foreground leading-relaxed">
-179 |                 Check our FAQ or join our community for quick assistance with your digital assets.
-180 |               </p>
-181 |             </motion.div>
-182 |           </div>
-183 |         </div>
-184 | 
-185 |         <motion.div
-186 |           initial={{ opacity: 0, y: 20 }}
-187 |           animate={{ opacity: 1, y: 0 }}
-188 |           transition={{ delay: 0.7 }}
-189 |           className="mt-16 text-center"
-190 |         >
-191 |           <Link 
-192 |             href="/product" 
-193 |             className="inline-flex items-center gap-3 text-sm font-black uppercase tracking-widest hover:text-primary transition-colors group"
-194 |           >
-195 |             <FiArrowRight className="rotate-180 group-hover:-translate-x-2 transition-transform" />
-196 |             Back to Marketplace
-197 |           </Link>
-198 |         </motion.div>
-199 |       </div>
-200 |     </main>
-201 |   );
-202 | }
-203 |
+ 1 | import { redirect } from 'next/navigation'
+ 2 | import { createClient } from '@/lib/supabase/server'
+ 3 | import OrderConfirmationClient from './order-confirmation-client'
+ 4 | 
+ 5 | export default async function OrderConfirmationPage({
+ 6 |   searchParams,
+ 7 | }: {
+ 8 |   searchParams: Promise<{ orderId?: string }>
+ 9 | }) {
+10 |   const { orderId } = await searchParams
+11 | 
+12 |   const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+13 |   if (!orderId || !uuidRegex.test(orderId)) redirect('/product')
+14 | 
+15 |   const supabase = await createClient()
+16 |   const { data: { user } } = await supabase.auth.getUser()
+17 | 
+18 |   if (!user) redirect('/login')
+19 | 
+20 |   const { data: order } = await supabase
+21 |     .from('orders')
+22 |     .select('*, order_items(*)')
+23 |     .eq('id', orderId)
+24 |     .eq('user_id', user.id)
+25 |     .single()
+26 | 
+27 |   if (!order || order.status !== 'completed') redirect('/product')
+28 | 
+29 |   return <OrderConfirmationClient order={order} />
+30 | }
+31 |
 ```
 
 ### File: `apps/web/app/product/[id]/page.tsx`
 
-> 203 lines | 9.8 KB
+> 226 lines | 9.7 KB
 
 ```tsx
-  1 | import React from "react";
-  2 | import { FiArrowLeft, FiShield, FiTag, FiCpu, FiLayers } from "react-icons/fi";
-  3 | import Link from "next/link";
-  4 | import {
-  5 |   Tooltip,
-  6 |   TooltipContent,
-  7 |   TooltipProvider,
-  8 |   TooltipTrigger,
-  9 | } from "@/components/ui/tooltip";
- 10 | import { CATEGORIES, MOCK_PRODUCTS } from "@/lib/data";
- 11 | import { ProductActions } from "@/components/product-actions";
- 12 | import { ReviewSection } from "@/components/review-section";
- 13 | import { RecentlyViewedTracker } from "@/components/recently-viewed-tracker";
- 14 | 
- 15 | export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
- 16 |   const { id } = await params;
- 17 |   const product = MOCK_PRODUCTS.find((p) => p.id === parseInt(id));
- 18 | 
- 19 |   if (!product) {
- 20 |     return (
- 21 |       <div className="min-h-screen flex flex-col items-center justify-center p-6">
- 22 |         <h1 className="text-4xl font-black mb-4">Product Not Found</h1>
- 23 |         <Link href="/product" className="px-6 py-3 bg-foreground text-background rounded-2xl font-bold">
- 24 |           Back to Shop
- 25 |         </Link>
- 26 |       </div>
- 27 |     );
- 28 |   }
+  1 | import React from 'react'
+  2 | import { notFound } from 'next/navigation'
+  3 | import { FiArrowLeft, FiShield, FiTag, FiCpu, FiLayers } from 'react-icons/fi'
+  4 | import Link from 'next/link'
+  5 | import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
+  6 | import { CATEGORIES } from '@/lib/data'
+  7 | import { ProductActions } from '@/components/product-actions'
+  8 | import { ReviewSection } from '@/components/review-section'
+  9 | import { RecentlyViewedTracker } from '@/components/recently-viewed-tracker'
+ 10 | import { createClient } from '@/lib/supabase/server'
+ 11 | import Image from 'next/image'
+ 12 | 
+ 13 | export default async function ProductDetailPage({
+ 14 |   params,
+ 15 | }: {
+ 16 |   params: Promise<{ id: string }>
+ 17 | }) {
+ 18 |   const { id } = await params
+ 19 |   const supabase = await createClient()
+ 20 | 
+ 21 |   const { data: product } = await supabase
+ 22 |     .from('products')
+ 23 |     .select('*')
+ 24 |     .eq('id', id)
+ 25 |     .eq('status', 'active')
+ 26 |     .single()
+ 27 | 
+ 28 |   if (!product) notFound()
  29 | 
- 30 |   // Related products logic
- 31 |   const finalRelated = MOCK_PRODUCTS
- 32 |     .filter((p) => p.id !== product.id)
- 33 |     .filter((p) => p.category === product.category)
- 34 |     .slice(0, 3);
- 35 | 
- 36 |   return (
- 37 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
- 38 |       <RecentlyViewedTracker productId={product.id} />
- 39 |       <div className="container mx-auto max-w-7xl">
- 40 |         {/* Navigation */}
- 41 |         <div className="mb-12">
- 42 |           <Link href="/product" className="group flex items-center gap-2 text-muted-foreground hover:text-foreground font-bold text-xs uppercase tracking-widest transition-colors">
- 43 |             <FiArrowLeft className="group-hover:-translate-x-1 transition-transform" /> Back to Collection
- 44 |           </Link>
- 45 |         </div>
- 46 | 
- 47 |         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 mb-32">
- 48 |           {/* Visual Showcase */}
- 49 |           <div className="relative">
- 50 |             <div className="aspect-square bg-secondary/20 rounded-[3rem] border border-border/40 flex items-center justify-center relative overflow-hidden group">
- 51 |                <span className="text-[12rem] font-black text-foreground/5 select-none transition-transform duration-700 group-hover:scale-110">SR</span>
- 52 |                
- 53 |                {/* Decorative floating elements */}
- 54 |                <div className="absolute top-10 right-10 size-20 rounded-full border border-primary/20 animate-pulse" />
- 55 |                <div className="absolute bottom-20 left-10 size-12 rounded-2xl border border-foreground/10 rotate-12" />
- 56 |                
- 57 |                {product.isSale && (
- 58 |                  <div className="absolute top-10 left-10 -rotate-12 group-hover:rotate-0 transition-transform">
- 59 |                     <span className="px-6 py-2 bg-red-500 text-white font-black text-sm uppercase tracking-widest rounded-xl shadow-2xl">
- 60 |                        Special Offer
- 61 |                     </span>
- 62 |                  </div>
- 63 |                )}
- 64 | 
- 65 |                <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none" />
- 66 |             </div>
- 67 |             
- 68 |             {/* Tech Stack Tags */}
- 69 |             <div className="mt-8 flex flex-wrap gap-3">
- 70 |                {product.tags?.map((tag, tIdx) => (
- 71 |                  <span key={`product-tag-${tag}-${tIdx}`} className="px-4 py-2 rounded-xl bg-secondary text-foreground text-[10px] font-black uppercase tracking-widest border border-border/40 flex items-center gap-2">
- 72 |                    <FiCpu className="size-3 text-primary" /> {tag}
- 73 |                  </span>
- 74 |                ))}
- 75 |             </div>
- 76 |           </div>
- 77 | 
- 78 |           {/* Product Info */}
- 79 |           <div className="flex flex-col">
- 80 |             <div>
- 81 |               <div className="flex items-center gap-4 mb-6 flex-wrap">
- 82 |                 <TooltipProvider>
- 83 |                   <Tooltip>
- 84 |                     <TooltipTrigger>
- 85 |                       <span className="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest border border-primary/20 cursor-help">
- 86 |                         {product.category}
- 87 |                       </span>
- 88 |                     </TooltipTrigger>
- 89 |                     <TooltipContent className="bg-foreground text-background font-bold text-[10px] uppercase tracking-widest p-3">
- 90 |                       <p>{CATEGORIES.find(c => c.name === product.category)?.description}</p>
- 91 |                     </TooltipContent>
- 92 |                   </Tooltip>
- 93 |                 </TooltipProvider>
- 94 | 
- 95 |                 {product.isNew && (
- 96 |                   <span className="px-4 py-1.5 rounded-full bg-blue-500 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-500/20">
- 97 |                     New Arrival
- 98 |                   </span>
- 99 |                 )}
-100 |                 
-101 |                 {product.isSale && (
-102 |                   <span className="px-4 py-1.5 rounded-full bg-red-500 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-red-500/20">
-103 |                     Sale -{product.discount}%
-104 |                   </span>
-105 |                 )}
-106 |                 
-107 |                 {product.popularity && product.popularity > 110 && (
-108 |                   <span className="px-4 py-1.5 rounded-full bg-amber-500 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-amber-500/20">
-109 |                     Popular Choice
-110 |                   </span>
-111 |                 )}
-112 | 
-113 |                 <span className="text-muted-foreground font-medium text-sm flex items-center gap-1">
-114 |                    <FiTag className="size-3" /> Digital License
-115 |                 </span>
-116 |               </div>
-117 |               
-118 |               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-none uppercase">
-119 |                 {product.title}
-120 |               </h1>
-121 | 
-122 |               <div className="flex items-baseline gap-4 mb-10 border-b border-border/40 pb-10">
-123 |                 <TooltipProvider>
-124 |                   <Tooltip>
-125 |                     <TooltipTrigger>
-126 |                       <span className="text-6xl font-black tracking-tighter text-foreground cursor-help">
-127 |                         ${product.price}
-128 |                       </span>
-129 |                     </TooltipTrigger>
-130 |                     <TooltipContent className="bg-foreground text-background font-bold text-[10px] uppercase tracking-widest p-4">
-131 |                       <p>Standard Digital License. Includes source code and lifetime updates.</p>
-132 |                     </TooltipContent>
-133 |                   </Tooltip>
-134 |                 </TooltipProvider>
-135 |                 <span className="text-muted-foreground font-bold uppercase tracking-widest text-xs">USD One-Time Payment</span>
-136 |               </div>
-137 |             </div>
-138 | 
-139 |             <div className="space-y-12">
-140 |               <div className="space-y-6">
-141 |                 <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Overview</h3>
-142 |                 <p className="text-xl text-muted-foreground leading-relaxed font-medium">
-143 |                   {product.description}
-144 |                 </p>
-145 |               </div>
+ 30 |   const { data: relatedProducts } = await supabase
+ 31 |     .from('products')
+ 32 |     .select('*')
+ 33 |     .eq('status', 'active')
+ 34 |     .eq('category', product.category)
+ 35 |     .neq('id', product.id)
+ 36 |     .limit(3)
+ 37 | 
+ 38 |   const finalRelated = relatedProducts ?? []
+ 39 | 
+ 40 |   const coverUrl = product.cover_r2_key
+ 41 |     ? `/api/cover?key=${encodeURIComponent(product.cover_r2_key)}`
+ 42 |     : null
+ 43 | 
+ 44 |   return (
+ 45 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
+ 46 |       <RecentlyViewedTracker productId={product.id} />
+ 47 |       <div className="container mx-auto max-w-7xl">
+ 48 |         <div className="mb-12">
+ 49 |           <Link
+ 50 |             href="/product"
+ 51 |             className="group flex items-center gap-2 text-muted-foreground hover:text-foreground font-bold text-xs uppercase tracking-widest transition-colors"
+ 52 |           >
+ 53 |             <FiArrowLeft className="group-hover:-translate-x-1 transition-transform" />
+ 54 |             Back to Collection
+ 55 |           </Link>
+ 56 |         </div>
+ 57 | 
+ 58 |         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 mb-32">
+ 59 |           {/* Visual Showcase */}
+ 60 |           <div className="relative">
+ 61 |             <div className="aspect-square bg-secondary/20 rounded-[3rem] border border-border/40 flex items-center justify-center relative overflow-hidden group">
+ 62 |               {coverUrl ? (
+ 63 |                 <Image
+ 64 |                   src={coverUrl}
+ 65 |                   alt={product.title}
+ 66 |                   fill
+ 67 |                   className="object-cover"
+ 68 |                   priority
+ 69 |                 />
+ 70 |               ) : (
+ 71 |                 <span className="text-[12rem] font-black text-foreground/5 select-none transition-transform duration-700 group-hover:scale-110">
+ 72 |                   SR
+ 73 |                 </span>
+ 74 |               )}
+ 75 |               {product.is_sale && (
+ 76 |                 <div className="absolute top-10 left-10 -rotate-12 group-hover:rotate-0 transition-transform z-10">
+ 77 |                   <span className="px-6 py-2 bg-red-500 text-white font-black text-sm uppercase tracking-widest rounded-xl shadow-2xl">
+ 78 |                     Special Offer
+ 79 |                   </span>
+ 80 |                 </div>
+ 81 |               )}
+ 82 |               <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent pointer-events-none" />
+ 83 |             </div>
+ 84 | 
+ 85 |             <div className="mt-8 flex flex-wrap gap-3">
+ 86 |               {product.tags?.map((tag: string, tIdx: number) => (
+ 87 |                 <span
+ 88 |                   key={`product-tag-${tag}-${tIdx}`}
+ 89 |                   className="px-4 py-2 rounded-xl bg-secondary text-foreground text-[10px] font-black uppercase tracking-widest border border-border/40 flex items-center gap-2"
+ 90 |                 >
+ 91 |                   <FiCpu className="size-3 text-primary" /> {tag}
+ 92 |                 </span>
+ 93 |               ))}
+ 94 |             </div>
+ 95 |           </div>
+ 96 | 
+ 97 |           {/* Product Info */}
+ 98 |           <div className="flex flex-col">
+ 99 |             <div>
+100 |               <div className="flex items-center gap-4 mb-6 flex-wrap">
+101 |                 <TooltipProvider>
+102 |                   <Tooltip>
+103 |                     <TooltipTrigger>
+104 |                       <span className="px-4 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest border border-primary/20 cursor-help">
+105 |                         {product.category}
+106 |                       </span>
+107 |                     </TooltipTrigger>
+108 |                     <TooltipContent className="bg-foreground text-background font-bold text-[10px] uppercase tracking-widest p-3">
+109 |                       <p>{CATEGORIES.find((c) => c.name === product.category)?.description}</p>
+110 |                     </TooltipContent>
+111 |                   </Tooltip>
+112 |                 </TooltipProvider>
+113 |                 {product.is_new && (
+114 |                   <span className="px-4 py-1.5 rounded-full bg-blue-500 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-500/20">
+115 |                     New Arrival
+116 |                   </span>
+117 |                 )}
+118 |                 {product.is_sale && (
+119 |                   <span className="px-4 py-1.5 rounded-full bg-red-500 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-red-500/20">
+120 |                     Sale -{product.discount}%
+121 |                   </span>
+122 |                 )}
+123 |                 {product.popularity > 110 && (
+124 |                   <span className="px-4 py-1.5 rounded-full bg-amber-500 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-amber-500/20">
+125 |                     Popular Choice
+126 |                   </span>
+127 |                 )}
+128 |                 <span className="text-muted-foreground font-medium text-sm flex items-center gap-1">
+129 |                   <FiTag className="size-3" /> Digital License
+130 |                 </span>
+131 |               </div>
+132 | 
+133 |               <h1 className="text-4xl sm:text-5xl md:text-7xl font-black tracking-tighter mb-8 leading-none uppercase">
+134 |                 {product.title}
+135 |               </h1>
+136 | 
+137 |               <div className="flex items-baseline gap-4 mb-10 border-b border-border/40 pb-10">
+138 |                 <span className="text-6xl font-black tracking-tighter text-foreground">
+139 |                   ${product.price}
+140 |                 </span>
+141 |                 <span className="text-muted-foreground font-bold uppercase tracking-widest text-xs">
+142 |                   USD One-Time Payment
+143 |                 </span>
+144 |               </div>
+145 |             </div>
 146 | 
-147 |               <div className="space-y-6">
-148 |                 <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Premium Features</h3>
-149 |                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-150 |                   {product.features?.map((feature, fIdx) => (
-151 |                     <div key={`feat-${feature}-${fIdx}`} className="flex items-center gap-3 p-4 rounded-2xl bg-secondary/40 border border-border/20 group hover:border-primary/40 transition-colors">
-152 |                       <div className="size-8 rounded-xl bg-background flex items-center justify-center text-primary border border-border/40 group-hover:bg-primary group-hover:text-background transition-colors">
-153 |                         <FiLayers className="size-4" />
-154 |                       </div>
-155 |                       <span className="font-bold text-sm">{feature}</span>
-156 |                     </div>
-157 |                   ))}
-158 |                 </div>
-159 |               </div>
-160 | 
-161 |               <ProductActions productId={product.id} />
-162 |             </div>
-163 |           </div>
-164 |         </div>
-165 | 
-166 |         <ReviewSection productId={product.id} />
-167 | 
-168 |         {/* Related Products */}
-169 |         <section className="border-t border-border/40 pt-20">
-170 |           <div className="flex justify-between items-end mb-12">
-171 |              <div>
-172 |                 <h2 className="text-3xl font-black tracking-tighter uppercase mb-2">Related Assets</h2>
-173 |                 <p className="text-muted-foreground font-medium">Complement your project with these hand-picked assets.</p>
-174 |              </div>
-175 |              <Link href="/product" className="hidden sm:flex items-center gap-2 font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors">
-176 |                Explore All <FiLayers className="size-4" />
-177 |              </Link>
-178 |           </div>
-179 | 
-180 |           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-181 |             {finalRelated.map((p) => (
-182 |               <Link
-183 |                 key={`related-product-${p.id}`}
-184 |                 href={`/product/${p.id}`}
-185 |                 className="group p-8 border border-border/40 rounded-[2.5rem] bg-secondary/5 hover:bg-background transition-all hover:shadow-xl hover:border-primary/20"
-186 |               >
-187 |                 <div className="aspect-[4/3] bg-card rounded-2xl flex items-center justify-center text-foreground/5 font-black text-4xl mb-6 group-hover:text-primary/5 transition-colors">
-188 |                   SR
-189 |                 </div>
-190 |                 <div className="flex justify-between items-start gap-4 mb-4">
-191 |                   <h4 className="font-bold text-lg tracking-tight group-hover:text-primary transition-colors">{p.title}</h4>
-192 |                   <span className="font-black text-xl">${p.price}</span>
-193 |                 </div>
-194 |                 <p className="text-muted-foreground text-xs font-medium line-clamp-2">{p.description}</p>
-195 |               </Link>
-196 |             ))}
-197 |           </div>
-198 |         </section>
-199 |       </div>
-200 |     </main>
-201 |   );
-202 | }
-203 |
+147 |             <div className="space-y-12">
+148 |               <div className="space-y-6">
+149 |                 <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+150 |                   Overview
+151 |                 </h3>
+152 |                 <p className="text-xl text-muted-foreground leading-relaxed font-medium">
+153 |                   {product.description}
+154 |                 </p>
+155 |               </div>
+156 |               <div className="space-y-6">
+157 |                 <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+158 |                   Premium Features
+159 |                 </h3>
+160 |                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+161 |                   {product.features?.map((feature: string, fIdx: number) => (
+162 |                     <div
+163 |                       key={`feat-${feature}-${fIdx}`}
+164 |                       className="flex items-center gap-3 p-4 rounded-2xl bg-secondary/40 border border-border/20 group hover:border-primary/40 transition-colors"
+165 |                     >
+166 |                       <div className="size-8 rounded-xl bg-background flex items-center justify-center text-primary border border-border/40 group-hover:bg-primary group-hover:text-background transition-colors">
+167 |                         <FiLayers className="size-4" />
+168 |                       </div>
+169 |                       <span className="font-bold text-sm">{feature}</span>
+170 |                     </div>
+171 |                   ))}
+172 |                 </div>
+173 |               </div>
+174 |               <ProductActions product={product} />
+175 |             </div>
+176 |           </div>
+177 |         </div>
+178 | 
+179 |         <ReviewSection productId={product.id} />
+180 | 
+181 |         {/* Related Products */}
+182 |         <section className="border-t border-border/40 pt-20">
+183 |           <div className="flex justify-between items-end mb-12">
+184 |             <div>
+185 |               <h2 className="text-3xl font-black tracking-tighter uppercase mb-2">
+186 |                 Related Assets
+187 |               </h2>
+188 |               <p className="text-muted-foreground font-medium">
+189 |                 Complement your project with these hand-picked assets.
+190 |               </p>
+191 |             </div>
+192 |             <Link
+193 |               href="/product"
+194 |               className="hidden sm:flex items-center gap-2 font-bold text-xs uppercase tracking-widest hover:text-primary transition-colors"
+195 |             >
+196 |               Explore All <FiLayers className="size-4" />
+197 |             </Link>
+198 |           </div>
+199 |           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+200 |             {finalRelated.map((p: any) => (
+201 |               <Link
+202 |                 key={`related-product-${p.id}`}
+203 |                 href={`/product/${p.id}`}
+204 |                 className="group p-8 border border-border/40 rounded-[2.5rem] bg-secondary/5 hover:bg-background transition-all hover:shadow-xl hover:border-primary/20"
+205 |               >
+206 |                 <div className="aspect-[4/3] bg-card rounded-2xl flex items-center justify-center text-foreground/5 font-black text-4xl mb-6 group-hover:text-primary/5 transition-colors">
+207 |                   SR
+208 |                 </div>
+209 |                 <div className="flex justify-between items-start gap-4 mb-4">
+210 |                   <h4 className="font-bold text-lg tracking-tight group-hover:text-primary transition-colors">
+211 |                     {p.title}
+212 |                   </h4>
+213 |                   <span className="font-black text-xl">${p.price}</span>
+214 |                 </div>
+215 |                 <p className="text-muted-foreground text-xs font-medium line-clamp-2">
+216 |                   {p.description}
+217 |                 </p>
+218 |               </Link>
+219 |             ))}
+220 |           </div>
+221 |         </section>
+222 |       </div>
+223 |     </main>
+224 |   )
+225 | }
+226 |
 ```
 
 ### File: `apps/web/app/product/page.tsx`
 
-> 81 lines | 3.3 KB
+> 85 lines | 3.1 KB
 
 ```tsx
- 1 | import React, { Suspense } from "react";
- 2 | import { MOCK_PRODUCTS } from "@/lib/data";
- 3 | import { ProductFilterSidebar } from "@/components/product-filter-sidebar";
- 4 | import { ProductSearchSort } from "@/components/product-search-sort";
- 5 | import { ProductList } from "@/components/product-list";
- 6 | import { RecentlyViewedList } from "@/components/recently-viewed-list";
- 7 | import { SkeletonCard } from "@/components/skeleton-card";
+ 1 | import React, { Suspense } from 'react'
+ 2 | import { createClient } from '@/lib/supabase/server'
+ 3 | import { ProductFilterSidebar } from '@/components/product-filter-sidebar'
+ 4 | import { ProductSearchSort } from '@/components/product-search-sort'
+ 5 | import { ProductList } from '@/components/product-list'
+ 6 | import { RecentlyViewedList } from '@/components/recently-viewed-list'
+ 7 | import { SkeletonCard } from '@/components/skeleton-card'
  8 | 
- 9 | const ITEMS_PER_PAGE = 6;
+ 9 | const ITEMS_PER_PAGE = 6
 10 | 
 11 | export default async function ProductPage({
 12 |   searchParams,
 13 | }: {
-14 |   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+14 |   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 15 | }) {
-16 |   const params = await searchParams;
-17 |   const selectedCategory = (params.category as string) || "All";
-18 |   const selectedSubcategory = (params.subcategory as string) || "All";
-19 |   const sortBy = (params.sort as string) || "newest";
-20 |   const searchQuery = (params.q as string) || "";
-21 |   const currentPage = parseInt((params.page as string) || "1");
+16 |   const params = await searchParams
+17 |   const selectedCategory = (params.category as string) || 'All'
+18 |   const selectedSubcategory = (params.subcategory as string) || 'All'
+19 |   const sortBy = (params.sort as string) || 'newest'
+20 |   const searchQuery = (params.q as string) || ''
+21 |   const currentPage = parseInt((params.page as string) || '1')
 22 | 
-23 |   // Filtering Logic
-24 |   const filteredProducts = MOCK_PRODUCTS.filter((product) => {
-25 |     if (selectedCategory !== "All" && product.category !== selectedCategory) return false;
-26 |     if (selectedCategory === "Website" && selectedSubcategory !== "All" && product.subcategory !== selectedSubcategory) return false;
-27 |     if (searchQuery) {
-28 |       const query = searchQuery.toLowerCase();
-29 |       if (!product.title.toLowerCase().includes(query) && 
-30 |           !product.description.toLowerCase().includes(query) &&
-31 |           !product.tags?.some(tag => tag.toLowerCase().includes(query))) {
-32 |         return false;
-33 |       }
-34 |     }
-35 |     return true;
-36 |   });
-37 | 
-38 |   // Sorting Logic
-39 |   const sortedProducts = [...filteredProducts].sort((a, b) => {
-40 |     if (sortBy === "price_asc") return a.price - b.price;
-41 |     if (sortBy === "price_desc") return b.price - a.price;
-42 |     if (sortBy === "popularity") return (b as any).popularity - (a as any).popularity;
-43 |     if (sortBy === "newest") return new Date(b.date).getTime() - new Date(a.date).getTime();
-44 |     return 0;
-45 |   });
-46 | 
-47 |   const totalPages = Math.ceil(sortedProducts.length / ITEMS_PER_PAGE);
-48 |   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-49 |   const paginatedProducts = sortedProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-50 | 
-51 |   return (
-52 |     <main className="relative w-full min-h-screen bg-background flex flex-col pt-24 px-4 sm:px-6 lg:px-8 pb-20 selection:bg-foreground selection:text-background overflow-hidden">
-53 |       <div className="container mx-auto max-w-7xl">
-54 |         <Suspense fallback={<div className="h-20 w-full bg-secondary/10 animate-pulse rounded-full mb-12" />}>
-55 |           <ProductSearchSort />
-56 |         </Suspense>
-57 | 
-58 |         <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
-59 |           <Suspense fallback={<div className="w-64 h-[500px] bg-secondary/5 animate-pulse rounded-[2rem]" />}>
-60 |             <ProductFilterSidebar />
-61 |           </Suspense>
-62 | 
-63 |           <Suspense fallback={
-64 |             <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
-65 |               {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
-66 |             </div>
-67 |           }>
-68 |             <ProductList 
-69 |               products={paginatedProducts} 
-70 |               currentPage={currentPage} 
-71 |               totalPages={totalPages} 
-72 |             />
-73 |           </Suspense>
-74 |         </div>
-75 | 
-76 |         <RecentlyViewedList />
-77 |       </div>
-78 |     </main>
-79 |   );
-80 | }
-81 |
+23 |   const supabase = await createClient()
+24 |   let query = supabase
+25 |     .from('products')
+26 |     .select('*')
+27 |     .eq('status', 'active')
+28 | 
+29 |   if (selectedCategory !== 'All') {
+30 |     query = query.eq('category', selectedCategory)
+31 |   }
+32 |   if (
+33 |     selectedCategory === 'Website' &&
+34 |     selectedSubcategory !== 'All'
+35 |   ) {
+36 |     query = query.eq('subcategory', selectedSubcategory)
+37 |   }
+38 |   if (searchQuery) {
+39 |     query = query.or(
+40 |       `title.ilike.%${searchQuery}%,description.ilike.%${searchQuery}%`
+41 |     )
+42 |   }
+43 | 
+44 |   if (sortBy === 'price_asc') query = query.order('price', { ascending: true })
+45 |   else if (sortBy === 'price_desc') query = query.order('price', { ascending: false })
+46 |   else if (sortBy === 'popularity') query = query.order('popularity', { ascending: false })
+47 |   else query = query.order('created_at', { ascending: false })
+48 | 
+49 |   const { data: allProducts } = await query
+50 |   const products = allProducts ?? []
+51 | 
+52 |   const totalPages = Math.ceil(products.length / ITEMS_PER_PAGE)
+53 |   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
+54 |   const paginatedProducts = products.slice(startIndex, startIndex + ITEMS_PER_PAGE)
+55 | 
+56 |   return (
+57 |     <main className="relative w-full min-h-screen bg-background flex flex-col pt-24 px-4 sm:px-6 lg:px-8 pb-20 selection:bg-foreground selection:text-background overflow-hidden">
+58 |       <div className="container mx-auto max-w-7xl">
+59 |         <Suspense fallback={<div className="h-20 w-full bg-secondary/10 animate-pulse rounded-full mb-12" />}>
+60 |           <ProductSearchSort />
+61 |         </Suspense>
+62 |         <div className="flex flex-col lg:flex-row gap-8 lg:gap-10">
+63 |           <Suspense fallback={<div className="w-64 h-[500px] bg-secondary/5 animate-pulse rounded-[2rem]" />}>
+64 |             <ProductFilterSidebar />
+65 |           </Suspense>
+66 |           <Suspense
+67 |             fallback={
+68 |               <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-8">
+69 |                 {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
+70 |               </div>
+71 |             }
+72 |           >
+73 |             <ProductList
+74 |               products={paginatedProducts}
+75 |               currentPage={currentPage}
+76 |               totalPages={totalPages}
+77 |             />
+78 |           </Suspense>
+79 |         </div>
+80 |         <RecentlyViewedList />
+81 |       </div>
+82 |     </main>
+83 |   )
+84 | }
+85 |
 ```
 
 ### File: `apps/web/app/profile/loading.tsx`
@@ -2521,7 +2981,7 @@ solorisk/
 
 ### File: `apps/web/app/profile/page.tsx`
 
-> 531 lines | 25.5 KB
+> 628 lines | 28.7 KB
 
 ```tsx
   1 | "use client";
@@ -2570,491 +3030,588 @@ solorisk/
  44 |   order_items: OrderItem[];
  45 | }
  46 | 
- 47 | export default function ProfilePage() {
- 48 |   const { user, profile, role, signOut, isLoading, updateProfile } = useAuth();
- 49 |   const [activeTab, setActiveTab] = useState("overview");
- 50 |   
- 51 |   // Data state
- 52 |   const [orders, setOrders] = useState<Order[]>([]);
- 53 |   const [isOrdersLoading, setIsOrdersLoading] = useState(true);
- 54 |   
- 55 |   // Edit state
- 56 |   const [isEditing, setIsEditing] = useState(false);
- 57 |   const [editForm, setEditForm] = useState({ full_name: "", avatar_url: "" });
- 58 |   const [isSaving, setIsSaving] = useState(false);
- 59 | 
- 60 |   // Fetch orders
- 61 |   React.useEffect(() => {
- 62 |     async function fetchOrders() {
- 63 |       if (!user) return;
- 64 |       
- 65 |       try {
- 66 |         setIsOrdersLoading(true);
- 67 |         const supabase = createClient();
- 68 |         
- 69 |         const { data, error } = await supabase
- 70 |           .from('orders')
- 71 |           .select('*, order_items(*)')
- 72 |           .eq('user_id', user.id)
- 73 |           .order('created_at', { ascending: false });
- 74 |           
- 75 |         if (error) throw error;
- 76 |         setOrders(data || []);
- 77 |       } catch (err) {
- 78 |         console.error("Error fetching orders:", err);
- 79 |       } finally {
- 80 |         setIsOrdersLoading(false);
- 81 |       }
- 82 |     }
- 83 |     
- 84 |     fetchOrders();
- 85 |   }, [user]);
- 86 | 
- 87 |   // Initialize edit form when entering edit mode
- 88 |   const handleEditClick = () => {
- 89 |     setEditForm({
- 90 |       full_name: profile?.full_name || "",
- 91 |       avatar_url: profile?.avatar_url || ""
- 92 |     });
- 93 |     setIsEditing(true);
- 94 |   };
+ 47 | function DownloadsTab({ userId }: { userId: string }) {
+ 48 |   const [purchases, setPurchases] = React.useState<any[]>([])
+ 49 |   const [loading, setLoading] = React.useState(true)
+ 50 |   const [downloading, setDownloading] = React.useState<string | null>(null)
+ 51 | 
+ 52 |   React.useEffect(() => {
+ 53 |     async function fetchPurchases() {
+ 54 |       const supabase = createClient()
+ 55 |       const { data } = await supabase
+ 56 |         .from('user_purchases')
+ 57 |         .select('*, products(id, title, category)')
+ 58 |         .eq('user_id', userId)
+ 59 |         .order('created_at', { ascending: false })
+ 60 |       setPurchases(data ?? [])
+ 61 |       setLoading(false)
+ 62 |     }
+ 63 |     fetchPurchases()
+ 64 |   }, [userId])
+ 65 | 
+ 66 |   const handleDownload = async (productId: string) => {
+ 67 |     setDownloading(productId)
+ 68 |     try {
+ 69 |       const res = await fetch(`/api/download?productId=${productId}`)
+ 70 |       if (res.redirected) {
+ 71 |         window.location.href = res.url
+ 72 |       } else if (!res.ok) {
+ 73 |         const err = await res.json()
+ 74 |         alert(err.error || 'Download failed')
+ 75 |       }
+ 76 |     } catch {
+ 77 |       alert('Download failed')
+ 78 |     } finally {
+ 79 |       setDownloading(null)
+ 80 |     }
+ 81 |   }
+ 82 | 
+ 83 |   if (loading) {
+ 84 |     return (
+ 85 |       <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+ 86 |         <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Downloads</h3>
+ 87 |         <div className="space-y-4">
+ 88 |           {[1, 2].map((i) => (
+ 89 |             <div key={i} className="h-20 bg-secondary/20 rounded-2xl animate-pulse" />
+ 90 |           ))}
+ 91 |         </div>
+ 92 |       </div>
+ 93 |     )
+ 94 |   }
  95 | 
- 96 |   const handleSaveProfile = async () => {
- 97 |     try {
- 98 |       setIsSaving(true);
- 99 |       await updateProfile(editForm);
-100 |       setIsEditing(false);
-101 |     } catch (error) {
-102 |       console.error("Failed to save profile:", error);
-103 |     } finally {
-104 |       setIsSaving(false);
-105 |     }
-106 |   };
-107 | 
-108 |   if (isLoading) {
-109 |     return (
-110 |       <div className="min-h-screen flex items-center justify-center">
-111 |         <motion.div 
-112 |           animate={{ rotate: 360 }}
-113 |           transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-114 |           className="size-8 border-b-2 border-primary rounded-full"
-115 |         />
-116 |       </div>
-117 |     );
-118 |   }
-119 | 
-120 |   if (!user) {
-121 |     return (
-122 |       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-123 |         <div className="size-20 rounded-3xl bg-secondary/20 flex items-center justify-center mb-6">
-124 |           <Shield className="size-10 text-muted-foreground" />
-125 |         </div>
-126 |         <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Access Denied</h1>
-127 |         <p className="text-muted-foreground mb-8 max-w-sm">Please sign in to view your profile and purchase history.</p>
-128 |         <Link href="/login">
-129 |           <Button className="rounded-xl px-8 h-12 font-bold uppercase tracking-widest gap-2">
-130 |             Sign In <ArrowRight className="size-4" />
-131 |           </Button>
-132 |         </Link>
-133 |       </div>
-134 |     );
-135 |   }
-136 | 
-137 |   return (
-138 |     <main className="min-h-screen bg-background pt-32 pb-20">
-139 |       <div className="container mx-auto px-4 md:px-6">
-140 |         <motion.div
-141 |           initial={{ opacity: 0, x: -10 }}
-142 |           animate={{ opacity: 1, x: 0 }}
-143 |           className="mb-8"
-144 |         >
-145 |           <Link 
-146 |             href="/" 
-147 |             className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors group"
-148 |           >
-149 |             <ArrowLeft className="size-4 group-hover:-translate-x-1 transition-transform" />
-150 |             Back to Marketplace
-151 |           </Link>
-152 |         </motion.div>
-153 |         
-154 |         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-155 |           
-156 |           {/* Sidebar / User Info */}
-157 |           <motion.div 
-158 |             initial={{ opacity: 0, x: -20 }}
-159 |             animate={{ opacity: 1, x: 0 }}
-160 |             className="lg:col-span-4 space-y-6"
-161 |           >
-162 |             <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 shadow-xl">
-163 |               <div className="flex flex-col items-center text-center mb-8">
-164 |                 <div className="relative mb-4">
-165 |                   <div className="size-24 rounded-3xl bg-primary/10 flex items-center justify-center overflow-hidden border-2 border-primary/20">
-166 |                     {profile?.avatar_url ? (
-167 |                       <Image 
-168 |                         src={profile.avatar_url} 
-169 |                         alt={profile.full_name || 'User'} 
-170 |                         width={96} 
-171 |                         height={96}
-172 |                         className="object-cover"
-173 |                       />
-174 |                     ) : (
-175 |                       <User className="size-10 text-primary" />
-176 |                     )}
-177 |                   </div>
-178 |                   {role === 'admin' && (
-179 |                     <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
-180 |                       Admin
-181 |                     </div>
-182 |                   )}
-183 |                 </div>
-184 |                 <h2 className="text-2xl font-black tracking-tighter uppercase mb-1">
-185 |                   {profile?.full_name || "New Explorer"}
-186 |                 </h2>
-187 |                 <p className="text-sm text-muted-foreground font-medium flex items-center gap-1.5">
-188 |                   <Mail className="size-3" /> {user.email}
-189 |                 </p>
-190 |                 <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-widest mt-4">
-191 |                   Joined {formatDate(profile?.created_at || new Date().toISOString())}
-192 |                 </p>
-193 |               </div>
-194 | 
-195 |               <nav className="space-y-1">
-196 |                 {[
-197 |                   { id: "overview", label: "Overview", icon: User },
-198 |                   { id: "orders", label: "Purchase History", icon: ShoppingBag },
-199 |                   { id: "downloads", label: "Downloads", icon: Download },
-200 |                   { id: "wishlist", label: "Wishlist", icon: Heart },
-201 |                   { id: "activity", label: "Recent Activity", icon: Activity },
-202 |                   { id: "settings", label: "Account Settings", icon: Settings },
-203 |                 ].map((tab) => (
-204 |                   <button
-205 |                     key={tab.id}
-206 |                     onClick={() => setActiveTab(tab.id)}
-207 |                     className={cn(
-208 |                       "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all",
-209 |                       activeTab === tab.id 
-210 |                         ? "bg-primary text-primary-foreground shadow-md"
-211 |                         : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
-212 |                     )}
-213 |                   >
-214 |                     <tab.icon className="size-4" />
-215 |                     {tab.label}
-216 |                   </button>
-217 |                 ))}
-218 |                 <button 
-219 |                   onClick={() => signOut()}
-220 |                   className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-destructive hover:bg-destructive/10 transition-all mt-4"
-221 |                 >
-222 |                   <LogOut className="size-4" />
-223 |                   Logout
-224 |                 </button>
-225 |               </nav>
-226 |             </div>
-227 | 
-228 |             {role === 'admin' && (
-229 |               <Link href="/admin" className="block">
-230 |                 <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 hover:bg-primary/10 transition-colors group">
-231 |                   <div className="flex items-center justify-between mb-2">
-232 |                     <Shield className="size-5 text-primary" />
-233 |                     <ExternalLink className="size-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
-234 |                   </div>
-235 |                   <h3 className="font-black text-sm uppercase tracking-widest text-primary">Admin Dashboard</h3>
-236 |                   <p className="text-xs text-primary/70 mt-1">Manage products, orders, and users.</p>
-237 |                 </div>
-238 |               </Link>
-239 |             )}
-240 |           </motion.div>
-241 | 
-242 |           {/* Main Content Area */}
-243 |           <motion.div 
-244 |             key={activeTab}
-245 |             initial={{ opacity: 0, y: 20 }}
-246 |             animate={{ opacity: 1, y: 0 }}
-247 |             className="lg:col-span-8"
-248 |           >
-249 |             {activeTab === "overview" && (
-250 |               <div className="space-y-8">
-251 |                 <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-252 |                   <div className="flex items-center justify-between mb-6">
-253 |                     <h3 className="text-xl font-black uppercase tracking-tighter">Profile Overview</h3>
-254 |                     {!isEditing ? (
-255 |                       <button 
-256 |                         onClick={handleEditClick}
-257 |                         className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary hover:underline"
-258 |                       >
-259 |                         <Edit2 className="size-3" /> Edit Profile
-260 |                       </button>
-261 |                     ) : (
-262 |                       <div className="flex items-center gap-2">
-263 |                         <button 
-264 |                           onClick={() => setIsEditing(false)}
-265 |                           className="flex items-center gap-1 text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-foreground"
-266 |                           disabled={isSaving}
-267 |                         >
-268 |                           <X className="size-3" /> Cancel
-269 |                         </button>
-270 |                         <button 
-271 |                           onClick={handleSaveProfile}
-272 |                           className="flex items-center gap-1 text-xs font-black uppercase tracking-widest text-emerald-600 hover:text-emerald-500"
-273 |                           disabled={isSaving}
-274 |                         >
-275 |                           {isSaving ? (
-276 |                             <motion.div 
-277 |                               animate={{ rotate: 360 }}
-278 |                               transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-279 |                               className="size-3 border-b-2 border-emerald-600 rounded-full"
-280 |                             />
-281 |                           ) : (
-282 |                             <Check className="size-3" />
-283 |                           )}
-284 |                           Save
-285 |                         </button>
-286 |                       </div>
-287 |                     )}
-288 |                   </div>
-289 |                   
-290 |                   {isEditing ? (
-291 |                     <div className="grid grid-cols-1 gap-6">
-292 |                       <div className="space-y-2">
-293 |                         <label htmlFor="fullName" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Full Name</label>
-294 |                         <input 
-295 |                           id="fullName"
-296 |                           type="text" 
-297 |                           value={editForm.full_name}
-298 |                           onChange={(e) => setEditForm(prev => ({ ...prev, full_name: e.target.value }))}
-299 |                           className="w-full bg-secondary/20 border border-border/40 rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary/50"
-300 |                           placeholder="Enter your full name"
-301 |                         />
-302 |                       </div>
-303 |                       <div className="space-y-2">
-304 |                         <label htmlFor="avatarUrl" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Avatar URL</label>
-305 |                         <input 
-306 |                           id="avatarUrl"
-307 |                           type="text" 
-308 |                           value={editForm.avatar_url}
-309 |                           onChange={(e) => setEditForm(prev => ({ ...prev, avatar_url: e.target.value }))}
-310 |                           className="w-full bg-secondary/20 border border-border/40 rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary/50"
-311 |                           placeholder="https://example.com/avatar.png"
-312 |                         />
-313 |                       </div>
-314 |                     </div>
-315 |                   ) : (
-316 |                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-317 |                       <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
-318 |                         <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Full Name</p>
-319 |                         <p className="font-bold">{profile?.full_name || "Not set"}</p>
-320 |                       </div>
-321 |                       <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
-322 |                         <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Email Address</p>
-323 |                         <p className="font-bold">{user.email}</p>
-324 |                       </div>
-325 |                     </div>
-326 |                   )}
-327 |                 </div>
-328 | 
-329 |                 <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-330 |                   <div className="flex items-center justify-between mb-6">
-331 |                     <h3 className="text-xl font-black uppercase tracking-tighter">Recent Orders</h3>
-332 |                     <button 
-333 |                       onClick={() => setActiveTab("orders")}
-334 |                       className="text-xs font-black uppercase tracking-widest text-primary hover:underline"
-335 |                     >
-336 |                       View All
-337 |                     </button>
-338 |                   </div>
-339 |                   <div className="space-y-4">
-340 |                     {isOrdersLoading ? (
-341 |                       <div className="space-y-4">
-342 |                         {[1, 2].map(i => (
-343 |                           <div key={i} className="h-16 bg-secondary/20 rounded-2xl animate-pulse" />
-344 |                         ))}
-345 |                       </div>
-346 |                     ) : orders.length > 0 ? (
-347 |                       orders.slice(0, 3).map((order) => (
-348 |                         <div key={order.id} className="flex items-center justify-between p-4 rounded-2xl border border-border/40 hover:bg-secondary/10 transition-colors">
-349 |                           <div className="flex items-center gap-4">
-350 |                             <div className="size-10 rounded-xl bg-secondary/40 flex items-center justify-center">
-351 |                               <Package className="size-5 text-muted-foreground" />
-352 |                             </div>
-353 |                             <div>
-354 |                               <p className="text-[10px] font-bold text-muted-foreground uppercase truncate max-w-[100px]">{order.id.split('-')[0]}...</p>
-355 |                               <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{formatDate(order.created_at)}</p>
-356 |                             </div>
-357 |                           </div>
-358 |                           <div className="text-right">
-359 |                             <p className="text-sm font-black">{formatCurrency(order.amount)}</p>
-360 |                             <span className={cn(
-361 |                               "text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full",
-362 |                               order.status === 'completed' ? "bg-emerald-500/10 text-emerald-600" : "bg-orange-500/10 text-orange-600"
-363 |                             )}>
-364 |                               {order.status}
-365 |                             </span>
-366 |                           </div>
-367 |                         </div>
-368 |                       ))
-369 |                     ) : (
-370 |                       <div className="text-center py-10 opacity-50">
-371 |                         <ShoppingBag className="size-10 mx-auto mb-2 opacity-20" />
-372 |                         <p className="text-sm font-bold">No orders yet</p>
-373 |                       </div>
-374 |                     )}
-375 |                   </div>
-376 |                 </div>
-377 |               </div>
-378 |             )}
-379 | 
-380 |             {activeTab === "orders" && (
-381 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-382 |                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Full Purchase History</h3>
-383 |                 <div className="space-y-6">
-384 |                   {isOrdersLoading ? (
-385 |                     <div className="space-y-6">
-386 |                       {[1, 2, 3].map(i => (
-387 |                         <div key={i} className="h-48 bg-secondary/20 rounded-[1.5rem] animate-pulse" />
-388 |                       ))}
-389 |                     </div>
-390 |                   ) : orders.length > 0 ? (
-391 |                     orders.map((order) => (
-392 |                     <div key={order.id} className="p-6 rounded-[1.5rem] border border-border/40 space-y-4">
-393 |                       <div className="flex items-center justify-between">
-394 |                         <div>
-395 |                           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Order ID</p>
-396 |                           <p className="font-black text-sm">{order.id}</p>
-397 |                         </div>
-398 |                         <div className="text-right">
-399 |                           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Date</p>
-400 |                           <p className="font-bold">{formatDate(order.created_at)}</p>
-401 |                         </div>
-402 |                       </div>
-403 |                       <div className="py-4 border-y border-border/40">
-404 |                         <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Items Purchased</p>
-405 |                         <div className="space-y-2">
-406 |                           {order.order_items.map((item, i) => (
-407 |                             <div key={i} className="flex items-center gap-2 text-sm font-medium">
-408 |                               <div className="size-1.5 rounded-full bg-primary" />
-409 |                               {item.product_name}
-410 |                             </div>
-411 |                           ))}
-412 |                         </div>
-413 |                       </div>
-414 |                       <div className="flex items-center justify-between pt-2">
-415 |                         <span className={cn(
-416 |                           "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
-417 |                           order.status === 'completed' ? "bg-emerald-500/10 text-emerald-600" : "bg-orange-500/10 text-orange-600"
-418 |                         )}>
-419 |                           {order.status}
-420 |                         </span>
-421 |                         <div className="flex items-center gap-4">
-422 |                           <p className="text-lg font-black">{formatCurrency(order.amount)}</p>
-423 |                           <Button variant="outline" size="sm" className="rounded-xl font-bold uppercase tracking-tighter text-[10px] h-9">
-424 |                             Invoice
-425 |                           </Button>
-426 |                         </div>
-427 |                       </div>
-428 |                     </div>
-429 |                   ))
-430 |                   ) : (
-431 |                     <div className="text-center py-20 opacity-50 border border-dashed border-border/60 rounded-3xl">
-432 |                       <ShoppingBag className="size-12 mx-auto mb-4 opacity-20" />
-433 |                       <p className="text-lg font-black uppercase tracking-tighter mb-1">No Orders Found</p>
-434 |                       <p className="text-sm">You haven't made any purchases yet.</p>
-435 |                     </div>
-436 |                   )}
-437 |                 </div>
-438 |               </div>
-439 |             )}
-440 | 
-441 |             {activeTab === "downloads" && (
-442 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-443 |                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Downloads</h3>
-444 |                 <div className="text-center py-16 opacity-50 border border-dashed border-border/60 rounded-3xl">
-445 |                   <Download className="size-12 mx-auto mb-4 opacity-20" />
-446 |                   <p className="text-lg font-black uppercase tracking-tighter mb-1">No Downloads Available</p>
-447 |                   <p className="text-sm">Purchased digital items will appear here.</p>
-448 |                 </div>
-449 |               </div>
-450 |             )}
-451 | 
-452 |             {activeTab === "wishlist" && (
-453 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-454 |                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Wishlist</h3>
-455 |                 <div className="text-center py-16 opacity-50 border border-dashed border-border/60 rounded-3xl">
-456 |                   <Heart className="size-12 mx-auto mb-4 opacity-20" />
-457 |                   <p className="text-lg font-black uppercase tracking-tighter mb-1">Wishlist is Empty</p>
-458 |                   <p className="text-sm">Save items you like to view them later.</p>
-459 |                 </div>
-460 |               </div>
-461 |             )}
-462 | 
-463 |             {activeTab === "activity" && (
-464 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-465 |                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Recent Activity</h3>
-466 |                 <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border/60 before:to-transparent">
-467 |                   <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-468 |                     <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-background bg-primary text-primary-foreground shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-469 |                       <User className="size-4" />
-470 |                     </div>
-471 |                     <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-2xl border border-border/40 bg-secondary/10 shadow-sm">
-472 |                       <div className="flex items-center justify-between mb-1">
-473 |                         <p className="font-bold text-sm">Account Created</p>
-474 |                         <time className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{formatDate(profile?.created_at || new Date().toISOString())}</time>
-475 |                       </div>
-476 |                       <p className="text-xs text-muted-foreground">Welcome to Solo Risk!</p>
-477 |                     </div>
-478 |                   </div>
-479 |                 </div>
-480 |               </div>
-481 |             )}
-482 | 
-483 |             {activeTab === "settings" && (
-484 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl space-y-10">
-485 |                 <div>
-486 |                   <h3 className="text-xl font-black uppercase tracking-tighter mb-6">Security Settings</h3>
-487 |                   <div className="p-6 rounded-2xl bg-secondary/10 border border-border/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
-488 |                     <div className="flex items-center gap-4">
-489 |                       <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center">
-490 |                         <Lock className="size-6 text-primary" />
-491 |                       </div>
-492 |                       <div>
-493 |                         <p className="font-bold">Password Management</p>
-494 |                         <p className="text-xs text-muted-foreground">Request a password reset link to your email.</p>
-495 |                       </div>
-496 |                     </div>
-497 |                     <Link href="/login?message=Check your email to reset your password">
-498 |                       <Button 
-499 |                         variant="outline" 
-500 |                         className="rounded-xl font-black uppercase tracking-widest text-[10px] px-6"
-501 |                       >
-502 |                         Change Password
-503 |                       </Button>
-504 |                     </Link>
-505 |                   </div>
-506 |                 </div>
-507 | 
-508 |                 <div>
-509 |                   <h3 className="text-xl font-black uppercase tracking-tighter mb-6">Danger Zone</h3>
-510 |                   <div className="p-6 rounded-2xl bg-destructive/5 border border-destructive/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-511 |                     <div>
-512 |                       <p className="font-bold text-destructive">Delete Account</p>
-513 |                       <p className="text-xs text-muted-foreground">Permanently remove your account and all purchase history.</p>
-514 |                     </div>
-515 |                     <Button 
-516 |                       variant="destructive" 
-517 |                       className="rounded-xl font-black uppercase tracking-widest text-[10px] px-6"
-518 |                     >
-519 |                       Delete Forever
-520 |                     </Button>
-521 |                   </div>
-522 |                 </div>
-523 |               </div>
-524 |             )}
-525 |           </motion.div>
-526 |         </div>
-527 |       </div>
-528 |     </main>
-529 |   );
-530 | }
-531 |
+ 96 |   return (
+ 97 |     <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+ 98 |       <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Downloads</h3>
+ 99 |       {purchases.length === 0 ? (
+100 |         <div className="text-center py-16 opacity-50 border border-dashed border-border/60 rounded-3xl">
+101 |           <Download className="size-12 mx-auto mb-4 opacity-20" />
+102 |           <p className="text-lg font-black uppercase tracking-tighter mb-1">No Downloads Yet</p>
+103 |           <p className="text-sm">Purchased digital items will appear here.</p>
+104 |         </div>
+105 |       ) : (
+106 |         <div className="space-y-4">
+107 |           {purchases.map((purchase) => {
+108 |             const exhausted = purchase.download_count >= purchase.max_downloads
+109 |             return (
+110 |               <div
+111 |                 key={purchase.id}
+112 |                 className="flex items-center justify-between p-5 rounded-2xl border border-border/40 bg-secondary/5"
+113 |               >
+114 |                 <div>
+115 |                   <p className="font-bold">{purchase.products?.title}</p>
+116 |                   <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">
+117 |                     {purchase.products?.category}
+118 |                   </p>
+119 |                   <p className="text-[10px] text-muted-foreground mt-1">
+120 |                     Downloads: {purchase.download_count} / {purchase.max_downloads}
+121 |                   </p>
+122 |                 </div>
+123 |                 <Button
+124 |                   onClick={() => handleDownload(purchase.products.id)}
+125 |                   disabled={exhausted || downloading === purchase.products.id}
+126 |                   variant={exhausted ? 'outline' : 'default'}
+127 |                   className="rounded-xl font-bold uppercase tracking-tighter text-[10px] px-4 h-10"
+128 |                 >
+129 |                   {exhausted
+130 |                     ? 'Limit Reached'
+131 |                     : downloading === purchase.products.id
+132 |                     ? 'Downloading...'
+133 |                     : 'Download'}
+134 |                 </Button>
+135 |               </div>
+136 |             )
+137 |           })}
+138 |         </div>
+139 |       )}
+140 |     </div>
+141 |   )
+142 | }
+143 | 
+144 | export default function ProfilePage() {
+145 |   const { user, profile, role, signOut, isLoading, updateProfile } = useAuth();
+146 |   const [activeTab, setActiveTab] = useState("overview");
+147 |   
+148 |   // Data state
+149 |   const [orders, setOrders] = useState<Order[]>([]);
+150 |   const [isOrdersLoading, setIsOrdersLoading] = useState(true);
+151 |   
+152 |   // Edit state
+153 |   const [isEditing, setIsEditing] = useState(false);
+154 |   const [editForm, setEditForm] = useState({ full_name: "", avatar_url: "" });
+155 |   const [isSaving, setIsSaving] = useState(false);
+156 | 
+157 |   // Fetch orders
+158 |   React.useEffect(() => {
+159 |     async function fetchOrders() {
+160 |       if (!user) return;
+161 |       
+162 |       try {
+163 |         setIsOrdersLoading(true);
+164 |         const supabase = createClient();
+165 |         
+166 |         const { data, error } = await supabase
+167 |           .from('orders')
+168 |           .select('*, order_items(*)')
+169 |           .eq('user_id', user.id)
+170 |           .order('created_at', { ascending: false });
+171 |           
+172 |         if (error) throw error;
+173 |         setOrders(data || []);
+174 |       } catch (err) {
+175 |         console.error("Error fetching orders:", err);
+176 |       } finally {
+177 |         setIsOrdersLoading(false);
+178 |       }
+179 |     }
+180 |     
+181 |     fetchOrders();
+182 |   }, [user]);
+183 | 
+184 |   // Initialize edit form when entering edit mode
+185 |   const handleEditClick = () => {
+186 |     setEditForm({
+187 |       full_name: profile?.full_name || "",
+188 |       avatar_url: profile?.avatar_url || ""
+189 |     });
+190 |     setIsEditing(true);
+191 |   };
+192 | 
+193 |   const handleSaveProfile = async () => {
+194 |     try {
+195 |       setIsSaving(true);
+196 |       await updateProfile(editForm);
+197 |       setIsEditing(false);
+198 |     } catch (error) {
+199 |       console.error("Failed to save profile:", error);
+200 |     } finally {
+201 |       setIsSaving(false);
+202 |     }
+203 |   };
+204 | 
+205 |   if (isLoading) {
+206 |     return (
+207 |       <div className="min-h-screen flex items-center justify-center">
+208 |         <motion.div 
+209 |           animate={{ rotate: 360 }}
+210 |           transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+211 |           className="size-8 border-b-2 border-primary rounded-full"
+212 |         />
+213 |       </div>
+214 |     );
+215 |   }
+216 | 
+217 |   if (!user) {
+218 |     return (
+219 |       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
+220 |         <div className="size-20 rounded-3xl bg-secondary/20 flex items-center justify-center mb-6">
+221 |           <Shield className="size-10 text-muted-foreground" />
+222 |         </div>
+223 |         <h1 className="text-3xl font-black tracking-tighter uppercase mb-2">Access Denied</h1>
+224 |         <p className="text-muted-foreground mb-8 max-w-sm">Please sign in to view your profile and purchase history.</p>
+225 |         <Link href="/login">
+226 |           <Button className="rounded-xl px-8 h-12 font-bold uppercase tracking-widest gap-2">
+227 |             Sign In <ArrowRight className="size-4" />
+228 |           </Button>
+229 |         </Link>
+230 |       </div>
+231 |     );
+232 |   }
+233 | 
+234 |   return (
+235 |     <main className="min-h-screen bg-background pt-32 pb-20">
+236 |       <div className="container mx-auto px-4 md:px-6">
+237 |         <motion.div
+238 |           initial={{ opacity: 0, x: -10 }}
+239 |           animate={{ opacity: 1, x: 0 }}
+240 |           className="mb-8"
+241 |         >
+242 |           <Link 
+243 |             href="/" 
+244 |             className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-muted-foreground hover:text-primary transition-colors group"
+245 |           >
+246 |             <ArrowLeft className="size-4 group-hover:-translate-x-1 transition-transform" />
+247 |             Back to Marketplace
+248 |           </Link>
+249 |         </motion.div>
+250 |         
+251 |         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+252 |           
+253 |           {/* Sidebar / User Info */}
+254 |           <motion.div 
+255 |             initial={{ opacity: 0, x: -20 }}
+256 |             animate={{ opacity: 1, x: 0 }}
+257 |             className="lg:col-span-4 space-y-6"
+258 |           >
+259 |             <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 shadow-xl">
+260 |               <div className="flex flex-col items-center text-center mb-8">
+261 |                 <div className="relative mb-4">
+262 |                   <div className="size-24 rounded-3xl bg-primary/10 flex items-center justify-center overflow-hidden border-2 border-primary/20">
+263 |                     {profile?.avatar_url ? (
+264 |                       <Image 
+265 |                         src={profile.avatar_url} 
+266 |                         alt={profile.full_name || 'User'} 
+267 |                         width={96} 
+268 |                         height={96}
+269 |                         className="object-cover"
+270 |                       />
+271 |                     ) : (
+272 |                       <User className="size-10 text-primary" />
+273 |                     )}
+274 |                   </div>
+275 |                   {role === 'admin' && (
+276 |                     <div className="absolute -bottom-2 -right-2 bg-primary text-primary-foreground text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
+277 |                       Admin
+278 |                     </div>
+279 |                   )}
+280 |                 </div>
+281 |                 <h2 className="text-2xl font-black tracking-tighter uppercase mb-1">
+282 |                   {profile?.full_name || "New Explorer"}
+283 |                 </h2>
+284 |                 <p className="text-sm text-muted-foreground font-medium flex items-center gap-1.5">
+285 |                   <Mail className="size-3" /> {user.email}
+286 |                 </p>
+287 |                 <p className="text-[10px] text-muted-foreground/60 font-bold uppercase tracking-widest mt-4">
+288 |                   Joined {formatDate(profile?.created_at || new Date().toISOString())}
+289 |                 </p>
+290 |               </div>
+291 | 
+292 |               <nav className="space-y-1">
+293 |                 {[
+294 |                   { id: "overview", label: "Overview", icon: User },
+295 |                   { id: "orders", label: "Purchase History", icon: ShoppingBag },
+296 |                   { id: "downloads", label: "Downloads", icon: Download },
+297 |                   { id: "wishlist", label: "Wishlist", icon: Heart },
+298 |                   { id: "activity", label: "Recent Activity", icon: Activity },
+299 |                   { id: "settings", label: "Account Settings", icon: Settings },
+300 |                 ].map((tab) => (
+301 |                   <button
+302 |                     key={tab.id}
+303 |                     onClick={() => setActiveTab(tab.id)}
+304 |                     className={cn(
+305 |                       "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all",
+306 |                       activeTab === tab.id 
+307 |                         ? "bg-primary text-primary-foreground shadow-md"
+308 |                         : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+309 |                     )}
+310 |                   >
+311 |                     <tab.icon className="size-4" />
+312 |                     {tab.label}
+313 |                   </button>
+314 |                 ))}
+315 |                 <button 
+316 |                   onClick={() => signOut()}
+317 |                   className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-destructive hover:bg-destructive/10 transition-all mt-4"
+318 |                 >
+319 |                   <LogOut className="size-4" />
+320 |                   Logout
+321 |                 </button>
+322 |               </nav>
+323 |             </div>
+324 | 
+325 |             {role === 'admin' && (
+326 |               <Link href="/admin" className="block">
+327 |                 <div className="bg-primary/5 border border-primary/20 rounded-2xl p-6 hover:bg-primary/10 transition-colors group">
+328 |                   <div className="flex items-center justify-between mb-2">
+329 |                     <Shield className="size-5 text-primary" />
+330 |                     <ExternalLink className="size-4 text-primary opacity-0 group-hover:opacity-100 transition-opacity" />
+331 |                   </div>
+332 |                   <h3 className="font-black text-sm uppercase tracking-widest text-primary">Admin Dashboard</h3>
+333 |                   <p className="text-xs text-primary/70 mt-1">Manage products, orders, and users.</p>
+334 |                 </div>
+335 |               </Link>
+336 |             )}
+337 |           </motion.div>
+338 | 
+339 |           {/* Main Content Area */}
+340 |           <motion.div 
+341 |             key={activeTab}
+342 |             initial={{ opacity: 0, y: 20 }}
+343 |             animate={{ opacity: 1, y: 0 }}
+344 |             className="lg:col-span-8"
+345 |           >
+346 |             {activeTab === "overview" && (
+347 |               <div className="space-y-8">
+348 |                 <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+349 |                   <div className="flex items-center justify-between mb-6">
+350 |                     <h3 className="text-xl font-black uppercase tracking-tighter">Profile Overview</h3>
+351 |                     {!isEditing ? (
+352 |                       <button 
+353 |                         onClick={handleEditClick}
+354 |                         className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-primary hover:underline"
+355 |                       >
+356 |                         <Edit2 className="size-3" /> Edit Profile
+357 |                       </button>
+358 |                     ) : (
+359 |                       <div className="flex items-center gap-2">
+360 |                         <button 
+361 |                           onClick={() => setIsEditing(false)}
+362 |                           className="flex items-center gap-1 text-xs font-black uppercase tracking-widest text-muted-foreground hover:text-foreground"
+363 |                           disabled={isSaving}
+364 |                         >
+365 |                           <X className="size-3" /> Cancel
+366 |                         </button>
+367 |                         <button 
+368 |                           onClick={handleSaveProfile}
+369 |                           className="flex items-center gap-1 text-xs font-black uppercase tracking-widest text-emerald-600 hover:text-emerald-500"
+370 |                           disabled={isSaving}
+371 |                         >
+372 |                           {isSaving ? (
+373 |                             <motion.div 
+374 |                               animate={{ rotate: 360 }}
+375 |                               transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+376 |                               className="size-3 border-b-2 border-emerald-600 rounded-full"
+377 |                             />
+378 |                           ) : (
+379 |                             <Check className="size-3" />
+380 |                           )}
+381 |                           Save
+382 |                         </button>
+383 |                       </div>
+384 |                     )}
+385 |                   </div>
+386 |                   
+387 |                   {isEditing ? (
+388 |                     <div className="grid grid-cols-1 gap-6">
+389 |                       <div className="space-y-2">
+390 |                         <label htmlFor="fullName" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Full Name</label>
+391 |                         <input 
+392 |                           id="fullName"
+393 |                           type="text" 
+394 |                           value={editForm.full_name}
+395 |                           onChange={(e) => setEditForm(prev => ({ ...prev, full_name: e.target.value }))}
+396 |                           className="w-full bg-secondary/20 border border-border/40 rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary/50"
+397 |                           placeholder="Enter your full name"
+398 |                         />
+399 |                       </div>
+400 |                       <div className="space-y-2">
+401 |                         <label htmlFor="avatarUrl" className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Avatar URL</label>
+402 |                         <input 
+403 |                           id="avatarUrl"
+404 |                           type="text" 
+405 |                           value={editForm.avatar_url}
+406 |                           onChange={(e) => setEditForm(prev => ({ ...prev, avatar_url: e.target.value }))}
+407 |                           className="w-full bg-secondary/20 border border-border/40 rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-primary/50"
+408 |                           placeholder="https://example.com/avatar.png"
+409 |                         />
+410 |                       </div>
+411 |                     </div>
+412 |                   ) : (
+413 |                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+414 |                       <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
+415 |                         <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Full Name</p>
+416 |                         <p className="font-bold">{profile?.full_name || "Not set"}</p>
+417 |                       </div>
+418 |                       <div className="p-6 rounded-2xl bg-secondary/20 border border-border/20">
+419 |                         <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground mb-1">Email Address</p>
+420 |                         <p className="font-bold">{user.email}</p>
+421 |                       </div>
+422 |                     </div>
+423 |                   )}
+424 |                 </div>
+425 | 
+426 |                 <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+427 |                   <div className="flex items-center justify-between mb-6">
+428 |                     <h3 className="text-xl font-black uppercase tracking-tighter">Recent Orders</h3>
+429 |                     <button 
+430 |                       onClick={() => setActiveTab("orders")}
+431 |                       className="text-xs font-black uppercase tracking-widest text-primary hover:underline"
+432 |                     >
+433 |                       View All
+434 |                     </button>
+435 |                   </div>
+436 |                   <div className="space-y-4">
+437 |                     {isOrdersLoading ? (
+438 |                       <div className="space-y-4">
+439 |                         {[1, 2].map(i => (
+440 |                           <div key={i} className="h-16 bg-secondary/20 rounded-2xl animate-pulse" />
+441 |                         ))}
+442 |                       </div>
+443 |                     ) : orders.length > 0 ? (
+444 |                       orders.slice(0, 3).map((order) => (
+445 |                         <div key={order.id} className="flex items-center justify-between p-4 rounded-2xl border border-border/40 hover:bg-secondary/10 transition-colors">
+446 |                           <div className="flex items-center gap-4">
+447 |                             <div className="size-10 rounded-xl bg-secondary/40 flex items-center justify-center">
+448 |                               <Package className="size-5 text-muted-foreground" />
+449 |                             </div>
+450 |                             <div>
+451 |                               <p className="text-[10px] font-bold text-muted-foreground uppercase truncate max-w-[100px]">{order.id.split('-')[0]}...</p>
+452 |                               <p className="text-[10px] text-muted-foreground uppercase tracking-widest">{formatDate(order.created_at)}</p>
+453 |                             </div>
+454 |                           </div>
+455 |                           <div className="text-right">
+456 |                             <p className="text-sm font-black">{formatCurrency(order.amount)}</p>
+457 |                             <span className={cn(
+458 |                               "text-[9px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full",
+459 |                               order.status === 'completed' ? "bg-emerald-500/10 text-emerald-600" : "bg-orange-500/10 text-orange-600"
+460 |                             )}>
+461 |                               {order.status}
+462 |                             </span>
+463 |                           </div>
+464 |                         </div>
+465 |                       ))
+466 |                     ) : (
+467 |                       <div className="text-center py-10 opacity-50">
+468 |                         <ShoppingBag className="size-10 mx-auto mb-2 opacity-20" />
+469 |                         <p className="text-sm font-bold">No orders yet</p>
+470 |                       </div>
+471 |                     )}
+472 |                   </div>
+473 |                 </div>
+474 |               </div>
+475 |             )}
+476 | 
+477 |             {activeTab === "orders" && (
+478 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+479 |                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Full Purchase History</h3>
+480 |                 <div className="space-y-6">
+481 |                   {isOrdersLoading ? (
+482 |                     <div className="space-y-6">
+483 |                       {[1, 2, 3].map(i => (
+484 |                         <div key={i} className="h-48 bg-secondary/20 rounded-[1.5rem] animate-pulse" />
+485 |                       ))}
+486 |                     </div>
+487 |                   ) : orders.length > 0 ? (
+488 |                     orders.map((order) => (
+489 |                     <div key={order.id} className="p-6 rounded-[1.5rem] border border-border/40 space-y-4">
+490 |                       <div className="flex items-center justify-between">
+491 |                         <div>
+492 |                           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Order ID</p>
+493 |                           <p className="font-black text-sm">{order.id}</p>
+494 |                         </div>
+495 |                         <div className="text-right">
+496 |                           <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-1">Date</p>
+497 |                           <p className="font-bold">{formatDate(order.created_at)}</p>
+498 |                         </div>
+499 |                       </div>
+500 |                       <div className="py-4 border-y border-border/40">
+501 |                         <p className="text-xs font-black uppercase tracking-widest text-muted-foreground mb-3">Items Purchased</p>
+502 |                         <div className="space-y-2">
+503 |                           {order.order_items.map((item, i) => (
+504 |                             <div key={i} className="flex items-center gap-2 text-sm font-medium">
+505 |                               <div className="size-1.5 rounded-full bg-primary" />
+506 |                               {item.product_name}
+507 |                             </div>
+508 |                           ))}
+509 |                         </div>
+510 |                       </div>
+511 |                       <div className="flex items-center justify-between pt-2">
+512 |                         <span className={cn(
+513 |                           "px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest",
+514 |                           order.status === 'completed' ? "bg-emerald-500/10 text-emerald-600" : "bg-orange-500/10 text-orange-600"
+515 |                         )}>
+516 |                           {order.status}
+517 |                         </span>
+518 |                         <div className="flex items-center gap-4">
+519 |                           <p className="text-lg font-black">{formatCurrency(order.amount)}</p>
+520 |                           <Button variant="outline" size="sm" className="rounded-xl font-bold uppercase tracking-tighter text-[10px] h-9">
+521 |                             Invoice
+522 |                           </Button>
+523 |                         </div>
+524 |                       </div>
+525 |                     </div>
+526 |                   ))
+527 |                   ) : (
+528 |                     <div className="text-center py-20 opacity-50 border border-dashed border-border/60 rounded-3xl">
+529 |                       <ShoppingBag className="size-12 mx-auto mb-4 opacity-20" />
+530 |                       <p className="text-lg font-black uppercase tracking-tighter mb-1">No Orders Found</p>
+531 |                       <p className="text-sm">You haven't made any purchases yet.</p>
+532 |                     </div>
+533 |                   )}
+534 |                 </div>
+535 |               </div>
+536 |             )}
+537 | 
+538 |             {activeTab === "downloads" && (
+539 |               <DownloadsTab userId={user.id} />
+540 |             )}
+541 | 
+542 |             {activeTab === "wishlist" && (
+543 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+544 |                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Wishlist</h3>
+545 |                 <div className="text-center py-16 opacity-50 border border-dashed border-border/60 rounded-3xl">
+546 |                   <Heart className="size-12 mx-auto mb-4 opacity-20" />
+547 |                   <p className="text-lg font-black uppercase tracking-tighter mb-1">Wishlist is Empty</p>
+548 |                   <p className="text-sm">Save items you like to view them later.</p>
+549 |                 </div>
+550 |               </div>
+551 |             )}
+552 | 
+553 |             {activeTab === "activity" && (
+554 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+555 |                 <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Recent Activity</h3>
+556 |                 <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-border/60 before:to-transparent">
+557 |                   <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+558 |                     <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-background bg-primary text-primary-foreground shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+559 |                       <User className="size-4" />
+560 |                     </div>
+561 |                     <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-2xl border border-border/40 bg-secondary/10 shadow-sm">
+562 |                       <div className="flex items-center justify-between mb-1">
+563 |                         <p className="font-bold text-sm">Account Created</p>
+564 |                         <time className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{formatDate(profile?.created_at || new Date().toISOString())}</time>
+565 |                       </div>
+566 |                       <p className="text-xs text-muted-foreground">Welcome to Solo Risk!</p>
+567 |                     </div>
+568 |                   </div>
+569 |                 </div>
+570 |               </div>
+571 |             )}
+572 | 
+573 |             {activeTab === "settings" && (
+574 |               <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl space-y-10">
+575 |                 <div>
+576 |                   <h3 className="text-xl font-black uppercase tracking-tighter mb-6">Security Settings</h3>
+577 |                   <div className="p-6 rounded-2xl bg-secondary/10 border border-border/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
+578 |                     <div className="flex items-center gap-4">
+579 |                       <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center">
+580 |                         <Shield className="size-6 text-primary" />
+581 |                       </div>
+582 |                       <div>
+583 |                         <p className="font-bold">Authentication</p>
+584 |                         <p className="text-xs text-muted-foreground">
+585 |                           Your account is secured via Google OAuth.
+586 |                         </p>
+587 |                       </div>
+588 |                     </div>
+589 |                     
+590 |                     <a
+591 |                       href="https://myaccount.google.com/security"
+592 |                       target="_blank"
+593 |                       rel="noopener noreferrer"
+594 |                     >
+595 |                       <Button
+596 |                         variant="outline"
+597 |                         className="rounded-xl font-black uppercase tracking-widest text-[10px] px-6"
+598 |                       >
+599 |                         Manage Google Account
+600 |                       </Button>
+601 |                     </a>
+602 |                   </div>
+603 |                 </div>
+604 | 
+605 |                 <div>
+606 |                   <h3 className="text-xl font-black uppercase tracking-tighter mb-6">Danger Zone</h3>
+607 |                   <div className="p-6 rounded-2xl bg-destructive/5 border border-destructive/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+608 |                     <div>
+609 |                       <p className="font-bold text-destructive">Delete Account</p>
+610 |                       <p className="text-xs text-muted-foreground">Permanently remove your account and all purchase history.</p>
+611 |                     </div>
+612 |                     <Button 
+613 |                       variant="destructive" 
+614 |                       className="rounded-xl font-black uppercase tracking-widest text-[10px] px-6"
+615 |                     >
+616 |                       Delete Forever
+617 |                     </Button>
+618 |                   </div>
+619 |                 </div>
+620 |               </div>
+621 |             )}
+622 |           </motion.div>
+623 |         </div>
+624 |       </div>
+625 |     </main>
+626 |   );
+627 | }
+628 |
 ```
 
 ### File: `apps/web/app/solution/page.tsx`
@@ -3149,127 +3706,176 @@ solorisk/
 
 ### File: `apps/web/app/wishlist/page.tsx`
 
-> 118 lines | 6.1 KB
+> 167 lines | 7.2 KB
 
 ```tsx
-  1 | "use client";
+  1 | 'use client'
   2 | 
-  3 | import React from "react";
-  4 | import { motion, AnimatePresence } from "motion/react";
-  5 | import { FiHeart, FiArrowLeft, FiShoppingCart, FiTrash2, FiExternalLink } from "react-icons/fi";
-  6 | import Link from "next/link";
-  7 | import { MOCK_PRODUCTS } from "@/lib/data";
-  8 | import { useWishlist } from "@/lib/wishlist-context";
-  9 | import { Button, buttonVariants } from "@/components/ui/button";
- 10 | import { cn } from "@/lib/utils";
- 11 | 
- 12 | export default function WishlistPage() {
- 13 |   const { wishlist, toggleWishlist } = useWishlist();
- 14 |   
- 15 |   const wishlistItems = MOCK_PRODUCTS.filter((p) => wishlist.includes(p.id));
- 16 | 
- 17 |   return (
- 18 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
- 19 |       <div className="container mx-auto max-w-7xl">
- 20 |         <motion.div
- 21 |            initial={{ opacity: 0, x: -10 }}
- 22 |            animate={{ opacity: 1, x: 0 }}
- 23 |            className="mb-12"
- 24 |         >
- 25 |           <Link href="/product" className="group flex items-center gap-2 text-muted-foreground hover:text-foreground font-bold text-xs uppercase tracking-widest transition-colors">
- 26 |             <FiArrowLeft className="group-hover:-translate-x-1 transition-transform" /> Continue Shopping
- 27 |           </Link>
- 28 |         </motion.div>
- 29 | 
- 30 |         <header className="mb-20">
- 31 |           <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none mb-4">
- 32 |             Saved <span className="text-muted-foreground">Assets.</span>
- 33 |           </h1>
- 34 |           <p className="text-xl text-muted-foreground font-medium max-w-2xl">
- 35 |             Everything you need for your next breakthrough project, saved and ready for launch.
- 36 |           </p>
- 37 |         </header>
- 38 | 
- 39 |         {wishlistItems.length === 0 ? (
- 40 |           <motion.div 
- 41 |             initial={{ opacity: 0, y: 20 }}
- 42 |             animate={{ opacity: 1, y: 0 }}
- 43 |             className="py-32 text-center bg-secondary/10 border border-border/40 border-dashed rounded-[3rem]"
- 44 |           >
- 45 |             <div className="size-24 rounded-full bg-secondary/30 flex items-center justify-center mx-auto mb-8">
- 46 |               <FiHeart className="size-10 text-muted-foreground" />
- 47 |             </div>
- 48 |             <h3 className="text-3xl font-black tracking-tighter mb-4 uppercase">Your wishlist is empty</h3>
- 49 |             <p className="text-muted-foreground font-medium mb-12 max-w-sm mx-auto">
- 50 |               Save the tools that catch your eye and come back to them when you&apos;re ready to build.
- 51 |             </p>
- 52 |             <Link href="/product" className={cn(buttonVariants(), "h-16 px-10 rounded-2xl font-black uppercase tracking-tight text-lg")}>
- 53 |               Find Your Assets
- 54 |             </Link>
- 55 |           </motion.div>
- 56 |         ) : (
- 57 |           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
- 58 |             <AnimatePresence mode="popLayout">
- 59 |               {wishlistItems.map((product) => (
- 60 |                 <motion.div
- 61 |                   key={`wishlist-product-${product.id}`}
- 62 |                   layout
- 63 |                   initial={{ opacity: 0, scale: 0.9 }}
- 64 |                   animate={{ opacity: 1, scale: 1 }}
- 65 |                   exit={{ opacity: 0, scale: 0.9 }}
- 66 |                   className="group relative border border-border/40 bg-card rounded-[2.5rem] overflow-hidden hover:border-primary/20 transition-all duration-500 flex flex-col hover:shadow-2xl"
- 67 |                 >
- 68 |                   <div className="aspect-video bg-secondary/20 relative flex items-center justify-center">
- 69 |                     <span className="text-6xl font-black text-foreground/5 group-hover:text-primary/10 transition-colors select-none uppercase">SR</span>
- 70 |                     <button 
- 71 |                       onClick={() => toggleWishlist(product.id)}
- 72 |                       className="absolute top-4 right-4 size-12 rounded-2xl bg-background/80 backdrop-blur-md border border-border/40 flex items-center justify-center text-red-500 shadow-lg hover:scale-110 active:scale-95 transition-all"
- 73 |                     >
- 74 |                       <FiHeart className="size-5 fill-current" />
- 75 |                     </button>
- 76 |                     <div className="absolute top-4 left-4">
- 77 |                       <span className="px-3 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border/40 text-[10px] font-bold uppercase tracking-widest">{product.category}</span>
- 78 |                     </div>
- 79 |                   </div>
- 80 | 
- 81 |                   <div className="p-10 flex flex-col flex-1">
- 82 |                     <h3 className="font-black text-2xl tracking-tighter mb-2 leading-tight group-hover:text-primary transition-colors">{product.title}</h3>
- 83 |                     <p className="text-muted-foreground text-sm font-medium leading-relaxed mb-8 line-clamp-2">{product.description}</p>
- 84 |                     
- 85 |                     <div className="mt-auto space-y-4">
- 86 |                       <div className="flex items-center justify-between">
- 87 |                         <span className="text-3xl font-black tracking-tighter">${product.price}</span>
- 88 |                         <div className="flex gap-2">
- 89 |                            <Link 
- 90 |                             href={`/product/${product.id}`}
- 91 |                             className={cn(buttonVariants({ variant: "outline", size: "icon" }), "size-12 rounded-2xl")}
- 92 |                            >
- 93 |                             <FiExternalLink className="size-5" />
- 94 |                            </Link>
- 95 |                            <Button className="h-12 px-6 rounded-2xl font-bold uppercase text-xs">
- 96 |                              <FiShoppingCart className="mr-2" /> Add to Cart
- 97 |                            </Button>
- 98 |                         </div>
- 99 |                       </div>
-100 |                       <Button 
-101 |                         variant="ghost" 
-102 |                         onClick={() => toggleWishlist(product.id)}
-103 |                         className="w-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-xl py-6 font-bold uppercase text-[10px] tracking-widest gap-2"
-104 |                       >
-105 |                         <FiTrash2 className="size-4" /> Remove from Wishlist
-106 |                       </Button>
-107 |                     </div>
-108 |                   </div>
-109 |                 </motion.div>
-110 |               ))}
-111 |             </AnimatePresence>
-112 |           </div>
-113 |         )}
-114 |       </div>
-115 |     </main>
-116 |   );
-117 | }
-118 |
+  3 | import React from 'react'
+  4 | import { motion, AnimatePresence } from 'motion/react'
+  5 | import { FiHeart, FiArrowLeft, FiShoppingCart, FiTrash2, FiExternalLink } from 'react-icons/fi'
+  6 | import Link from 'next/link'
+  7 | import { useWishlist } from '@/lib/wishlist-context'
+  8 | import { useCart } from '@/lib/cart-context'
+  9 | import { Button, buttonVariants } from '@/components/ui/button'
+ 10 | import { cn } from '@/lib/utils'
+ 11 | import { createClient } from '@/lib/supabase/client'
+ 12 | 
+ 13 | export default function WishlistPage() {
+ 14 |   const { wishlist, toggleWishlist } = useWishlist()
+ 15 |   const { addItem } = useCart()
+ 16 |   const [products, setProducts] = React.useState<any[]>([])
+ 17 | 
+ 18 |   React.useEffect(() => {
+ 19 |     if (wishlist.length === 0) {
+ 20 |       setProducts([])
+ 21 |       return
+ 22 |     }
+ 23 |     const supabase = createClient()
+ 24 |     supabase
+ 25 |       .from('products')
+ 26 |       .select('*')
+ 27 |       .in('id', wishlist)
+ 28 |       .eq('status', 'active')
+ 29 |       .then(({ data }) => setProducts(data ?? []))
+ 30 |   }, [wishlist])
+ 31 | 
+ 32 |   const wishlistItems = products
+ 33 | 
+ 34 |   return (
+ 35 |     <main className="min-h-screen bg-background pt-32 pb-20 px-6">
+ 36 |       <div className="container mx-auto max-w-7xl">
+ 37 |         <motion.div
+ 38 |           initial={{ opacity: 0, x: -10 }}
+ 39 |           animate={{ opacity: 1, x: 0 }}
+ 40 |           className="mb-12"
+ 41 |         >
+ 42 |           <Link
+ 43 |             href="/product"
+ 44 |             className="group flex items-center gap-2 text-muted-foreground hover:text-foreground font-bold text-xs uppercase tracking-widest transition-colors"
+ 45 |           >
+ 46 |             <FiArrowLeft className="group-hover:-translate-x-1 transition-transform" /> Continue
+ 47 |             Shopping
+ 48 |           </Link>
+ 49 |         </motion.div>
+ 50 | 
+ 51 |         <header className="mb-20">
+ 52 |           <h1 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none mb-4">
+ 53 |             Saved <span className="text-muted-foreground">Assets.</span>
+ 54 |           </h1>
+ 55 |           <p className="text-xl text-muted-foreground font-medium max-w-2xl">
+ 56 |             Everything you need for your next breakthrough project, saved and ready for launch.
+ 57 |           </p>
+ 58 |         </header>
+ 59 | 
+ 60 |         {wishlistItems.length === 0 ? (
+ 61 |           <motion.div
+ 62 |             initial={{ opacity: 0, y: 20 }}
+ 63 |             animate={{ opacity: 1, y: 0 }}
+ 64 |             className="py-32 text-center bg-secondary/10 border border-border/40 border-dashed rounded-[3rem]"
+ 65 |           >
+ 66 |             <div className="size-24 rounded-full bg-secondary/30 flex items-center justify-center mx-auto mb-8">
+ 67 |               <FiHeart className="size-10 text-muted-foreground" />
+ 68 |             </div>
+ 69 |             <h3 className="text-3xl font-black tracking-tighter mb-4 uppercase">
+ 70 |               Your wishlist is empty
+ 71 |             </h3>
+ 72 |             <p className="text-muted-foreground font-medium mb-12 max-w-sm mx-auto">
+ 73 |               Save the tools that catch your eye and come back to them when you&apos;re ready to
+ 74 |               build.
+ 75 |             </p>
+ 76 |             <Link
+ 77 |               href="/product"
+ 78 |               className={cn(
+ 79 |                 buttonVariants(),
+ 80 |                 'h-16 px-10 rounded-2xl font-black uppercase tracking-tight text-lg'
+ 81 |               )}
+ 82 |             >
+ 83 |               Find Your Assets
+ 84 |             </Link>
+ 85 |           </motion.div>
+ 86 |         ) : (
+ 87 |           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+ 88 |             <AnimatePresence mode="popLayout">
+ 89 |               {wishlistItems.map((product) => (
+ 90 |                 <motion.div
+ 91 |                   key={`wishlist-product-${product.id}`}
+ 92 |                   layout
+ 93 |                   initial={{ opacity: 0, scale: 0.9 }}
+ 94 |                   animate={{ opacity: 1, scale: 1 }}
+ 95 |                   exit={{ opacity: 0, scale: 0.9 }}
+ 96 |                   className="group relative border border-border/40 bg-card rounded-[2.5rem] overflow-hidden hover:border-primary/20 transition-all duration-500 flex flex-col hover:shadow-2xl"
+ 97 |                 >
+ 98 |                   <div className="aspect-video bg-secondary/20 relative flex items-center justify-center">
+ 99 |                     <span className="text-6xl font-black text-foreground/5 group-hover:text-primary/10 transition-colors select-none uppercase">
+100 |                       SR
+101 |                     </span>
+102 |                     <button
+103 |                       onClick={() => toggleWishlist(product.id)}
+104 |                       className="absolute top-4 right-4 size-12 rounded-2xl bg-background/80 backdrop-blur-md border border-border/40 flex items-center justify-center text-red-500 shadow-lg hover:scale-110 active:scale-95 transition-all"
+105 |                     >
+106 |                       <FiHeart className="size-5 fill-current" />
+107 |                     </button>
+108 |                     <div className="absolute top-4 left-4">
+109 |                       <span className="px-3 py-1 rounded-full bg-background/80 backdrop-blur-md border border-border/40 text-[10px] font-bold uppercase tracking-widest">
+110 |                         {product.category}
+111 |                       </span>
+112 |                     </div>
+113 |                   </div>
+114 | 
+115 |                   <div className="p-10 flex flex-col flex-1">
+116 |                     <h3 className="font-black text-2xl tracking-tighter mb-2 leading-tight group-hover:text-primary transition-colors">
+117 |                       {product.title}
+118 |                     </h3>
+119 |                     <p className="text-muted-foreground text-sm font-medium leading-relaxed mb-8 line-clamp-2">
+120 |                       {product.description}
+121 |                     </p>
+122 | 
+123 |                     <div className="mt-auto space-y-4">
+124 |                       <div className="flex items-center justify-between">
+125 |                         <span className="text-3xl font-black tracking-tighter">
+126 |                           ${product.price}
+127 |                         </span>
+128 |                         <div className="flex gap-2">
+129 |                           <Link
+130 |                             href={`/product/${product.id}`}
+131 |                             className={cn(
+132 |                               buttonVariants({ variant: 'outline', size: 'icon' }),
+133 |                               'size-12 rounded-2xl'
+134 |                             )}
+135 |                           >
+136 |                             <FiExternalLink className="size-5" />
+137 |                           </Link>
+138 |                           <Button
+139 |                             className="h-12 px-6 rounded-2xl font-bold uppercase text-xs"
+140 |                             onClick={(e) => {
+141 |                               e.stopPropagation()
+142 |                               addItem(product)
+143 |                             }}
+144 |                           >
+145 |                             <FiShoppingCart className="mr-2" /> Add to Cart
+146 |                           </Button>
+147 |                         </div>
+148 |                       </div>
+149 |                       <Button
+150 |                         variant="ghost"
+151 |                         onClick={() => toggleWishlist(product.id)}
+152 |                         className="w-full text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-xl py-6 font-bold uppercase text-[10px] tracking-widest gap-2"
+153 |                       >
+154 |                         <FiTrash2 className="size-4" /> Remove from Wishlist
+155 |                       </Button>
+156 |                     </div>
+157 |                   </div>
+158 |                 </motion.div>
+159 |               ))}
+160 |             </AnimatePresence>
+161 |           </div>
+162 |         )}
+163 |       </div>
+164 |     </main>
+165 |   )
+166 | }
+167 |
 ```
 
 ### File: `apps/web/app/error.tsx`
@@ -3548,76 +4154,82 @@ solorisk/
 
 ### File: `apps/web/app/layout.tsx`
 
-> 67 lines | 2.2 KB
+> 73 lines | 2.4 KB
 
 ```tsx
- 1 | import type {Metadata} from 'next';
- 2 | import './globals.css';
- 3 | import { Navbar } from '@/components/navbar';
- 4 | import { Geist } from "next/font/google";
- 5 | import { cn } from "@/lib/utils";
- 6 | 
- 7 | import { ThemeProvider } from '@/components/theme-provider';
- 8 | import { AuthProvider } from '@/lib/auth-provider';
- 9 | import { WishlistProvider } from '@/lib/wishlist-context';
-10 | import { StoreProvider } from '@/lib/store-context';
-11 | import { TooltipProvider } from '@/components/ui/tooltip';
-12 | import { CartProvider } from '@/lib/cart-context';
-13 | import { CookieConsent } from '@/components/cookie-consent';
-14 | import { Footer } from '@/components/footer';
-15 | import { createClient } from '@/lib/supabase/server';
-16 | 
-17 | const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+ 1 | import '@/lib/env'
+ 2 | import type {Metadata} from 'next';
+ 3 | import Script from 'next/script';
+ 4 | import './globals.css';
+ 5 | import { Navbar } from '@/components/navbar';
+ 6 | import { Geist } from "next/font/google";
+ 7 | import { cn } from "@/lib/utils";
+ 8 | 
+ 9 | import { ThemeProvider } from '@/components/theme-provider';
+10 | import { AuthProvider } from '@/lib/auth-provider';
+11 | import { WishlistProvider } from '@/lib/wishlist-context';
+12 | import { StoreProvider } from '@/lib/store-context';
+13 | import { TooltipProvider } from '@/components/ui/tooltip';
+14 | import { CartProvider } from '@/lib/cart-context';
+15 | import { CookieConsent } from '@/components/cookie-consent';
+16 | import { Footer } from '@/components/footer';
+17 | import { createClient } from '@/lib/supabase/server';
 18 | 
-19 | export const metadata: Metadata = {
-20 |   title: 'Solo Risk Digital Shop',
-21 |   description: 'Premium digital assets and custom software solutions.',
-22 | };
-23 | 
-24 | export default async function RootLayout({children}: {children: React.ReactNode}) {
-25 |   const supabase = await createClient();
-26 |   const { data: { user } } = await supabase.auth.getUser();
-27 | 
-28 |   let profile = null;
-29 |   if (user) {
-30 |     try {
-31 |       const { data } = await supabase
-32 |         .from('profiles')
-33 |         .select('*')
-34 |         .eq('id', user.id)
-35 |         .single();
-36 |       profile = data;
-37 |     } catch (error) {
-38 |       console.error('Error fetching profile in RootLayout:', error);
-39 |     }
-40 |   }
-41 | 
-42 |   return (
-43 |     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
-44 |       <body suppressHydrationWarning className="antialiased">
-45 |         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-46 |           <AuthProvider initialUser={user} initialProfile={profile}>
-47 |             <TooltipProvider>
-48 |               <WishlistProvider>
-49 |                 <StoreProvider>
-50 |                   <CartProvider>
-51 |                     <Navbar />
-52 |                     <div className="flex flex-col min-h-screen">
-53 |                       {children}
-54 |                     </div>
-55 |                     <Footer />
-56 |                     <CookieConsent />
-57 |                   </CartProvider>
-58 |                 </StoreProvider>
-59 |               </WishlistProvider>
-60 |             </TooltipProvider>
-61 |           </AuthProvider>
-62 |         </ThemeProvider>
-63 |       </body>
-64 |     </html>
-65 |   );
-66 | }
-67 |
+19 | const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+20 | 
+21 | export const metadata: Metadata = {
+22 |   title: 'Solo Risk Digital Shop',
+23 |   description: 'Premium digital assets and custom software solutions.',
+24 | };
+25 | 
+26 | export default async function RootLayout({children}: {children: React.ReactNode}) {
+27 |   const supabase = await createClient();
+28 |   const { data: { user } } = await supabase.auth.getUser();
+29 | 
+30 |   let profile = null;
+31 |   if (user) {
+32 |     try {
+33 |       const { data } = await supabase
+34 |         .from('profiles')
+35 |         .select('*')
+36 |         .eq('id', user.id)
+37 |         .single();
+38 |       profile = data;
+39 |     } catch (error) {
+40 |       console.error('Error fetching profile in RootLayout:', error);
+41 |     }
+42 |   }
+43 | 
+44 |   return (
+45 |     <html lang="en" className={cn("font-sans", geist.variable)} suppressHydrationWarning>
+46 |       <body suppressHydrationWarning className="antialiased">
+47 |         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+48 |           <AuthProvider initialUser={user} initialProfile={profile}>
+49 |             <TooltipProvider>
+50 |               <WishlistProvider>
+51 |                 <StoreProvider>
+52 |                   <CartProvider>
+53 |                     <Navbar />
+54 |                     <div className="flex flex-col min-h-screen">
+55 |                       {children}
+56 |                     </div>
+57 |                     <Footer />
+58 |                     <CookieConsent />
+59 |                     <Script
+60 |                       src="https://checkout.razorpay.com/v1/checkout.js"
+61 |                       strategy="lazyOnload"
+62 |                     />
+63 |                   </CartProvider>
+64 |                 </StoreProvider>
+65 |               </WishlistProvider>
+66 |             </TooltipProvider>
+67 |           </AuthProvider>
+68 |         </ThemeProvider>
+69 |       </body>
+70 |     </html>
+71 |   );
+72 | }
+73 |
 ```
 
 ### File: `apps/web/app/not-found.tsx`
@@ -3663,97 +4275,478 @@ solorisk/
 
 ### File: `apps/web/app/page.tsx`
 
-> 83 lines | 3.6 KB
+> 87 lines | 3.7 KB
 
 ```tsx
- 1 | import React from "react";
- 2 | import { FiArrowRight, FiStar, FiClock } from "react-icons/fi";
- 3 | import Link from "next/link";
- 4 | import { MOCK_PRODUCTS } from "@/lib/data";
- 5 | import { HomeHero } from "@/components/home-hero";
- 6 | import { ProductCard } from "@/components/product-card";
- 7 | import { FeatureGrid } from "@/components/feature-grid";
+ 1 | import React from 'react'
+ 2 | import { FiArrowRight, FiStar, FiClock } from 'react-icons/fi'
+ 3 | import Link from 'next/link'
+ 4 | import { HomeHero } from '@/components/home-hero'
+ 5 | import { ProductCard } from '@/components/product-card'
+ 6 | import { FeatureGrid } from '@/components/feature-grid'
+ 7 | import { createClient } from '@/lib/supabase/server'
  8 | 
- 9 | export default function Home() {
-10 |   // Get products
-11 |   const topSellers = [...MOCK_PRODUCTS]
-12 |     .sort((a, b) => b.popularity - a.popularity)
-13 |     .slice(0, 3);
-14 | 
-15 |   const recentlyAdded = [...MOCK_PRODUCTS]
-16 |     .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-17 |     .slice(0, 3);
+ 9 | export default async function Home() {
+10 |   const supabase = await createClient()
+11 | 
+12 |   const { data: topSellers } = await supabase
+13 |     .from('products')
+14 |     .select('*')
+15 |     .eq('status', 'active')
+16 |     .order('popularity', { ascending: false })
+17 |     .limit(3)
 18 | 
-19 |   return (
-20 |     <main className="relative w-full flex flex-col pt-16 overflow-hidden">
-21 |       {/* Background Decorative Elements */}
-22 |       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10 pointer-events-none" />
-23 | 
-24 |       <HomeHero />
+19 |   const { data: recentlyAdded } = await supabase
+20 |     .from('products')
+21 |     .select('*')
+22 |     .eq('status', 'active')
+23 |     .order('created_at', { ascending: false })
+24 |     .limit(3)
 25 | 
-26 |       {/* Featured Collections */}
-27 |       <section className="py-32 px-6">
-28 |         <div className="container mx-auto max-w-7xl">
-29 |           {/* Top Sellers */}
-30 |           <div className="mb-32">
-31 |             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-32 |               <div>
-33 |                 <div className="flex items-center gap-3 text-primary mb-4">
-34 |                   <FiStar className="size-6" />
-35 |                   <span className="text-xs font-black uppercase tracking-[0.3em]">Market Favorites</span>
-36 |                 </div>
-37 |                 <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
-38 |                   Top <span className="text-muted-foreground">Sellers.</span>
-39 |                 </h2>
-40 |               </div>
-41 |               <Link href="/product?sort=popularity" className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors">
-42 |                 View All <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
-43 |               </Link>
-44 |             </div>
-45 | 
-46 |             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-47 |               {topSellers.map((product, idx) => (
-48 |                 <ProductCard key={`top-${product.id}`} product={product} delay={idx * 0.1} />
-49 |               ))}
-50 |             </div>
-51 |           </div>
-52 | 
-53 |           {/* Recently Added */}
-54 |           <div>
-55 |             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-56 |               <div>
-57 |                 <div className="flex items-center gap-3 text-primary mb-4">
-58 |                   <FiClock className="size-6" />
-59 |                   <span className="text-xs font-black uppercase tracking-[0.3em]">Just Landed</span>
-60 |                 </div>
-61 |                 <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
-62 |                   Newly <span className="text-muted-foreground">Added.</span>
-63 |                 </h2>
-64 |               </div>
-65 |               <Link href="/product?sort=newest" className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors">
-66 |                 View All <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
-67 |               </Link>
-68 |             </div>
-69 | 
-70 |             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-71 |               {recentlyAdded.map((product, idx) => (
-72 |                 <ProductCard key={`recent-${product.id}`} product={product} delay={idx * 0.1} />
-73 |               ))}
+26 |   return (
+27 |     <main className="relative w-full flex flex-col pt-16 overflow-hidden">
+28 |       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[800px] bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent -z-10 pointer-events-none" />
+29 |       <HomeHero />
+30 |       <section className="py-32 px-6">
+31 |         <div className="container mx-auto max-w-7xl">
+32 |           <div className="mb-32">
+33 |             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+34 |               <div>
+35 |                 <div className="flex items-center gap-3 text-primary mb-4">
+36 |                   <FiStar className="size-6" />
+37 |                   <span className="text-xs font-black uppercase tracking-[0.3em]">Market Favorites</span>
+38 |                 </div>
+39 |                 <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
+40 |                   Top <span className="text-muted-foreground">Sellers.</span>
+41 |                 </h2>
+42 |               </div>
+43 |               <Link
+44 |                 href="/product?sort=popularity"
+45 |                 className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors"
+46 |               >
+47 |                 View All <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+48 |               </Link>
+49 |             </div>
+50 |             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+51 |               {(topSellers ?? []).map((product, idx) => (
+52 |                 <ProductCard key={`top-${product.id}`} product={product} delay={idx * 0.1} />
+53 |               ))}
+54 |             </div>
+55 |           </div>
+56 | 
+57 |           <div>
+58 |             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+59 |               <div>
+60 |                 <div className="flex items-center gap-3 text-primary mb-4">
+61 |                   <FiClock className="size-6" />
+62 |                   <span className="text-xs font-black uppercase tracking-[0.3em]">Just Landed</span>
+63 |                 </div>
+64 |                 <h2 className="text-5xl md:text-7xl font-black tracking-tighter uppercase leading-none">
+65 |                   Newly <span className="text-muted-foreground">Added.</span>
+66 |                 </h2>
+67 |               </div>
+68 |               <Link
+69 |                 href="/product?sort=newest"
+70 |                 className="group flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:text-primary transition-colors"
+71 |               >
+72 |                 View All <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
+73 |               </Link>
 74 |             </div>
-75 |           </div>
-76 |         </div>
-77 |       </section>
-78 | 
-79 |       <FeatureGrid />
-80 |     </main>
-81 |   );
-82 | }
-83 |
+75 |             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+76 |               {(recentlyAdded ?? []).map((product, idx) => (
+77 |                 <ProductCard key={`recent-${product.id}`} product={product} delay={idx * 0.1} />
+78 |               ))}
+79 |             </div>
+80 |           </div>
+81 |         </div>
+82 |       </section>
+83 |       <FeatureGrid />
+84 |     </main>
+85 |   )
+86 | }
+87 |
+```
+
+### File: `apps/web/components/admin/ProductFormDialog.tsx`
+
+> 370 lines | 13.0 KB
+
+```tsx
+  1 | 'use client'
+  2 | 
+  3 | import React, { useState, useEffect } from 'react'
+  4 | import { useForm, useWatch } from 'react-hook-form'
+  5 | import { zodResolver } from '@hookform/resolvers/zod'
+  6 | import { z } from 'zod'
+  7 | import {
+  8 |   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
+  9 | } from '@/components/ui/dialog'
+ 10 | import { Button } from '@/components/ui/button'
+ 11 | import { Input } from '@/components/ui/input'
+ 12 | import { Label } from '@/components/ui/label'
+ 13 | import { Textarea } from '@/components/ui/textarea'
+ 14 | 
+ 15 | const productFormSchema = z.object({
+ 16 |   title: z.string().min(3, 'Min 3 chars').max(100),
+ 17 |   description: z.string().min(10, 'Min 10 chars').max(2000),
+ 18 |   price: z.number({ message: 'Enter a number' }).positive().max(9999),
+ 19 |   category: z.enum(['Website', 'Mobile Apps', 'Extensions', 'AI Agents']),
+ 20 |   subcategory: z.string().optional(),
+ 21 |   tags: z.string(),
+ 22 |   features: z.string(),
+ 23 |   is_new: z.boolean(),
+ 24 |   is_sale: z.boolean(),
+ 25 |   discount: z.number().min(0).max(90),
+ 26 | })
+ 27 | 
+ 28 | type FormValues = z.infer<typeof productFormSchema>
+ 29 | 
+ 30 | interface ProductFormDialogProps {
+ 31 |   open: boolean
+ 32 |   onOpenChange: (open: boolean) => void
+ 33 |   existingProduct?: any | null   // null = create mode, object = edit mode
+ 34 |   onSuccess?: () => void
+ 35 | }
+ 36 | 
+ 37 | export function ProductFormDialog({
+ 38 |   open,
+ 39 |   onOpenChange,
+ 40 |   existingProduct,
+ 41 |   onSuccess,
+ 42 | }: ProductFormDialogProps) {
+ 43 |   const isEditMode = Boolean(existingProduct)
+ 44 | 
+ 45 |   const [uploading, setUploading] = useState(false)
+ 46 |   const [templateKey, setTemplateKey] = useState('')
+ 47 |   const [coverKey, setCoverKey] = useState('')
+ 48 |   const [formError, setFormError] = useState('')
+ 49 | 
+ 50 |   const {
+ 51 |     register,
+ 52 |     handleSubmit,
+ 53 |     reset,
+ 54 |     control,
+ 55 |     formState: { errors, isSubmitting },
+ 56 |   } = useForm<FormValues>({
+ 57 |     resolver: zodResolver(productFormSchema),
+ 58 |     defaultValues: {
+ 59 |       title: '',
+ 60 |       description: '',
+ 61 |       price: 0,
+ 62 |       category: 'Website',
+ 63 |       subcategory: '',
+ 64 |       tags: '',
+ 65 |       features: '',
+ 66 |       is_new: false,
+ 67 |       is_sale: false,
+ 68 |       discount: 0,
+ 69 |     },
+ 70 |   })
+ 71 | 
+ 72 |   // Correctly use useWatch from react-hook-form — no missing import
+ 73 |   const isSale = useWatch({ control, name: 'is_sale' })
+ 74 | 
+ 75 |   // Populate form when editing
+ 76 |   useEffect(() => {
+ 77 |     if (existingProduct) {
+ 78 |       reset({
+ 79 |         title: existingProduct.title ?? '',
+ 80 |         description: existingProduct.description ?? '',
+ 81 |         price: existingProduct.price ?? 0,
+ 82 |         category: existingProduct.category ?? 'Website',
+ 83 |         subcategory: existingProduct.subcategory ?? '',
+ 84 |         tags: (existingProduct.tags ?? []).join(', '),
+ 85 |         features: (existingProduct.features ?? []).join('\n'),
+ 86 |         is_new: existingProduct.is_new ?? false,
+ 87 |         is_sale: existingProduct.is_sale ?? false,
+ 88 |         discount: existingProduct.discount ?? 0,
+ 89 |       })
+ 90 |       setTemplateKey(existingProduct.r2_key ?? '')
+ 91 |       setCoverKey(existingProduct.cover_r2_key ?? '')
+ 92 |     } else {
+ 93 |       reset({
+ 94 |         title: '', description: '', price: 0, category: 'Website',
+ 95 |         subcategory: '', tags: '', features: '',
+ 96 |         is_new: false, is_sale: false, discount: 0,
+ 97 |       })
+ 98 |       setTemplateKey('')
+ 99 |       setCoverKey('')
+100 |     }
+101 |     setFormError('')
+102 |   }, [existingProduct, reset, open])
+103 | 
+104 |   const uploadFile = async (file: File, type: 'template' | 'cover'): Promise<string> => {
+105 |     const res = await fetch('/api/upload', {
+106 |       method: 'POST',
+107 |       headers: { 'Content-Type': 'application/json' },
+108 |       body: JSON.stringify({ contentType: file.type, size: file.size, uploadType: type }),
+109 |     })
+110 |     if (!res.ok) {
+111 |       const err = await res.json()
+112 |       throw new Error(err.error || 'Failed to get upload URL')
+113 |     }
+114 |     const { uploadUrl, key } = await res.json()
+115 |     const uploadRes = await fetch(uploadUrl, {
+116 |       method: 'PUT',
+117 |       body: file,
+118 |       headers: { 'Content-Type': file.type },
+119 |     })
+120 |     if (!uploadRes.ok) throw new Error('Failed to upload file to R2')
+121 |     return key
+122 |   }
+123 | 
+124 |   const handleTemplateUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+125 |     const file = e.target.files?.[0]
+126 |     if (!file) return
+127 |     setUploading(true)
+128 |     setFormError('')
+129 |     try {
+130 |       const key = await uploadFile(file, 'template')
+131 |       setTemplateKey(key)
+132 |     } catch (err) {
+133 |       setFormError(err instanceof Error ? err.message : 'Template upload failed')
+134 |     } finally {
+135 |       setUploading(false)
+136 |     }
+137 |   }
+138 | 
+139 |   const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+140 |     const file = e.target.files?.[0]
+141 |     if (!file) return
+142 |     setUploading(true)
+143 |     setFormError('')
+144 |     try {
+145 |       const key = await uploadFile(file, 'cover')
+146 |       setCoverKey(key)
+147 |     } catch (err) {
+148 |       setFormError(err instanceof Error ? err.message : 'Cover upload failed')
+149 |     } finally {
+150 |       setUploading(false)
+151 |     }
+152 |   }
+153 | 
+154 |   const onSubmit = async (data: FormValues) => {
+155 |     setFormError('')
+156 |     if (!templateKey) {
+157 |       setFormError('Template ZIP file is required')
+158 |       return
+159 |     }
+160 | 
+161 |     const payload = {
+162 |       ...(isEditMode ? { id: existingProduct.id } : {}),
+163 |       title: data.title,
+164 |       description: data.description,
+165 |       price: data.price,
+166 |       category: data.category,
+167 |       subcategory: data.subcategory || null,
+168 |       tags: data.tags.split(',').map((t) => t.trim()).filter(Boolean),
+169 |       features: data.features.split('\n').map((f) => f.trim()).filter(Boolean),
+170 |       r2_key: templateKey,
+171 |       cover_r2_key: coverKey || null,
+172 |       is_new: data.is_new,
+173 |       is_sale: data.is_sale,
+174 |       discount: data.discount,
+175 |       status: 'active',
+176 |     }
+177 | 
+178 |     try {
+179 |       const res = await fetch('/api/products', {
+180 |         method: isEditMode ? 'PATCH' : 'POST',
+181 |         headers: { 'Content-Type': 'application/json' },
+182 |         body: JSON.stringify(payload),
+183 |       })
+184 |       if (!res.ok) {
+185 |         const err = await res.json()
+186 |         throw new Error(err.error?.message ?? err.error ?? 'Failed to save product')
+187 |       }
+188 |       onOpenChange(false)
+189 |       onSuccess?.()
+190 |     } catch (err) {
+191 |       setFormError(err instanceof Error ? err.message : 'Unknown error')
+192 |     }
+193 |   }
+194 | 
+195 |   return (
+196 |     <Dialog open={open} onOpenChange={onOpenChange}>
+197 |       <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-[2rem]">
+198 |         <DialogHeader>
+199 |           <DialogTitle className="font-black uppercase tracking-tighter">
+200 |             {isEditMode ? 'Edit Product' : 'Add New Product'}
+201 |           </DialogTitle>
+202 |         </DialogHeader>
+203 | 
+204 |         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 mt-2">
+205 |           {formError && (
+206 |             <div className="p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm">
+207 |               {formError}
+208 |             </div>
+209 |           )}
+210 | 
+211 |           <div className="space-y-1.5">
+212 |             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+213 |               Title *
+214 |             </Label>
+215 |             <Input {...register('title')} placeholder="Aura Dashboard" />
+216 |             {errors.title && <p className="text-xs text-destructive">{errors.title.message}</p>}
+217 |           </div>
+218 | 
+219 |           <div className="space-y-1.5">
+220 |             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+221 |               Description *
+222 |             </Label>
+223 |             <Textarea rows={4} {...register('description')} placeholder="A sleek admin dashboard..." />
+224 |             {errors.description && <p className="text-xs text-destructive">{errors.description.message}</p>}
+225 |           </div>
+226 | 
+227 |           <div className="grid grid-cols-2 gap-4">
+228 |             <div className="space-y-1.5">
+229 |               <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+230 |                 Price (USD) *
+231 |               </Label>
+232 |               <Input type="number" step="0.01" min="0" {...register('price', { valueAsNumber: true })} />
+233 |               {errors.price && <p className="text-xs text-destructive">{errors.price.message}</p>}
+234 |             </div>
+235 |             <div className="space-y-1.5">
+236 |               <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+237 |                 Category *
+238 |               </Label>
+239 |               <select
+240 |                 {...register('category')}
+241 |                 className="flex h-10 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm font-medium"
+242 |               >
+243 |                 <option value="Website">Website</option>
+244 |                 <option value="Mobile Apps">Mobile Apps</option>
+245 |                 <option value="Extensions">Extensions</option>
+246 |                 <option value="AI Agents">AI Agents</option>
+247 |               </select>
+248 |             </div>
+249 |           </div>
+250 | 
+251 |           <div className="space-y-1.5">
+252 |             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+253 |               Subcategory
+254 |             </Label>
+255 |             <Input {...register('subcategory')} placeholder="Frontend Only" />
+256 |           </div>
+257 | 
+258 |           <div className="space-y-1.5">
+259 |             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+260 |               Tags (comma separated)
+261 |             </Label>
+262 |             <Input {...register('tags')} placeholder="React, Tailwind, Next.js" />
+263 |           </div>
+264 | 
+265 |           <div className="space-y-1.5">
+266 |             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+267 |               Features (one per line)
+268 |             </Label>
+269 |             <Textarea
+270 |               rows={4}
+271 |               {...register('features')}
+272 |               placeholder={"Responsive design\nDark mode\nFramer Motion animations"}
+273 |             />
+274 |           </div>
+275 | 
+276 |           <div className="space-y-1.5">
+277 |             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+278 |               Template ZIP file {!isEditMode && '*'}
+279 |             </Label>
+280 |             <input
+281 |               type="file"
+282 |               accept=".zip,application/zip,application/x-zip-compressed"
+283 |               onChange={handleTemplateUpload}
+284 |               disabled={uploading}
+285 |               className="block w-full text-sm text-muted-foreground file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-secondary/50 file:text-foreground hover:file:bg-secondary/80 cursor-pointer"
+286 |             />
+287 |             {templateKey && (
+288 |               <p className="text-xs text-emerald-600 font-bold">✓ Template uploaded</p>
+289 |             )}
+290 |           </div>
+291 | 
+292 |           <div className="space-y-1.5">
+293 |             <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+294 |               Cover image (optional)
+295 |             </Label>
+296 |             <input
+297 |               type="file"
+298 |               accept="image/webp,image/jpeg,image/png"
+299 |               onChange={handleCoverUpload}
+300 |               disabled={uploading}
+301 |               className="block w-full text-sm text-muted-foreground file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-bold file:bg-secondary/50 file:text-foreground hover:file:bg-secondary/80 cursor-pointer"
+302 |             />
+303 |             {coverKey && (
+304 |               <p className="text-xs text-emerald-600 font-bold">✓ Cover uploaded</p>
+305 |             )}
+306 |           </div>
+307 | 
+308 |           <div className="flex gap-6 pt-2">
+309 |             <label className="flex items-center gap-2 cursor-pointer">
+310 |               <input
+311 |                 type="checkbox"
+312 |                 {...register('is_new')}
+313 |                 className="rounded border-border"
+314 |               />
+315 |               <span className="text-sm font-bold">Mark as New</span>
+316 |             </label>
+317 |             <label className="flex items-center gap-2 cursor-pointer">
+318 |               <input
+319 |                 type="checkbox"
+320 |                 {...register('is_sale')}
+321 |                 className="rounded border-border"
+322 |               />
+323 |               <span className="text-sm font-bold">On Sale</span>
+324 |             </label>
+325 |           </div>
+326 | 
+327 |           {/* Conditionally rendered discount field — uses useWatch, not watch() */}
+328 |           {isSale && (
+329 |             <div className="space-y-1.5">
+330 |               <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+331 |                 Discount (%)
+332 |               </Label>
+333 |               <Input
+334 |                 type="number"
+335 |                 step="1"
+336 |                 min="0"
+337 |                 max="90"
+338 |                 {...register('discount', { valueAsNumber: true })}
+339 |               />
+340 |               {errors.discount && (
+341 |                 <p className="text-xs text-destructive">{errors.discount.message}</p>
+342 |               )}
+343 |             </div>
+344 |           )}
+345 | 
+346 |           <DialogFooter className="pt-4">
+347 |             <Button
+348 |               type="button"
+349 |               variant="outline"
+350 |               onClick={() => onOpenChange(false)}
+351 |               className="rounded-xl font-bold"
+352 |             >
+353 |               Cancel
+354 |             </Button>
+355 |             <Button
+356 |               type="submit"
+357 |               disabled={isSubmitting || uploading}
+358 |               className="rounded-xl font-black uppercase tracking-tight"
+359 |             >
+360 |               {isSubmitting
+361 |                 ? isEditMode ? 'Saving...' : 'Creating...'
+362 |                 : isEditMode ? 'Save Changes' : 'Create Product'}
+363 |             </Button>
+364 |           </DialogFooter>
+365 |         </form>
+366 |       </DialogContent>
+367 |     </Dialog>
+368 |   )
+369 | }
+370 |
 ```
 
 ### File: `apps/web/components/admin/sidebar.tsx`
 
-> 205 lines | 7.8 KB
+> 205 lines | 8.0 KB
 
 ```tsx
   1 | "use client";
@@ -4895,7 +5888,7 @@ solorisk/
 
 ### File: `apps/web/components/expertise-card.tsx`
 
-> 52 lines | 2.0 KB
+> 52 lines | 2.1 KB
 
 ```tsx
  1 | 'use client';
@@ -5539,94 +6532,98 @@ solorisk/
 
 ### File: `apps/web/components/product-actions.tsx`
 
-> 80 lines | 2.9 KB
+> 84 lines | 2.9 KB
 
 ```tsx
- 1 | 'use client';
+ 1 | 'use client'
  2 | 
- 3 | import React, { useState } from 'react';
- 4 | import { motion, AnimatePresence } from 'motion/react';
- 5 | import { FiShoppingCart, FiCreditCard, FiHeart, FiShield } from 'react-icons/fi';
- 6 | import { Button } from '@/components/ui/button';
- 7 | import { useWishlist } from '@/lib/wishlist-context';
- 8 | import { useCart } from '@/lib/cart-context';
- 9 | import { useRouter } from 'next/navigation';
-10 | import { cn } from '@/lib/utils';
-11 | 
-12 | interface ProductActionsProps {
-13 |   productId: number;
-14 | }
-15 | 
-16 | export function ProductActions({ productId }: ProductActionsProps) {
-17 |   const { toggleWishlist, isInWishlist } = useWishlist();
-18 |   const { addItem } = useCart();
-19 |   const router = useRouter();
-20 |   const [isFlying, setIsFlying] = useState(false);
-21 | 
-22 |   const handleAddToCart = () => {
-23 |     addItem(productId);
-24 |     setIsFlying(true);
-25 |     setTimeout(() => setIsFlying(false), 1000);
-26 |   };
-27 | 
-28 |   const handleBuyNow = () => {
-29 |     addItem(productId);
-30 |     router.push(`/cart`);
-31 |   };
-32 | 
-33 |   return (
-34 |     <div className="space-y-8">
-35 |       <div className="flex flex-col sm:flex-row gap-4 pt-8">
-36 |         <Button 
-37 |           onClick={handleAddToCart}
-38 |           className="relative h-16 flex-1 rounded-2xl text-lg font-black uppercase tracking-tight bg-foreground text-background hover:scale-[1.02] transition-all overflow-hidden"
-39 |         >
-40 |           <AnimatePresence>
-41 |             {isFlying && (
-42 |               <motion.div
-43 |                 initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
-44 |                 animate={{ x: 300, y: -500, scale: 0.1, opacity: 0 }}
-45 |                 transition={{ duration: 0.8, ease: "easeIn" }}
-46 |                 className="absolute inset-0 bg-primary flex items-center justify-center z-10"
-47 |               >
-48 |                 <FiShoppingCart className="size-8" />
-49 |               </motion.div>
-50 |             )}
-51 |           </AnimatePresence>
-52 |           <FiShoppingCart className="mr-2" /> Add to Cart
-53 |         </Button>
-54 |         <Button 
-55 |           onClick={handleBuyNow}
-56 |           className="h-16 flex-1 rounded-2xl text-lg font-black uppercase tracking-tight bg-primary text-primary-foreground hover:scale-[1.02] transition-all"
-57 |         >
-58 |           <FiCreditCard className="mr-2" /> Buy Now
-59 |         </Button>
-60 |         <Button 
-61 |           variant="outline" 
-62 |           size="icon"
-63 |           onClick={() => toggleWishlist(productId)}
-64 |           className={cn(
-65 |             "h-16 w-16 rounded-2xl transition-all border-border/40 shrink-0",
-66 |             isInWishlist(productId) ? "text-red-500 bg-red-500/5 border-red-500/20" : "hover:bg-secondary"
-67 |           )}
-68 |         >
-69 |           <FiHeart className={cn("size-6", isInWishlist(productId) && "fill-current")} />
-70 |         </Button>
-71 |       </div>
-72 | 
-73 |       <div className="flex items-center gap-3 text-muted-foreground/60 justify-center sm:justify-start">
-74 |         <FiShield className="size-4" />
-75 |         <span className="text-[10px] font-bold uppercase tracking-widest">Enterprise Grade Security & Support Included</span>
-76 |       </div>
-77 |     </div>
-78 |   );
-79 | }
-80 |
+ 3 | import React, { useState } from 'react'
+ 4 | import { motion, AnimatePresence } from 'motion/react'
+ 5 | import { FiShoppingCart, FiCreditCard, FiHeart, FiShield } from 'react-icons/fi'
+ 6 | import { Button } from '@/components/ui/button'
+ 7 | import { useWishlist } from '@/lib/wishlist-context'
+ 8 | import { useCart } from '@/lib/cart-context'
+ 9 | import { useRouter } from 'next/navigation'
+10 | import { cn } from '@/lib/utils'
+11 | import type { Product } from '@/lib/data'
+12 | 
+13 | interface ProductActionsProps {
+14 |   product: Product
+15 | }
+16 | 
+17 | export function ProductActions({ product }: ProductActionsProps) {
+18 |   const { toggleWishlist, isInWishlist } = useWishlist()
+19 |   const { addItem } = useCart()
+20 |   const router = useRouter()
+21 |   const [isFlying, setIsFlying] = useState(false)
+22 | 
+23 |   const handleAddToCart = () => {
+24 |     addItem(product)
+25 |     setIsFlying(true)
+26 |     setTimeout(() => setIsFlying(false), 1000)
+27 |   }
+28 | 
+29 |   const handleBuyNow = () => {
+30 |     addItem(product)
+31 |     router.push('/cart')
+32 |   }
+33 | 
+34 |   return (
+35 |     <div className="space-y-8">
+36 |       <div className="flex flex-col sm:flex-row gap-4 pt-8">
+37 |         <Button
+38 |           onClick={handleAddToCart}
+39 |           className="relative h-16 flex-1 rounded-2xl text-lg font-black uppercase tracking-tight bg-foreground text-background hover:scale-[1.02] transition-all overflow-hidden"
+40 |         >
+41 |           <AnimatePresence>
+42 |             {isFlying && (
+43 |               <motion.div
+44 |                 initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+45 |                 animate={{ x: 300, y: -500, scale: 0.1, opacity: 0 }}
+46 |                 transition={{ duration: 0.8, ease: 'easeIn' }}
+47 |                 className="absolute inset-0 bg-primary flex items-center justify-center z-10"
+48 |               >
+49 |                 <FiShoppingCart className="size-8" />
+50 |               </motion.div>
+51 |             )}
+52 |           </AnimatePresence>
+53 |           <FiShoppingCart className="mr-2" /> Add to Cart
+54 |         </Button>
+55 |         <Button
+56 |           onClick={handleBuyNow}
+57 |           className="h-16 flex-1 rounded-2xl text-lg font-black uppercase tracking-tight bg-primary text-primary-foreground hover:scale-[1.02] transition-all"
+58 |         >
+59 |           <FiCreditCard className="mr-2" /> Buy Now
+60 |         </Button>
+61 |         <Button
+62 |           variant="outline"
+63 |           size="icon"
+64 |           onClick={() => toggleWishlist(product.id)}
+65 |           className={cn(
+66 |             'h-16 w-16 rounded-2xl transition-all border-border/40 shrink-0',
+67 |             isInWishlist(product.id)
+68 |               ? 'text-red-500 bg-red-500/5 border-red-500/20'
+69 |               : 'hover:bg-secondary'
+70 |           )}
+71 |         >
+72 |           <FiHeart className={cn('size-6', isInWishlist(product.id) && 'fill-current')} />
+73 |         </Button>
+74 |       </div>
+75 |       <div className="flex items-center gap-3 text-muted-foreground/60 justify-center sm:justify-start">
+76 |         <FiShield className="size-4" />
+77 |         <span className="text-[10px] font-bold uppercase tracking-widest">
+78 |           Enterprise Grade Security & Support Included
+79 |         </span>
+80 |       </div>
+81 |     </div>
+82 |   )
+83 | }
+84 |
 ```
 
 ### File: `apps/web/components/product-card.tsx`
 
-> 133 lines | 5.6 KB
+> 133 lines | 5.8 KB
 
 ```tsx
   1 | 'use client';
@@ -5654,14 +6651,14 @@ solorisk/
  23 | 
  24 |   const handleAddToCart = (e: React.MouseEvent) => {
  25 |     e.stopPropagation();
- 26 |     addItem(product.id);
+ 26 |     addItem(product);
  27 |     setIsFlying(true);
  28 |     setTimeout(() => setIsFlying(false), 1000);
  29 |   };
  30 | 
  31 |   const handleBuyNow = (e: React.MouseEvent) => {
  32 |     e.stopPropagation();
- 33 |     addItem(product.id);
+ 33 |     addItem(product);
  34 |     router.push(`/cart`);
  35 |   };
  36 | 
@@ -5884,7 +6881,7 @@ solorisk/
 
 ### File: `apps/web/components/product-list.tsx`
 
-> 210 lines | 9.4 KB
+> 210 lines | 9.6 KB
 
 ```tsx
   1 | 'use client';
@@ -5916,16 +6913,16 @@ solorisk/
  27 |   const { toggleWishlist, isInWishlist } = useWishlist();
  28 |   const { addItem } = useCart();
  29 |   const router = useRouter();
- 30 |   const [isFlying, setIsFlying] = useState<number | null>(null);
+ 30 |   const [isFlying, setIsFlying] = useState<string | null>(null);
  31 | 
- 32 |   const handleAddToCart = (id: number) => {
- 33 |     addItem(id);
- 34 |     setIsFlying(id);
+ 32 |   const handleAddToCart = (product: any) => {
+ 33 |     addItem(product);
+ 34 |     setIsFlying(product.id);
  35 |     setTimeout(() => setIsFlying(null), 1000);
  36 |   };
  37 | 
- 38 |   const handleBuyNow = (id: number) => {
- 39 |     addItem(id);
+ 38 |   const handleBuyNow = (product: any) => {
+ 39 |     addItem(product);
  40 |     router.push(`/cart`);
  41 |   };
  42 | 
@@ -6027,7 +7024,7 @@ solorisk/
 138 |               <div className="mt-auto space-y-4">
 139 |                 <div className="flex flex-col sm:flex-row gap-2">
 140 |                   <button 
-141 |                     onClick={(e) => { e.stopPropagation(); handleAddToCart(product.id); }}
+141 |                     onClick={(e) => { e.stopPropagation(); handleAddToCart(product); }}
 142 |                     className="relative flex-1 py-3 lg:py-4 rounded-xl lg:rounded-2xl bg-foreground text-background font-bold text-xs lg:text-sm hover:scale-[1.02] transition-all active:scale-[0.98] flex items-center justify-center overflow-hidden"
 143 |                   >
 144 |                     <AnimatePresence>
@@ -6045,7 +7042,7 @@ solorisk/
 156 |                     Add to Cart
 157 |                   </button>
 158 |                   <button 
-159 |                     onClick={(e) => { e.stopPropagation(); handleBuyNow(product.id); }}
+159 |                     onClick={(e) => { e.stopPropagation(); handleBuyNow(product); }}
 160 |                     className="px-4 md:px-6 rounded-xl md:rounded-2xl bg-primary text-primary-foreground font-black text-xs md:text-sm hover:scale-[1.02] transition-all flex items-center justify-center py-3 md:py-0"
 161 |                   >
 162 |                     <FiCreditCard className="size-4" />
@@ -6280,58 +7277,81 @@ solorisk/
 
 ### File: `apps/web/components/recently-viewed-list.tsx`
 
-> 49 lines | 2.2 KB
+> 72 lines | 2.6 KB
 
 ```tsx
- 1 | 'use client';
+ 1 | 'use client'
  2 | 
- 3 | import React from 'react';
- 4 | import Link from 'next/link';
- 5 | import { FiZap } from 'react-icons/fi';
- 6 | import { useStore } from '@/lib/store-context';
- 7 | import { MOCK_PRODUCTS } from '@/lib/data';
+ 3 | import React, { useState, useEffect } from 'react'
+ 4 | import Link from 'next/link'
+ 5 | import { FiZap } from 'react-icons/fi'
+ 6 | import { useStore } from '@/lib/store-context'
+ 7 | import { createClient } from '@/lib/supabase/client'
  8 | 
  9 | export function RecentlyViewedList() {
-10 |   const { recentlyViewed } = useStore();
-11 |   const viewedProducts = MOCK_PRODUCTS.filter(p => recentlyViewed.includes(p.id))
-12 |     .sort((a, b) => recentlyViewed.indexOf(b.id) - recentlyViewed.indexOf(a.id));
-13 | 
-14 |   if (viewedProducts.length === 0) return null;
-15 | 
-16 |   return (
-17 |     <section className="mt-32 pt-20 border-t border-border/40 overflow-hidden">
-18 |        <div className="flex items-center justify-between mb-12">
-19 |           <div>
-20 |              <h2 className="text-3xl font-black tracking-tighter uppercase mb-2">Continue <span className="text-muted-foreground">Browsing.</span></h2>
-21 |              <p className="text-muted-foreground font-medium">Pick up where you left off with these recently viewed assets.</p>
-22 |           </div>
-23 |        </div>
-24 | 
-25 |        <div className="flex gap-6 overflow-x-auto pb-10 no-scrollbar snap-x">
-26 |           {viewedProducts.map((p) => (
-27 |             <Link 
-28 |               key={`viewed-${p.id}`} 
-29 |               href={`/product/${p.id}`}
-30 |               className="min-w-[280px] md:min-w-[320px] snap-start group p-6 border border-border/40 rounded-[2rem] bg-secondary/5 hover:bg-background transition-all hover:shadow-xl hover:border-primary/20"
-31 |             >
-32 |               <div className="aspect-[4/3] bg-card rounded-2xl flex items-center justify-center text-foreground/5 font-black text-3xl mb-4 group-hover:text-primary/5 transition-colors">
-33 |                 SR
-34 |               </div>
-35 |               <div className="flex justify-between items-center mb-2">
-36 |                  <h4 className="font-bold text-sm uppercase tracking-tight truncate group-hover:text-primary transition-colors">{p.title}</h4>
-37 |                  <span className="font-black text-sm">${p.price}</span>
-38 |               </div>
-39 |               <div className="flex items-center justify-between text-[10px] font-bold text-muted-foreground uppercase opacity-40">
-40 |                 <span>{p.category}</span>
-41 |                 <FiZap className="size-3" />
-42 |               </div>
-43 |             </Link>
-44 |           ))}
-45 |        </div>
-46 |     </section>
-47 |   );
-48 | }
-49 |
+10 |   const { recentlyViewed } = useStore()
+11 |   const [products, setProducts] = useState<any[]>([])
+12 | 
+13 |   useEffect(() => {
+14 |     if (recentlyViewed.length === 0) {
+15 |       setProducts([])
+16 |       return
+17 |     }
+18 |     const supabase = createClient()
+19 |     supabase
+20 |       .from('products')
+21 |       .select('*')
+22 |       .in('id', recentlyViewed)
+23 |       .eq('status', 'active')
+24 |       .then(({ data }) => setProducts(data ?? []))
+25 |   }, [recentlyViewed])
+26 | 
+27 |   const viewedProducts = [...products].sort(
+28 |     (a, b) => recentlyViewed.indexOf(a.id) - recentlyViewed.indexOf(b.id)
+29 |   )
+30 | 
+31 |   if (viewedProducts.length === 0) return null
+32 | 
+33 |   return (
+34 |     <section className="mt-32 pt-20 border-t border-border/40 overflow-hidden">
+35 |       <div className="flex items-center justify-between mb-12">
+36 |         <div>
+37 |           <h2 className="text-3xl font-black tracking-tighter uppercase mb-2">
+38 |             Continue <span className="text-muted-foreground">Browsing.</span>
+39 |           </h2>
+40 |           <p className="text-muted-foreground font-medium">
+41 |             Pick up where you left off with these recently viewed assets.
+42 |           </p>
+43 |         </div>
+44 |       </div>
+45 | 
+46 |       <div className="flex gap-6 overflow-x-auto pb-10 no-scrollbar snap-x">
+47 |         {viewedProducts.map((p) => (
+48 |           <Link
+49 |             key={`viewed-${p.id}`}
+50 |             href={`/product/${p.id}`}
+51 |             className="min-w-[280px] md:min-w-[320px] snap-start group p-6 border border-border/40 rounded-[2rem] bg-secondary/5 hover:bg-background transition-all hover:shadow-xl hover:border-primary/20"
+52 |           >
+53 |             <div className="aspect-[4/3] bg-card rounded-2xl flex items-center justify-center text-foreground/5 font-black text-3xl mb-4 group-hover:text-primary/5 transition-colors">
+54 |               SR
+55 |             </div>
+56 |             <div className="flex justify-between items-center mb-2">
+57 |               <h4 className="font-bold text-sm uppercase tracking-tight truncate group-hover:text-primary transition-colors">
+58 |                 {p.title}
+59 |               </h4>
+60 |               <span className="font-black text-sm">${p.price}</span>
+61 |             </div>
+62 |             <div className="flex items-center justify-between text-[10px] font-bold text-muted-foreground uppercase opacity-40">
+63 |               <span>{p.category}</span>
+64 |               <FiZap className="size-3" />
+65 |             </div>
+66 |           </Link>
+67 |         ))}
+68 |       </div>
+69 |     </section>
+70 |   )
+71 | }
+72 |
 ```
 
 ### File: `apps/web/components/recently-viewed-tracker.tsx`
@@ -6344,7 +7364,7 @@ solorisk/
  3 | import { useEffect } from 'react';
  4 | import { useStore } from '@/lib/store-context';
  5 | 
- 6 | export function RecentlyViewedTracker({ productId }: { productId: number }) {
+ 6 | export function RecentlyViewedTracker({ productId }: { productId: string }) {
  7 |   const { addToRecentlyViewed } = useStore();
  8 | 
  9 |   useEffect(() => {
@@ -6358,7 +7378,7 @@ solorisk/
 
 ### File: `apps/web/components/review-section.tsx`
 
-> 122 lines | 5.6 KB
+> 122 lines | 5.7 KB
 
 ```tsx
   1 | 'use client';
@@ -6373,7 +7393,7 @@ solorisk/
  10 | import Image from 'next/image';
  11 | 
  12 | interface ReviewSectionProps {
- 13 |   productId: number;
+ 13 |   productId: string;
  14 | }
  15 | 
  16 | export function ReviewSection({ productId }: ReviewSectionProps) {
@@ -6558,6 +7578,47 @@ solorisk/
 20 |
 ```
 
+### File: `apps/web/lib/supabase/admin-guard.ts`
+
+> 34 lines | 0.9 KB
+
+```typescript
+ 1 | import { createClient } from '@/lib/supabase/server'
+ 2 | import { NextResponse } from 'next/server'
+ 3 | 
+ 4 | // Call at the top of any admin API route.
+ 5 | // Returns { userId, error } — if error is set, return it immediately.
+ 6 | export async function requireAdmin(): Promise<
+ 7 |   { userId: string; errorResponse: null } | { userId: null; errorResponse: NextResponse }
+ 8 | > {
+ 9 |   const supabase = await createClient()
+10 |   const { data: { user } } = await supabase.auth.getUser()
+11 | 
+12 |   if (!user) {
+13 |     return {
+14 |       userId: null,
+15 |       errorResponse: NextResponse.json({ error: 'Unauthorized' }, { status: 401 }),
+16 |     }
+17 |   }
+18 | 
+19 |   const { data: profile } = await supabase
+20 |     .from('profiles')
+21 |     .select('role')
+22 |     .eq('id', user.id)
+23 |     .single()
+24 | 
+25 |   if (profile?.role !== 'admin') {
+26 |     return {
+27 |       userId: null,
+28 |       errorResponse: NextResponse.json({ error: 'Forbidden' }, { status: 403 }),
+29 |     }
+30 |   }
+31 | 
+32 |   return { userId: user.id, errorResponse: null }
+33 | }
+34 |
+```
+
 ### File: `apps/web/lib/supabase/client.ts`
 
 > 9 lines | 0.2 KB
@@ -6686,9 +7747,33 @@ solorisk/
 37 |
 ```
 
+### File: `apps/web/lib/supabase/service.ts`
+
+> 17 lines | 0.4 KB
+
+```typescript
+ 1 | import { createClient } from '@supabase/supabase-js'
+ 2 | 
+ 3 | // Use ONLY in server-side API routes that need to bypass RLS.
+ 4 | // NEVER import this in client components or pages.
+ 5 | export function createServiceClient() {
+ 6 |   return createClient(
+ 7 |     process.env.NEXT_PUBLIC_SUPABASE_URL!,
+ 8 |     process.env.SUPABASE_SERVICE_ROLE_KEY!,
+ 9 |     {
+10 |       auth: {
+11 |         autoRefreshToken: false,
+12 |         persistSession: false,
+13 |       },
+14 |     }
+15 |   )
+16 | }
+17 |
+```
+
 ### File: `apps/web/lib/auth-provider.tsx`
 
-> 142 lines | 3.5 KB
+> 145 lines | 3.8 KB
 
 ```tsx
   1 | 'use client'
@@ -6784,412 +7869,622 @@ solorisk/
  91 |   const signOut = async () => {
  92 |     try {
  93 |       await supabase.auth.signOut()
- 94 |       setUser(null)
- 95 |       setProfile(null)
- 96 |       router.push('/')
- 97 |       router.refresh()
- 98 |     } catch (error) {
- 99 |       console.error('Error during signOut:', error)
-100 |     }
-101 |   }
-102 | 
-103 |   const updateProfile = async (updates: Partial<Profile>) => {
-104 |     if (!user) throw new Error('No user logged in')
-105 |     try {
-106 |       const { error } = await supabase
-107 |         .from('profiles')
-108 |         .update(updates)
-109 |         .eq('id', user.id)
-110 | 
-111 |       if (error) throw error
-112 |       setProfile(prev => prev ? { ...prev, ...updates } : null)
-113 |     } catch (error) {
-114 |       console.error('Error updating profile:', error)
-115 |       throw error
-116 |     }
-117 |   }
-118 | 
-119 |   return (
-120 |     <AuthContext.Provider
-121 |       value={{
-122 |         user,
-123 |         profile,
-124 |         role: profile?.role ?? null,
-125 |         isLoading,
-126 |         signOut,
-127 |         updateProfile,
-128 |       }}
-129 |     >
-130 |       {children}
-131 |     </AuthContext.Provider>
-132 |   )
-133 | }
-134 | 
-135 | export const useAuth = () => {
-136 |   const context = useContext(AuthContext)
-137 |   if (context === undefined) {
-138 |     throw new Error('useAuth must be used within an AuthProvider')
-139 |   }
-140 |   return context
-141 | }
-142 |
+ 94 |       ;['cart', 'wishlist', 'recentlyViewed', 'productReviews', 'cookie-consent'].forEach(
+ 95 |         (key) => localStorage.removeItem(key)
+ 96 |       )
+ 97 |       setUser(null)
+ 98 |       setProfile(null)
+ 99 |       router.push('/')
+100 |       router.refresh()
+101 |     } catch (error) {
+102 |       console.error('Error during signOut:', error)
+103 |     }
+104 |   }
+105 | 
+106 |   const updateProfile = async (updates: Partial<Profile>) => {
+107 |     if (!user) throw new Error('No user logged in')
+108 |     try {
+109 |       const { error } = await supabase
+110 |         .from('profiles')
+111 |         .update(updates)
+112 |         .eq('id', user.id)
+113 | 
+114 |       if (error) throw error
+115 |       setProfile(prev => prev ? { ...prev, ...updates } : null)
+116 |     } catch (error) {
+117 |       console.error('Error updating profile:', error)
+118 |       throw error
+119 |     }
+120 |   }
+121 | 
+122 |   return (
+123 |     <AuthContext.Provider
+124 |       value={{
+125 |         user,
+126 |         profile,
+127 |         role: profile?.role ?? null,
+128 |         isLoading,
+129 |         signOut,
+130 |         updateProfile,
+131 |       }}
+132 |     >
+133 |       {children}
+134 |     </AuthContext.Provider>
+135 |   )
+136 | }
+137 | 
+138 | export const useAuth = () => {
+139 |   const context = useContext(AuthContext)
+140 |   if (context === undefined) {
+141 |     throw new Error('useAuth must be used within an AuthProvider')
+142 |   }
+143 |   return context
+144 | }
+145 |
 ```
 
 ### File: `apps/web/lib/cart-context.tsx`
 
-> 116 lines | 3.3 KB
+> 120 lines | 3.3 KB
 
 ```tsx
-  1 | 'use client';
+  1 | 'use client'
   2 | 
-  3 | import React, { createContext, useContext, useState, useEffect } from 'react';
-  4 | import { MOCK_PRODUCTS } from './data';
+  3 | import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
+  4 | import type { Product } from '@/lib/data'
   5 | 
   6 | export interface CartItem {
-  7 |   id: number;
-  8 |   title: string;
-  9 |   category: string;
- 10 |   price: number;
- 11 |   quantity: number;
+  7 |   id: string        // UUID from Supabase
+  8 |   title: string
+  9 |   category: string
+ 10 |   price: number
+ 11 |   quantity: number
  12 | }
  13 | 
  14 | interface CartContextType {
- 15 |   items: CartItem[];
- 16 |   addItem: (productId: number, quantity?: number) => void;
- 17 |   removeItem: (productId: number) => void;
- 18 |   updateQuantity: (productId: number, delta: number) => void;
- 19 |   clearCart: () => void;
- 20 |   totalItems: number;
+ 15 |   items: CartItem[]
+ 16 |   addItem: (product: Product, quantity?: number) => void
+ 17 |   removeItem: (productId: string) => void
+ 18 |   updateQuantity: (productId: string, delta: number) => void
+ 19 |   clearCart: () => void
+ 20 |   totalItems: number
  21 | }
  22 | 
- 23 | const CartContext = createContext<CartContextType | undefined>(undefined);
+ 23 | const CartContext = createContext<CartContextType | undefined>(undefined)
  24 | 
  25 | export function CartProvider({ children }: { children: React.ReactNode }) {
- 26 |   const [items, setItems] = useState<CartItem[]>([]);
- 27 |   const [isLoaded, setIsLoaded] = useState(false);
+ 26 |   const [items, setItems] = useState<CartItem[]>([])
+ 27 |   const [isLoaded, setIsLoaded] = useState(false)
  28 | 
- 29 |   // Load from localStorage on mount
- 30 |   useEffect(() => {
- 31 |     let validatedItems: CartItem[] = [];
- 32 |     const saved = localStorage.getItem('cart');
- 33 |     if (saved) {
- 34 |       try {
- 35 |         const parsed = JSON.parse(saved);
- 36 |         // Ensure all products still exist in MOCK_PRODUCTS and remove duplicates
- 37 |         validatedItems = parsed.reduce((acc: CartItem[], item: any) => {
- 38 |           if (MOCK_PRODUCTS.some(p => p.id === item.id) && !acc.some(i => i.id === item.id)) {
- 39 |             acc.push(item);
- 40 |           }
- 41 |           return acc;
- 42 |         }, []);
- 43 |       } catch (e) {
- 44 |         console.error('Failed to parse cart', e);
- 45 |       }
- 46 |     }
- 47 | 
- 48 |     // Use requestAnimationFrame to avoid "Calling setState synchronously within an effect" warning
- 49 |     // and batch the updates together
- 50 |     requestAnimationFrame(() => {
- 51 |       if (validatedItems.length > 0) {
- 52 |         setItems(validatedItems);
- 53 |       }
- 54 |       setIsLoaded(true);
- 55 |     });
- 56 |   }, []);
- 57 | 
- 58 |   // Save to localStorage whenever it changes
+ 29 |   useEffect(() => {
+ 30 |     let validatedItems: CartItem[] = []
+ 31 |     const saved = localStorage.getItem('cart')
+ 32 |     if (saved) {
+ 33 |       try {
+ 34 |         const parsed = JSON.parse(saved)
+ 35 |         // Migration: clear old number-ID carts
+ 36 |         if (parsed.length > 0 && typeof parsed[0].id === 'number') {
+ 37 |           localStorage.removeItem('cart')
+ 38 |           validatedItems = []
+ 39 |         } else {
+ 40 |           // Deduplicate by id
+ 41 |           const seen = new Set<string>()
+ 42 |           validatedItems = parsed.filter((item: any) => {
+ 43 |             if (!item.id || typeof item.id !== 'string') return false
+ 44 |             if (seen.has(item.id)) return false
+ 45 |             seen.add(item.id)
+ 46 |             return true
+ 47 |           })
+ 48 |         }
+ 49 |       } catch (e) {
+ 50 |         console.error('Failed to parse cart', e)
+ 51 |       }
+ 52 |     }
+ 53 |     requestAnimationFrame(() => {
+ 54 |       if (validatedItems.length > 0) setItems(validatedItems)
+ 55 |       setIsLoaded(true)
+ 56 |     })
+ 57 |   }, [])
+ 58 | 
  59 |   useEffect(() => {
- 60 |     if (isLoaded) {
- 61 |       localStorage.setItem('cart', JSON.stringify(items));
- 62 |     }
- 63 |   }, [items, isLoaded]);
- 64 | 
- 65 |   const addItem = React.useCallback((productId: number, quantity: number = 1) => {
- 66 |     const product = MOCK_PRODUCTS.find(p => p.id === productId);
- 67 |     if (!product) return;
- 68 | 
- 69 |     setItems(prev => {
- 70 |       const existing = prev.find(item => item.id === productId);
- 71 |       if (existing) {
- 72 |         return prev.map(item => 
- 73 |           item.id === productId ? { ...item, quantity: item.quantity + quantity } : item
- 74 |         );
- 75 |       }
- 76 |       return [...prev, {
- 77 |         id: product.id,
- 78 |         title: product.title,
- 79 |         category: product.category,
- 80 |         price: product.price,
- 81 |         quantity: quantity
- 82 |       }];
- 83 |     });
- 84 |   }, []);
+ 60 |     if (isLoaded) localStorage.setItem('cart', JSON.stringify(items))
+ 61 |   }, [items, isLoaded])
+ 62 | 
+ 63 |   const addItem = useCallback((product: Product, quantity: number = 1) => {
+ 64 |     setItems((prev) => {
+ 65 |       const existing = prev.find((item) => item.id === product.id)
+ 66 |       if (existing) {
+ 67 |         return prev.map((item) =>
+ 68 |           item.id === product.id
+ 69 |             ? { ...item, quantity: item.quantity + quantity }
+ 70 |             : item
+ 71 |         )
+ 72 |       }
+ 73 |       return [
+ 74 |         ...prev,
+ 75 |         {
+ 76 |           id: product.id,
+ 77 |           title: product.title,
+ 78 |           category: product.category,
+ 79 |           price: product.price,
+ 80 |           quantity,
+ 81 |         },
+ 82 |       ]
+ 83 |     })
+ 84 |   }, [])
  85 | 
- 86 |   const removeItem = React.useCallback((productId: number) => {
- 87 |     setItems(prev => prev.filter(item => item.id !== productId));
- 88 |   }, []);
+ 86 |   const removeItem = useCallback((productId: string) => {
+ 87 |     setItems((prev) => prev.filter((item) => item.id !== productId))
+ 88 |   }, [])
  89 | 
- 90 |   const updateQuantity = React.useCallback((productId: number, delta: number) => {
- 91 |     setItems(prev => prev.map(item => 
- 92 |       item.id === productId ? { ...item, quantity: Math.max(1, item.quantity + delta) } : item
- 93 |     ));
- 94 |   }, []);
- 95 | 
- 96 |   const clearCart = React.useCallback(() => {
- 97 |     setItems([]);
- 98 |   }, []);
+ 90 |   const updateQuantity = useCallback((productId: string, delta: number) => {
+ 91 |     setItems((prev) =>
+ 92 |       prev.map((item) =>
+ 93 |         item.id === productId
+ 94 |           ? { ...item, quantity: Math.max(1, item.quantity + delta) }
+ 95 |           : item
+ 96 |       )
+ 97 |     )
+ 98 |   }, [])
  99 | 
-100 |   const totalItems = items.reduce((acc, item) => acc + item.quantity, 0);
-101 | 
-102 |   return (
-103 |     <CartContext.Provider value={{ items, addItem, removeItem, updateQuantity, clearCart, totalItems }}>
-104 |       {children}
-105 |     </CartContext.Provider>
-106 |   );
-107 | }
-108 | 
-109 | export function useCart() {
-110 |   const context = useContext(CartContext);
-111 |   if (context === undefined) {
-112 |     throw new Error('useCart must be used within a CartProvider');
-113 |   }
-114 |   return context;
-115 | }
-116 |
+100 |   const clearCart = useCallback(() => {
+101 |     setItems([])
+102 |   }, [])
+103 | 
+104 |   const totalItems = items.reduce((acc, item) => acc + item.quantity, 0)
+105 | 
+106 |   return (
+107 |     <CartContext.Provider
+108 |       value={{ items, addItem, removeItem, updateQuantity, clearCart, totalItems }}
+109 |     >
+110 |       {children}
+111 |     </CartContext.Provider>
+112 |   )
+113 | }
+114 | 
+115 | export function useCart() {
+116 |   const context = useContext(CartContext)
+117 |   if (context === undefined) throw new Error('useCart must be used within a CartProvider')
+118 |   return context
+119 | }
+120 |
 ```
 
 ### File: `apps/web/lib/data.ts`
 
-> 144 lines | 5.2 KB
+> 40 lines | 0.9 KB
 
 ```typescript
-  1 | export const CATEGORIES = [
-  2 |   {
-  3 |     name: "Website",
-  4 |     description: "Full-stack and frontend templates for modern web apps.",
-  5 |     subcategories: ["All", "Frontend Only", "Backend Only"],
-  6 |   },
-  7 |   { 
-  8 |     name: "Mobile Apps",
-  9 |     description: "Cross-platform mobile kits for iOS and Android.",
- 10 |   },
- 11 |   { 
- 12 |     name: "Extensions",
- 13 |     description: "Browser add-ons and productivity tools.",
- 14 |   },
- 15 |   { 
- 16 |     name: "AI Agents",
- 17 |     description: "Smart automation and natural language bots.",
- 18 |   },
- 19 | ];
- 20 | 
- 21 | export const MOCK_PRODUCTS = [
- 22 |   {
- 23 |     id: 1,
- 24 |     title: "Aura - Premium Dashboard",
- 25 |     category: "Website",
- 26 |     subcategory: "Frontend Only",
- 27 |     price: 49,
- 28 |     date: "2026-05-01",
- 29 |     popularity: 95,
- 30 |     isNew: true,
- 31 |     description: "Sleek, modern admin dashboard template built with React, Framer Motion, and Tailwind CSS. Perfect for SaaS founders who need a head start on their internal tools.",
- 32 |     features: ["Responsive Design", "Dark/Light Mode", "Framer Motion Animations", "Custom Chart Components"],
- 33 |     tags: ["React", "Tailwind", "Next.js"]
- 34 |   },
- 35 |   {
- 36 |     id: 2,
- 37 |     title: "Nova API Gateway",
- 38 |     category: "Website",
- 39 |     subcategory: "Backend Only",
- 40 |     price: 89,
- 41 |     date: "2026-04-20",
- 42 |     popularity: 82,
- 43 |     description: "High-performance Node.js API gateway with rate limiting, analytics, and authentication. Designed for micro-services architectures needing centralized control.",
- 44 |     features: ["Rate Limiting", "JWT Authentication", "Redis Integration", "Auto-scaling Ready"],
- 45 |     tags: ["Node.js", "Express", "Redis"]
- 46 |   },
- 47 |   {
- 48 |     id: 3,
- 49 |     title: "Lumina AI Chatbot",
- 50 |     category: "AI Agents",
- 51 |     price: 129,
- 52 |     date: "2026-05-04",
- 53 |     popularity: 98,
- 54 |     description: "Plug-and-play AI customer support agent tailored for e-commerce integration. Natural language understanding out of the box with custom training capability.",
- 55 |     features: ["Gemini AI Integrated", "Custom Knowledge Base", "Multi-language Support", "Analytics Dashboard"],
- 56 |     tags: ["AI", "Gemini", "Typescript"]
- 57 |   },
- 58 |   {
- 59 |     id: 4,
- 60 |     title: "Zenith Fitness App",
- 61 |     category: "Mobile Apps",
- 62 |     price: 69,
- 63 |     date: "2026-03-15",
- 64 |     popularity: 75,
- 65 |     description: "Complete React Native fitness app kit with pre-built components and workout modules. Includes interactive workout trackers and meal planners.",
- 66 |     features: ["React Native", "Offline Persistence", "Health Kit Ready", "Modern UI Kit"],
- 67 |     tags: ["Mobile", "React Native", "Expo"]
- 68 |   },
- 69 |   {
- 70 |     id: 5,
- 71 |     title: "Crypto Tracker Pro",
- 72 |     category: "Website",
- 73 |     subcategory: "Frontend Only",
- 74 |     price: 39,
- 75 |     date: "2026-04-10",
- 76 |     popularity: 88,
- 77 |     isSale: true,
- 78 |     discount: 15,
- 79 |     description: "Real-time cryptocurrency tracking dashboard with advanced interactive charts. Connects to major trading APIs for live price feeds.",
- 80 |     features: ["Real-time Websockets", "Advanced Charts", "Whale Tracker", "Portfolio Management"],
- 81 |     tags: ["Crypto", "D3.js", "Websockets"]
- 82 |   },
- 83 |   {
- 84 |     id: 6,
- 85 |     title: "SEO Optimizer Plugin",
- 86 |     category: "Extensions",
- 87 |     price: 29,
- 88 |     date: "2026-02-28",
- 89 |     popularity: 65,
- 90 |     description: "Browser extension for real-time on-page SEO analysis and automated insights. Helps content creators optimize their pages for search engines instantly.",
- 91 |     features: ["Keyword Density Tool", "Meta Tags Review", "Schema Generator", "Performance Checker"],
- 92 |     tags: ["Chrome Extension", "Typescript", "SEO"]
- 93 |   },
- 94 |   {
- 95 |     id: 7,
- 96 |     title: "Solo Leveling Engine",
- 97 |     category: "Website",
- 98 |     subcategory: "Backend Only",
- 99 |     price: 199,
-100 |     date: "2026-05-05",
-101 |     popularity: 92,
-102 |     description: "Robust scalable microservices engine written in Go and Rust for massive concurrency. Built for high-traffic platforms needing low latency.",
-103 |     features: ["Go / Rust Core", "gRPC Communication", "Kubernetes Native", "Auto-healing Nodes"],
-104 |     tags: ["Go", "Rust", "Infrastructure"]
-105 |   },
-106 |   {
-107 |     id: 8,
-108 |     title: "Vivid UI Kit",
-109 |     category: "Website",
-110 |     subcategory: "Frontend Only",
-111 |     price: 35,
-112 |     date: "2026-05-06",
-113 |     popularity: 120,
-114 |     description: "A vibrant and versatile UI kit for modern web applications. Includes over 100+ components designed with Tailwind CSS and accessible patterns.",
-115 |     features: ["100+ Components", "Accessible", "Framer Motion included", "Design System"],
-116 |     tags: ["UI Kit", "Tailwind", "Design"]
-117 |   },
-118 |   {
-119 |     id: 9,
-120 |     title: "Echo Voice AI",
-121 |     category: "AI Agents",
-122 |     price: 159,
-123 |     date: "2026-05-06",
-124 |     popularity: 110,
-125 |     description: "Advanced voice synthesis and recognition engine. Real-time processing with low latency for interactive voice responses.",
-126 |     features: ["Real-time STT/TTS", "Custom Voice Training", "Low Latency", "API Documentation"],
-127 |     tags: ["Voice AI", "Python", "Websockets"]
-128 |   },
-129 |   {
-130 |     id: 10,
-131 |     title: "Swift Delivery App",
-132 |     category: "Mobile Apps",
-133 |     price: 99,
-134 |     date: "2026-05-06",
-135 |     popularity: 85,
-136 |     isNew: true,
-137 |     isSale: true,
-138 |     discount: 10,
-139 |     description: "Complete delivery management app with real-time tracking, driver profiles, and secure payment integration. Built for scale and reliability.",
-140 |     features: ["Real-time Tracking", "Payment Gateway", "Driver Panel", "Customer Support"],
-141 |     tags: ["React Native", "Firebase", "Geolocation"]
-142 |   }
-143 | ];
-144 |
+ 1 | export const CATEGORIES = [
+ 2 |   {
+ 3 |     name: 'Website',
+ 4 |     description: 'Full-stack and frontend templates for modern web apps.',
+ 5 |     subcategories: ['All', 'Frontend Only', 'Backend Only'],
+ 6 |   },
+ 7 |   {
+ 8 |     name: 'Mobile Apps',
+ 9 |     description: 'Cross-platform mobile kits for iOS and Android.',
+10 |   },
+11 |   {
+12 |     name: 'Extensions',
+13 |     description: 'Browser add-ons and productivity tools.',
+14 |   },
+15 |   {
+16 |     name: 'AI Agents',
+17 |     description: 'Smart automation and natural language bots.',
+18 |   },
+19 | ]
+20 | 
+21 | // Product type used throughout the app
+22 | export interface Product {
+23 |   id: string
+24 |   title: string
+25 |   description: string
+26 |   price: number
+27 |   category: string
+28 |   subcategory?: string | null
+29 |   tags: string[]
+30 |   features: string[]
+31 |   r2_key: string
+32 |   cover_r2_key?: string | null
+33 |   status: 'active' | 'inactive'
+34 |   is_new: boolean
+35 |   is_sale: boolean
+36 |   discount: number
+37 |   popularity: number
+38 |   created_at: string
+39 | }
+40 |
+```
+
+### File: `apps/web/lib/email.ts`
+
+> 125 lines | 4.8 KB
+
+```typescript
+  1 | import { Resend } from 'resend'
+  2 | 
+  3 | const resend = new Resend(process.env.RESEND_API_KEY!)
+  4 | 
+  5 | interface OrderItem {
+  6 |   product_name: string
+  7 |   price: number
+  8 |   quantity: number
+  9 | }
+ 10 | 
+ 11 | interface PurchaseConfirmationParams {
+ 12 |   to: string
+ 13 |   orderId: string
+ 14 |   items: OrderItem[]
+ 15 |   total: number
+ 16 | }
+ 17 | 
+ 18 | export async function sendPurchaseConfirmation({
+ 19 |   to,
+ 20 |   orderId,
+ 21 |   items,
+ 22 |   total,
+ 23 | }: PurchaseConfirmationParams): Promise<void> {
+ 24 |   const appUrl = process.env.NEXT_PUBLIC_APP_URL!
+ 25 |   const fromEmail = process.env.RESEND_FROM_EMAIL!
+ 26 |   const fromName = process.env.RESEND_FROM_NAME!
+ 27 | 
+ 28 |   const itemRows = items
+ 29 |     .map(
+ 30 |       (item) => `
+ 31 |       <tr>
+ 32 |         <td style="padding:8px 12px;border-bottom:1px solid #f0f0f0;">
+ 33 |           ${item.product_name}${item.quantity > 1 ? ` x${item.quantity}` : ''}
+ 34 |         </td>
+ 35 |         <td style="padding:8px 12px;border-bottom:1px solid #f0f0f0;text-align:right;">
+ 36 |           $${(item.price * item.quantity).toFixed(2)}
+ 37 |         </td>
+ 38 |       </tr>`
+ 39 |     )
+ 40 |     .join('')
+ 41 | 
+ 42 |   const html = `
+ 43 | <!DOCTYPE html>
+ 44 | <html lang="en">
+ 45 | <head>
+ 46 |   <meta charset="UTF-8" />
+ 47 |   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ 48 |   <title>Order Confirmation</title>
+ 49 | </head>
+ 50 | <body style="margin:0;padding:0;background-color:#f9f9f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+ 51 |   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9f9f9;padding:40px 0;">
+ 52 |     <tr>
+ 53 |       <td align="center">
+ 54 |         <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.06);">
+ 55 |           <!-- Header -->
+ 56 |           <tr>
+ 57 |             <td style="background:#000000;padding:32px 40px;">
+ 58 |               <h1 style="margin:0;color:#ffffff;font-size:24px;font-weight:900;letter-spacing:-0.5px;">SOLO RISK</h1>
+ 59 |               <p style="margin:8px 0 0;color:rgba(255,255,255,0.6);font-size:13px;text-transform:uppercase;letter-spacing:2px;">Order Confirmation</p>
+ 60 |             </td>
+ 61 |           </tr>
+ 62 |           <!-- Body -->
+ 63 |           <tr>
+ 64 |             <td style="padding:40px;">
+ 65 |               <h2 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#000;">Payment Successful</h2>
+ 66 |               <p style="margin:0 0 32px;color:#666;font-size:15px;line-height:1.6;">
+ 67 |                 Thank you for your purchase. Your digital assets are ready to download from your profile dashboard.
+ 68 |               </p>
+ 69 | 
+ 70 |               <p style="margin:0 0 8px;font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:1.5px;">Order ID</p>
+ 71 |               <p style="margin:0 0 24px;font-size:13px;font-weight:600;color:#333;font-family:monospace;">${orderId}</p>
+ 72 | 
+ 73 |               <!-- Items table -->
+ 74 |               <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #f0f0f0;border-radius:8px;overflow:hidden;margin-bottom:24px;">
+ 75 |                 <thead>
+ 76 |                   <tr style="background:#f9f9f9;">
+ 77 |                     <th style="padding:10px 12px;text-align:left;font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:1px;">Product</th>
+ 78 |                     <th style="padding:10px 12px;text-align:right;font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:1px;">Price</th>
+ 79 |                   </tr>
+ 80 |                 </thead>
+ 81 |                 <tbody>
+ 82 |                   ${itemRows}
+ 83 |                 </tbody>
+ 84 |                 <tfoot>
+ 85 |                   <tr style="background:#f9f9f9;">
+ 86 |                     <td style="padding:12px;font-weight:800;font-size:14px;">Total</td>
+ 87 |                     <td style="padding:12px;font-weight:900;font-size:16px;text-align:right;">$${total.toFixed(2)}</td>
+ 88 |                   </tr>
+ 89 |                 </tfoot>
+ 90 |               </table>
+ 91 | 
+ 92 |               <a href="${appUrl}/profile"
+ 93 |                  style="display:inline-block;background:#000;color:#fff;text-decoration:none;padding:14px 28px;border-radius:10px;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:1px;">
+ 94 |                 Go to Downloads
+ 95 |               </a>
+ 96 | 
+ 97 |               <p style="margin:32px 0 0;font-size:13px;color:#999;line-height:1.6;">
+ 98 |                 If you have any issues, reply to this email or contact us at
+ 99 |                 <a href="mailto:solorisk.business@gmail.com" style="color:#000;">solorisk.business@gmail.com</a>
+100 |               </p>
+101 |             </td>
+102 |           </tr>
+103 |           <!-- Footer -->
+104 |           <tr>
+105 |             <td style="background:#f9f9f9;padding:24px 40px;text-align:center;">
+106 |               <p style="margin:0;font-size:11px;color:#bbb;">
+107 |                 © ${new Date().getFullYear()} Solo Risk. All rights reserved.
+108 |               </p>
+109 |             </td>
+110 |           </tr>
+111 |         </table>
+112 |       </td>
+113 |     </tr>
+114 |   </table>
+115 | </body>
+116 | </html>`
+117 | 
+118 |   await resend.emails.send({
+119 |     from: `${fromName} <${fromEmail}>`,
+120 |     to,
+121 |     subject: `Order Confirmed — Solo Risk #${orderId.slice(0, 8).toUpperCase()}`,
+122 |     html,
+123 |   })
+124 | }
+125 |
+```
+
+### File: `apps/web/lib/env.ts`
+
+> 33 lines | 0.8 KB
+
+```typescript
+ 1 | const REQUIRED_ENV_VARS = [
+ 2 |   'NEXT_PUBLIC_SUPABASE_URL',
+ 3 |   'NEXT_PUBLIC_SUPABASE_ANON_KEY',
+ 4 |   'SUPABASE_SERVICE_ROLE_KEY',
+ 5 |   'NEXT_PUBLIC_RAZORPAY_KEY_ID',
+ 6 |   'RAZORPAY_KEY_ID',
+ 7 |   'RAZORPAY_KEY_SECRET',
+ 8 |   'RAZORPAY_WEBHOOK_SECRET',
+ 9 |   'CLOUDFLARE_R2_ACCOUNT_ID',
+10 |   'CLOUDFLARE_R2_ACCESS_KEY_ID',
+11 |   'CLOUDFLARE_R2_SECRET_ACCESS_KEY',
+12 |   'CLOUDFLARE_R2_BUCKET_NAME',
+13 |   'RESEND_API_KEY',
+14 |   'RESEND_FROM_EMAIL',
+15 |   'RESEND_FROM_NAME',
+16 |   'UPSTASH_REDIS_REST_URL',
+17 |   'UPSTASH_REDIS_REST_TOKEN',
+18 |   'CRON_SECRET',
+19 |   'ADMIN_EMAILS',
+20 |   'NEXT_PUBLIC_APP_URL',
+21 | ] as const
+22 | 
+23 | if (typeof window === 'undefined') {
+24 |   const missing = REQUIRED_ENV_VARS.filter((key) => !process.env[key])
+25 |   if (missing.length > 0) {
+26 |     throw new Error(
+27 |       `[SoloRisk] Missing required environment variables:\n  ${missing.join('\n  ')}`
+28 |     )
+29 |   }
+30 | }
+31 | 
+32 | export {}
+33 |
+```
+
+### File: `apps/web/lib/r2.ts`
+
+> 80 lines | 1.9 KB
+
+```typescript
+ 1 | import {
+ 2 |   S3Client,
+ 3 |   PutObjectCommand,
+ 4 |   GetObjectCommand,
+ 5 |   DeleteObjectCommand,
+ 6 | } from '@aws-sdk/client-s3'
+ 7 | import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
+ 8 | 
+ 9 | const r2Client = new S3Client({
+10 |   region: 'auto',
+11 |   endpoint: `https://${process.env.CLOUDFLARE_R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+12 |   credentials: {
+13 |     accessKeyId: process.env.CLOUDFLARE_R2_ACCESS_KEY_ID!,
+14 |     secretAccessKey: process.env.CLOUDFLARE_R2_SECRET_ACCESS_KEY!,
+15 |   },
+16 | })
+17 | 
+18 | const BUCKET = process.env.CLOUDFLARE_R2_BUCKET_NAME!
+19 | 
+20 | export const ALLOWED_TYPES = {
+21 |   template: [
+22 |     'application/zip',
+23 |     'application/x-zip-compressed',
+24 |     'application/octet-stream',
+25 |   ],
+26 |   cover: ['image/webp', 'image/jpeg', 'image/png'],
+27 | }
+28 | 
+29 | export const MAX_SIZE_BYTES = {
+30 |   template: 100 * 1024 * 1024, // 100 MB
+31 |   cover: 5 * 1024 * 1024,       // 5 MB
+32 | }
+33 | 
+34 | export function validateUpload(
+35 |   type: 'template' | 'cover',
+36 |   contentType: string,
+37 |   size: number
+38 | ): { valid: boolean; error?: string } {
+39 |   if (!ALLOWED_TYPES[type].includes(contentType)) {
+40 |     return {
+41 |       valid: false,
+42 |       error: `Invalid file type for ${type}. Allowed: ${ALLOWED_TYPES[type].join(', ')}`,
+43 |     }
+44 |   }
+45 |   if (size > MAX_SIZE_BYTES[type]) {
+46 |     return {
+47 |       valid: false,
+48 |       error: `File too large. Max ${MAX_SIZE_BYTES[type] / 1024 / 1024}MB for ${type}.`,
+49 |     }
+50 |   }
+51 |   return { valid: true }
+52 | }
+53 | 
+54 | export async function getUploadUrl(
+55 |   key: string,
+56 |   contentType: string,
+57 |   expiresIn = 300
+58 | ): Promise<string> {
+59 |   return getSignedUrl(
+60 |     r2Client,
+61 |     new PutObjectCommand({ Bucket: BUCKET, Key: key, ContentType: contentType }),
+62 |     { expiresIn }
+63 |   )
+64 | }
+65 | 
+66 | export async function getDownloadUrl(
+67 |   key: string,
+68 |   expiresIn = 60
+69 | ): Promise<string> {
+70 |   return getSignedUrl(
+71 |     r2Client,
+72 |     new GetObjectCommand({ Bucket: BUCKET, Key: key }),
+73 |     { expiresIn }
+74 |   )
+75 | }
+76 | 
+77 | export async function deleteObject(key: string): Promise<void> {
+78 |   await r2Client.send(new DeleteObjectCommand({ Bucket: BUCKET, Key: key }))
+79 | }
+80 |
+```
+
+### File: `apps/web/lib/rate-limit.ts`
+
+> 29 lines | 0.7 KB
+
+```typescript
+ 1 | import { Ratelimit } from '@upstash/ratelimit'
+ 2 | import { Redis } from '@upstash/redis'
+ 3 | 
+ 4 | const redis = new Redis({
+ 5 |   url: process.env.UPSTASH_REDIS_REST_URL!,
+ 6 |   token: process.env.UPSTASH_REDIS_REST_TOKEN!,
+ 7 | })
+ 8 | 
+ 9 | // 10 downloads per user per hour
+10 | export const downloadLimiter = new Ratelimit({
+11 |   redis,
+12 |   limiter: Ratelimit.slidingWindow(10, '1 h'),
+13 |   prefix: 'rl:download',
+14 | })
+15 | 
+16 | // 5 order creation attempts per user per 10 minutes
+17 | export const orderLimiter = new Ratelimit({
+18 |   redis,
+19 |   limiter: Ratelimit.slidingWindow(5, '10 m'),
+20 |   prefix: 'rl:order',
+21 | })
+22 | 
+23 | // 20 file uploads per admin per hour
+24 | export const uploadLimiter = new Ratelimit({
+25 |   redis,
+26 |   limiter: Ratelimit.slidingWindow(20, '1 h'),
+27 |   prefix: 'rl:upload',
+28 | })
+29 |
 ```
 
 ### File: `apps/web/lib/store-context.tsx`
 
-> 76 lines | 2.1 KB
+> 88 lines | 2.3 KB
 
 ```tsx
- 1 | 'use client';
+ 1 | 'use client'
  2 | 
- 3 | import React, { createContext, useContext, useState, useEffect } from 'react';
+ 3 | import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
  4 | 
  5 | export interface Review {
- 6 |   productId: number;
- 7 |   userName: string;
- 8 |   userAvatar?: string;
- 9 |   rating: number;
-10 |   comment: string;
-11 |   date: string;
+ 6 |   productId: string
+ 7 |   userName: string
+ 8 |   userAvatar?: string
+ 9 |   rating: number
+10 |   comment: string
+11 |   date: string
 12 | }
 13 | 
 14 | interface StoreContextType {
-15 |   recentlyViewed: number[];
-16 |   addToRecentlyViewed: (productId: number) => void;
-17 |   reviews: Review[];
-18 |   addReview: (review: Review) => void;
+15 |   recentlyViewed: string[]
+16 |   addToRecentlyViewed: (productId: string) => void
+17 |   reviews: Review[]
+18 |   addReview: (review: Review) => void
 19 | }
 20 | 
-21 | const StoreContext = createContext<StoreContextType | undefined>(undefined);
+21 | const StoreContext = createContext<StoreContextType | undefined>(undefined)
 22 | 
 23 | export function StoreProvider({ children }: { children: React.ReactNode }) {
-24 |   const [recentlyViewed, setRecentlyViewed] = useState<number[]>([]);
-25 |   const [reviews, setReviews] = useState<Review[]>([]);
+24 |   const [recentlyViewed, setRecentlyViewed] = useState<string[]>([])
+25 |   const [reviews, setReviews] = useState<Review[]>([])
 26 | 
 27 |   useEffect(() => {
-28 |     const savedViewed = localStorage.getItem('recentlyViewed');
-29 |     const savedReviews = localStorage.getItem('productReviews');
-30 |     
+28 |     const savedViewed = localStorage.getItem('recentlyViewed')
+29 |     const savedReviews = localStorage.getItem('productReviews')
+30 | 
 31 |     if (savedViewed) {
-32 |       try { 
-33 |         const parsed = JSON.parse(savedViewed);
-34 |         requestAnimationFrame(() => setRecentlyViewed(parsed)); 
-35 |       } catch (e) { console.error(e); }
-36 |     }
-37 |     if (savedReviews) {
-38 |       try { 
-39 |         const parsed = JSON.parse(savedReviews);
-40 |         requestAnimationFrame(() => setReviews(parsed));
-41 |       } catch (e) { console.error(e); }
-42 |     }
-43 |   }, []);
-44 | 
-45 |   useEffect(() => {
-46 |     localStorage.setItem('recentlyViewed', JSON.stringify(recentlyViewed));
-47 |   }, [recentlyViewed]);
-48 | 
-49 |   useEffect(() => {
-50 |     localStorage.setItem('productReviews', JSON.stringify(reviews));
-51 |   }, [reviews]);
-52 | 
-53 |   const addToRecentlyViewed = React.useCallback((productId: number) => {
-54 |     setRecentlyViewed((prev) => {
-55 |       const filtered = prev.filter(id => id !== productId);
-56 |       return [productId, ...filtered].slice(0, 5); // Keep last 5
-57 |     });
-58 |   }, []);
-59 | 
-60 |   const addReview = React.useCallback((review: Review) => {
-61 |     setReviews(prev => [review, ...prev]);
-62 |   }, []);
-63 | 
-64 |   return (
-65 |     <StoreContext.Provider value={{ recentlyViewed, addToRecentlyViewed, reviews, addReview }}>
-66 |       {children}
-67 |     </StoreContext.Provider>
-68 |   );
-69 | }
-70 | 
-71 | export function useStore() {
-72 |   const context = useContext(StoreContext);
-73 |   if (context === undefined) throw new Error('useStore must be used within a StoreProvider');
-74 |   return context;
-75 | }
-76 |
+32 |       try {
+33 |         const parsed = JSON.parse(savedViewed)
+34 |         // Migration: clear old number-ID recently viewed
+35 |         if (parsed.length > 0 && typeof parsed[0] === 'number') {
+36 |           localStorage.removeItem('recentlyViewed')
+37 |         } else {
+38 |           requestAnimationFrame(() => setRecentlyViewed(parsed))
+39 |         }
+40 |       } catch (e) {
+41 |         console.error(e)
+42 |       }
+43 |     }
+44 |     if (savedReviews) {
+45 |       try {
+46 |         const parsed = JSON.parse(savedReviews)
+47 |         requestAnimationFrame(() => setReviews(parsed))
+48 |       } catch (e) {
+49 |         console.error(e)
+50 |       }
+51 |     }
+52 |   }, [])
+53 | 
+54 |   useEffect(() => {
+55 |     localStorage.setItem('recentlyViewed', JSON.stringify(recentlyViewed))
+56 |   }, [recentlyViewed])
+57 | 
+58 |   useEffect(() => {
+59 |     localStorage.setItem('productReviews', JSON.stringify(reviews))
+60 |   }, [reviews])
+61 | 
+62 |   const addToRecentlyViewed = useCallback((productId: string) => {
+63 |     setRecentlyViewed((prev) => {
+64 |       const filtered = prev.filter((id) => id !== productId)
+65 |       return [productId, ...filtered].slice(0, 5)
+66 |     })
+67 |   }, [])
+68 | 
+69 |   const addReview = useCallback((review: Review) => {
+70 |     setReviews((prev) => [review, ...prev])
+71 |   }, [])
+72 | 
+73 |   return (
+74 |     <StoreContext.Provider
+75 |       value={{ recentlyViewed, addToRecentlyViewed, reviews, addReview }}
+76 |     >
+77 |       {children}
+78 |     </StoreContext.Provider>
+79 |   )
+80 | }
+81 | 
+82 | export function useStore() {
+83 |   const context = useContext(StoreContext)
+84 |   if (context === undefined)
+85 |     throw new Error('useStore must be used within a StoreProvider')
+86 |   return context
+87 | }
+88 |
 ```
 
 ### File: `apps/web/lib/utils.ts`
@@ -7223,78 +8518,114 @@ solorisk/
 
 ### File: `apps/web/lib/wishlist-context.tsx`
 
-> 60 lines | 1.8 KB
+> 67 lines | 1.9 KB
 
 ```tsx
- 1 | 'use client';
+ 1 | 'use client'
  2 | 
- 3 | import React, { createContext, useContext, useState, useEffect } from 'react';
+ 3 | import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
  4 | 
  5 | interface WishlistContextType {
- 6 |   wishlist: number[]; // Array of product IDs
- 7 |   toggleWishlist: (productId: number) => void;
- 8 |   isInWishlist: (productId: number) => boolean;
+ 6 |   wishlist: string[]
+ 7 |   toggleWishlist: (productId: string) => void
+ 8 |   isInWishlist: (productId: string) => boolean
  9 | }
 10 | 
-11 | const WishlistContext = createContext<WishlistContextType | undefined>(undefined);
+11 | const WishlistContext = createContext<WishlistContextType | undefined>(undefined)
 12 | 
 13 | export function WishlistProvider({ children }: { children: React.ReactNode }) {
-14 |   const [wishlist, setWishlist] = useState<number[]>([]);
+14 |   const [wishlist, setWishlist] = useState<string[]>([])
 15 | 
-16 |   // Load from localStorage on mount (hydration safe)
-17 |   useEffect(() => {
-18 |     const saved = localStorage.getItem('wishlist');
-19 |     if (saved) {
-20 |       try {
-21 |         const parsed = JSON.parse(saved);
-22 |         // Ensure no duplicates in the starting wishlist
-23 |         const uniqueIds = Array.from(new Set(parsed)).filter(id => typeof id === 'number');
-24 |         requestAnimationFrame(() => setWishlist(uniqueIds as number[]));
-25 |       } catch (e) {
-26 |         console.error('Failed to parse wishlist', e);
-27 |       }
-28 |     }
-29 |   }, []);
-30 | 
-31 |   // Save to localStorage whenever it changes
-32 |   useEffect(() => {
-33 |     localStorage.setItem('wishlist', JSON.stringify(wishlist));
-34 |   }, [wishlist]);
-35 | 
-36 |   const toggleWishlist = React.useCallback((productId: number) => {
-37 |     setWishlist((prev) =>
-38 |       prev.includes(productId)
-39 |         ? prev.filter((id) => id !== productId)
-40 |         : [...prev, productId]
-41 |     );
-42 |   }, []);
-43 | 
-44 |   const isInWishlist = React.useCallback((productId: number) => wishlist.includes(productId), [wishlist]);
-45 | 
-46 |   return (
-47 |     <WishlistContext.Provider value={{ wishlist, toggleWishlist, isInWishlist }}>
-48 |       {children}
-49 |     </WishlistContext.Provider>
-50 |   );
-51 | }
-52 | 
-53 | export function useWishlist() {
-54 |   const context = useContext(WishlistContext);
-55 |   if (context === undefined) {
-56 |     throw new Error('useWishlist must be used within a WishlistProvider');
-57 |   }
-58 |   return context;
+16 |   useEffect(() => {
+17 |     const saved = localStorage.getItem('wishlist')
+18 |     if (saved) {
+19 |       try {
+20 |         const parsed = JSON.parse(saved)
+21 |         // Migration: clear old number-ID wishlists
+22 |         if (parsed.length > 0 && typeof parsed[0] === 'number') {
+23 |           localStorage.removeItem('wishlist')
+24 |           setWishlist([])
+25 |           return
+26 |         }
+27 |         const uniqueIds = Array.from(new Set(parsed)).filter(
+28 |           (id): id is string => typeof id === 'string'
+29 |         )
+30 |         requestAnimationFrame(() => setWishlist(uniqueIds))
+31 |       } catch (e) {
+32 |         console.error('Failed to parse wishlist', e)
+33 |       }
+34 |     }
+35 |   }, [])
+36 | 
+37 |   useEffect(() => {
+38 |     localStorage.setItem('wishlist', JSON.stringify(wishlist))
+39 |   }, [wishlist])
+40 | 
+41 |   const toggleWishlist = useCallback((productId: string) => {
+42 |     setWishlist((prev) =>
+43 |       prev.includes(productId)
+44 |         ? prev.filter((id) => id !== productId)
+45 |         : [...prev, productId]
+46 |     )
+47 |   }, [])
+48 | 
+49 |   const isInWishlist = useCallback(
+50 |     (productId: string) => wishlist.includes(productId),
+51 |     [wishlist]
+52 |   )
+53 | 
+54 |   return (
+55 |     <WishlistContext.Provider value={{ wishlist, toggleWishlist, isInWishlist }}>
+56 |       {children}
+57 |     </WishlistContext.Provider>
+58 |   )
 59 | }
-60 |
+60 | 
+61 | export function useWishlist() {
+62 |   const context = useContext(WishlistContext)
+63 |   if (context === undefined)
+64 |     throw new Error('useWishlist must be used within a WishlistProvider')
+65 |   return context
+66 | }
+67 |
 ```
 
 ### File: `apps/web/types/global.d.ts`
 
-> 2 lines | 0.0 KB
+> 31 lines | 0.6 KB
 
 ```typescript
-1 | declare module "*.css";
-2 |
+ 1 | declare module '*.css'
+ 2 | 
+ 3 | interface RazorpayOptions {
+ 4 |   key: string
+ 5 |   amount: number
+ 6 |   currency: string
+ 7 |   name: string
+ 8 |   description?: string
+ 9 |   order_id: string
+10 |   handler: (response: {
+11 |     razorpay_order_id: string
+12 |     razorpay_payment_id: string
+13 |     razorpay_signature: string
+14 |   }) => void
+15 |   prefill?: {
+16 |     name?: string
+17 |     email?: string
+18 |   }
+19 |   theme?: { color?: string }
+20 |   modal?: { ondismiss?: () => void }
+21 | }
+22 | 
+23 | interface RazorpayInstance {
+24 |   open(): void
+25 |   on(event: string, callback: () => void): void
+26 | }
+27 | 
+28 | interface Window {
+29 |   Razorpay: new (options: RazorpayOptions) => RazorpayInstance
+30 | }
+31 |
 ```
 
 ### File: `apps/web/.eslintrc.json`
@@ -7383,64 +8714,60 @@ solorisk/
 
 ### File: `apps/web/next.config.ts`
 
-> 50 lines | 1.2 KB
+> 46 lines | 1.3 KB
 
 ```typescript
- 1 | import type {NextConfig} from 'next';
+ 1 | import type { NextConfig } from 'next'
  2 | 
  3 | const nextConfig: NextConfig = {
  4 |   reactStrictMode: true,
- 5 |   typescript: {
- 6 |     ignoreBuildErrors: false,
- 7 |   },
- 8 |   eslint: {
- 9 |     ignoreDuringBuilds: true,
-10 |   },
-11 |   // Allow access to remote image placeholder.
-12 |   images: {
-13 |     remotePatterns: [
-14 |       {
-15 |         protocol: 'https',
-16 |         hostname: 'picsum.photos',
-17 |       },
-18 |       {
-19 |         protocol: 'https',
-20 |         hostname: 'lh3.googleusercontent.com',
-21 |       },
-22 |       {
-23 |         protocol: 'https',
-24 |         hostname: 'api.dicebear.com',
-25 |       },
-26 |       {
-27 |         protocol: 'https',
-28 |         hostname: 'cvvwgxioeubakkilbkhp.supabase.co',
-29 |       },
-30 |     ],
-31 |   },
-32 |   output: 'standalone',
-33 |   transpilePackages: ['motion'],
-34 |   turbopack: {
-35 |     // Empty turbopack config to silence the error/warning
+ 5 |   typescript: { ignoreBuildErrors: false },
+ 6 |   eslint: { ignoreDuringBuilds: true },
+ 7 |   images: {
+ 8 |     remotePatterns: [
+ 9 |       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
+10 |       { protocol: 'https', hostname: 'api.dicebear.com' },
+11 |       { protocol: 'https', hostname: 'cvvwgxioeubakkilbkhp.supabase.co' },
+12 |     ],
+13 |   },
+14 |   output: process.platform === 'win32' ? undefined : 'standalone',
+15 |   transpilePackages: ['motion'],
+16 |   turbopack: {},
+17 |   async headers() {
+18 |     return [
+19 |       {
+20 |         source: '/(.*)',
+21 |         headers: [
+22 |           { key: 'X-Frame-Options', value: 'DENY' },
+23 |           { key: 'X-Content-Type-Options', value: 'nosniff' },
+24 |           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+25 |           {
+26 |             key: 'Strict-Transport-Security',
+27 |             value: 'max-age=63072000; includeSubDomains; preload',
+28 |           },
+29 |           {
+30 |             key: 'Permissions-Policy',
+31 |             value: 'camera=(), microphone=(), geolocation=()',
+32 |           },
+33 |         ],
+34 |       },
+35 |     ]
 36 |   },
-37 |   webpack: (config, {dev}) => {
-38 |     // HMR is disabled in AI Studio via DISABLE_HMR env var.
-39 |     // Do not modifyâ€”file watching is disabled to prevent flickering during agent edits.
-40 |     if (dev && process.env.DISABLE_HMR === 'true') {
-41 |       config.watchOptions = {
-42 |         ignored: /.*/,
-43 |       };
-44 |     }
-45 |     return config;
-46 |   },
-47 | };
-48 | 
-49 | export default nextConfig;
-50 |
+37 |   webpack: (config, { dev }) => {
+38 |     if (dev && process.env.DISABLE_HMR === 'true') {
+39 |       config.watchOptions = { ignored: /.*/ }
+40 |     }
+41 |     return config
+42 |   },
+43 | }
+44 | 
+45 | export default nextConfig
+46 |
 ```
 
 ### File: `apps/web/package.json`
 
-> 54 lines | 1.3 KB
+> 60 lines | 1.6 KB
 
 ```json
  1 | {
@@ -7455,48 +8782,54 @@ solorisk/
 10 |     "clean": "next clean"
 11 |   },
 12 |   "dependencies": {
-13 |     "@base-ui/react": "^1.4.1",
-14 |     "@google/genai": "^1.52.0",
-15 |     "@hookform/resolvers": "^5.2.2",
-16 |     "@radix-ui/react-slot": "^1.2.4",
-17 |     "@supabase/ssr": "^0.10.3",
-18 |     "@supabase/supabase-js": "^2.105.4",
-19 |     "autoprefixer": "^10.4.21",
-20 |     "class-variance-authority": "^0.7.1",
-21 |     "clsx": "^2.1.1",
-22 |     "framer-motion": "^12.38.0",
-23 |     "lucide-react": "^1.14.0",
-24 |     "motion": "^12.23.24",
-25 |     "next": "^15.3.3",
-26 |     "next-themes": "^0.4.6",
-27 |     "postcss": "^8.5.14",
-28 |     "react": "^19.2.1",
-29 |     "react-dom": "^19.2.1",
-30 |     "react-hook-form": "^7.75.0",
-31 |     "react-icons": "^5.6.0",
-32 |     "tailwind-merge": "^3.3.1",
-33 |     "zod": "^4.4.3"
-34 |   },
-35 |   "devDependencies": {
-36 |     "@tailwindcss/postcss": "4.2.4",
-37 |     "@tailwindcss/typography": "^0.5.19",
-38 |     "@types/node": "^25.6.0",
-39 |     "@types/react": "^19",
-40 |     "@types/react-dom": "^19",
-41 |     "eslint": "^9.39.4",
-42 |     "eslint-config-next": "15.3.3",
-43 |     "firebase-tools": "^15.17.0",
-44 |     "tailwindcss": "4.2.4",
-45 |     "tw-animate-css": "^1.4.0",
-46 |     "typescript": "6.0.3"
-47 |   },
-48 |   "overrides": {
-49 |     "postcss": "^8.5.14",
-50 |     "uuid": "^14.0.0",
-51 |     "glob": "^13.0.0"
-52 |   }
-53 | }
-54 |
+13 |     "@aws-sdk/client-s3": "^3.1063.0",
+14 |     "@aws-sdk/s3-request-presigner": "^3.1063.0",
+15 |     "@base-ui/react": "^1.4.1",
+16 |     "@google/genai": "^1.52.0",
+17 |     "@hookform/resolvers": "^5.2.2",
+18 |     "@radix-ui/react-slot": "^1.2.4",
+19 |     "@supabase/ssr": "^0.10.3",
+20 |     "@supabase/supabase-js": "^2.105.4",
+21 |     "@upstash/ratelimit": "^2.0.8",
+22 |     "@upstash/redis": "^1.38.0",
+23 |     "autoprefixer": "^10.4.21",
+24 |     "class-variance-authority": "^0.7.1",
+25 |     "clsx": "^2.1.1",
+26 |     "framer-motion": "^12.38.0",
+27 |     "lucide-react": "^1.14.0",
+28 |     "motion": "^12.23.24",
+29 |     "next": "^15.3.3",
+30 |     "next-themes": "^0.4.6",
+31 |     "postcss": "^8.5.14",
+32 |     "razorpay": "^2.9.6",
+33 |     "react": "^19.2.1",
+34 |     "react-dom": "^19.2.1",
+35 |     "react-hook-form": "^7.75.0",
+36 |     "react-icons": "^5.6.0",
+37 |     "resend": "^6.12.4",
+38 |     "tailwind-merge": "^3.3.1",
+39 |     "zod": "^4.4.3"
+40 |   },
+41 |   "devDependencies": {
+42 |     "@tailwindcss/postcss": "4.2.4",
+43 |     "@tailwindcss/typography": "^0.5.19",
+44 |     "@types/node": "^25.6.0",
+45 |     "@types/react": "^19",
+46 |     "@types/react-dom": "^19",
+47 |     "eslint": "^9.39.4",
+48 |     "eslint-config-next": "15.3.3",
+49 |     "firebase-tools": "^15.17.0",
+50 |     "tailwindcss": "4.2.4",
+51 |     "tw-animate-css": "^1.4.0",
+52 |     "typescript": "6.0.3"
+53 |   },
+54 |   "overrides": {
+55 |     "postcss": "^8.5.14",
+56 |     "uuid": "^14.0.0",
+57 |     "glob": "^13.0.0"
+58 |   }
+59 | }
+60 |
 ```
 
 ### File: `apps/web/tsconfig.json`
@@ -8150,13 +9483,14 @@ solorisk/
 
 ### File: `tsconfig.json`
 
-> 4 lines | 0.1 KB
+> 5 lines | 0.1 KB
 
 ```json
 1 | {
-2 |   "extends": "./packages/config-typescript/base.json"
-3 | }
-4 |
+2 |   "extends": "./packages/config-typescript/base.json",
+3 |   "exclude": ["apps", "packages", "node_modules"]
+4 | }
+5 |
 ```
 
 ### File: `turbo.json`
@@ -8189,4 +9523,20 @@ solorisk/
 23 |   }
 24 | }
 25 |
+```
+
+### File: `vercel.json`
+
+> 9 lines | 0.1 KB
+
+```json
+1 | {
+2 |   "crons": [
+3 |     {
+4 |       "path": "/api/cron/cleanup-orders",
+5 |       "schedule": "*/30 * * * *"
+6 |     }
+7 |   ]
+8 | }
+9 |
 ```

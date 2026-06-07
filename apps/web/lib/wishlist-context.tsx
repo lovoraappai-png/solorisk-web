@@ -1,59 +1,66 @@
-'use client';
+'use client'
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react'
 
 interface WishlistContextType {
-  wishlist: number[]; // Array of product IDs
-  toggleWishlist: (productId: number) => void;
-  isInWishlist: (productId: number) => boolean;
+  wishlist: string[]
+  toggleWishlist: (productId: string) => void
+  isInWishlist: (productId: string) => boolean
 }
 
-const WishlistContext = createContext<WishlistContextType | undefined>(undefined);
+const WishlistContext = createContext<WishlistContextType | undefined>(undefined)
 
 export function WishlistProvider({ children }: { children: React.ReactNode }) {
-  const [wishlist, setWishlist] = useState<number[]>([]);
+  const [wishlist, setWishlist] = useState<string[]>([])
 
-  // Load from localStorage on mount (hydration safe)
   useEffect(() => {
-    const saved = localStorage.getItem('wishlist');
+    const saved = localStorage.getItem('wishlist')
     if (saved) {
       try {
-        const parsed = JSON.parse(saved);
-        // Ensure no duplicates in the starting wishlist
-        const uniqueIds = Array.from(new Set(parsed)).filter(id => typeof id === 'number');
-        requestAnimationFrame(() => setWishlist(uniqueIds as number[]));
+        const parsed = JSON.parse(saved)
+        // Migration: clear old number-ID wishlists
+        if (parsed.length > 0 && typeof parsed[0] === 'number') {
+          localStorage.removeItem('wishlist')
+          setWishlist([])
+          return
+        }
+        const uniqueIds = Array.from(new Set(parsed)).filter(
+          (id): id is string => typeof id === 'string'
+        )
+        requestAnimationFrame(() => setWishlist(uniqueIds))
       } catch (e) {
-        console.error('Failed to parse wishlist', e);
+        console.error('Failed to parse wishlist', e)
       }
     }
-  }, []);
+  }, [])
 
-  // Save to localStorage whenever it changes
   useEffect(() => {
-    localStorage.setItem('wishlist', JSON.stringify(wishlist));
-  }, [wishlist]);
+    localStorage.setItem('wishlist', JSON.stringify(wishlist))
+  }, [wishlist])
 
-  const toggleWishlist = React.useCallback((productId: number) => {
+  const toggleWishlist = useCallback((productId: string) => {
     setWishlist((prev) =>
       prev.includes(productId)
         ? prev.filter((id) => id !== productId)
         : [...prev, productId]
-    );
-  }, []);
+    )
+  }, [])
 
-  const isInWishlist = React.useCallback((productId: number) => wishlist.includes(productId), [wishlist]);
+  const isInWishlist = useCallback(
+    (productId: string) => wishlist.includes(productId),
+    [wishlist]
+  )
 
   return (
     <WishlistContext.Provider value={{ wishlist, toggleWishlist, isInWishlist }}>
       {children}
     </WishlistContext.Provider>
-  );
+  )
 }
 
 export function useWishlist() {
-  const context = useContext(WishlistContext);
-  if (context === undefined) {
-    throw new Error('useWishlist must be used within a WishlistProvider');
-  }
-  return context;
+  const context = useContext(WishlistContext)
+  if (context === undefined)
+    throw new Error('useWishlist must be used within a WishlistProvider')
+  return context
 }

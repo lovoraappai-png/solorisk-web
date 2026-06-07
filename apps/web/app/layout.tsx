@@ -1,4 +1,6 @@
+import '@/lib/env'
 import type {Metadata} from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { Navbar } from '@/components/navbar';
 import { Geist } from "next/font/google";
@@ -54,6 +56,10 @@ export default async function RootLayout({children}: {children: React.ReactNode}
                     </div>
                     <Footer />
                     <CookieConsent />
+                    <Script
+                      src="https://checkout.razorpay.com/v1/checkout.js"
+                      strategy="lazyOnload"
+                    />
                   </CartProvider>
                 </StoreProvider>
               </WishlistProvider>

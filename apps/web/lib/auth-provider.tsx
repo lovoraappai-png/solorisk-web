@@ -91,6 +91,9 @@ export function AuthProvider({ children, initialUser, initialProfile }: AuthProv
   const signOut = async () => {
     try {
       await supabase.auth.signOut()
+      ;['cart', 'wishlist', 'recentlyViewed', 'productReviews', 'cookie-consent'].forEach(
+        (key) => localStorage.removeItem(key)
+      )
       setUser(null)
       setProfile(null)
       router.push('/')

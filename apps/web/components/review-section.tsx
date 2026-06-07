@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import Image from 'next/image';
 
 interface ReviewSectionProps {
-  productId: number;
+  productId: string;
 }
 
 export function ReviewSection({ productId }: ReviewSectionProps) {

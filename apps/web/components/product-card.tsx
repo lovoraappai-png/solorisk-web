@@ -23,14 +23,14 @@ export function ProductCard({ product, delay }: { product: any; delay: number })
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
-    addItem(product.id);
+    addItem(product);
     setIsFlying(true);
     setTimeout(() => setIsFlying(false), 1000);
   };
 
   const handleBuyNow = (e: React.MouseEvent) => {
     e.stopPropagation();
-    addItem(product.id);
+    addItem(product);
     router.push(`/cart`);
   };
 

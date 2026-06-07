@@ -27,16 +27,16 @@ export function ProductList({ products, currentPage, totalPages }: ProductListPr
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { addItem } = useCart();
   const router = useRouter();
-  const [isFlying, setIsFlying] = useState<number | null>(null);
+  const [isFlying, setIsFlying] = useState<string | null>(null);
 
-  const handleAddToCart = (id: number) => {
-    addItem(id);
-    setIsFlying(id);
+  const handleAddToCart = (product: any) => {
+    addItem(product);
+    setIsFlying(product.id);
     setTimeout(() => setIsFlying(null), 1000);
   };
 
-  const handleBuyNow = (id: number) => {
-    addItem(id);
+  const handleBuyNow = (product: any) => {
+    addItem(product);
     router.push(`/cart`);
   };
 
@@ -138,7 +138,7 @@ export function ProductList({ products, currentPage, totalPages }: ProductListPr
               <div className="mt-auto space-y-4">
                 <div className="flex flex-col sm:flex-row gap-2">
                   <button 
-                    onClick={(e) => { e.stopPropagation(); handleAddToCart(product.id); }}
+                    onClick={(e) => { e.stopPropagation(); handleAddToCart(product); }}
                     className="relative flex-1 py-3 lg:py-4 rounded-xl lg:rounded-2xl bg-foreground text-background font-bold text-xs lg:text-sm hover:scale-[1.02] transition-all active:scale-[0.98] flex items-center justify-center overflow-hidden"
                   >
                     <AnimatePresence>
@@ -156,7 +156,7 @@ export function ProductList({ products, currentPage, totalPages }: ProductListPr
                     Add to Cart
                   </button>
                   <button 
-                    onClick={(e) => { e.stopPropagation(); handleBuyNow(product.id); }}
+                    onClick={(e) => { e.stopPropagation(); handleBuyNow(product); }}
                     className="px-4 md:px-6 rounded-xl md:rounded-2xl bg-primary text-primary-foreground font-black text-xs md:text-sm hover:scale-[1.02] transition-all flex items-center justify-center py-3 md:py-0"
                   >
                     <FiCreditCard className="size-4" />

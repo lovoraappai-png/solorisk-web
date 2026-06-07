@@ -44,6 +44,103 @@ interface Order {
   order_items: OrderItem[];
 }
 
+function DownloadsTab({ userId }: { userId: string }) {
+  const [purchases, setPurchases] = React.useState<any[]>([])
+  const [loading, setLoading] = React.useState(true)
+  const [downloading, setDownloading] = React.useState<string | null>(null)
+
+  React.useEffect(() => {
+    async function fetchPurchases() {
+      const supabase = createClient()
+      const { data } = await supabase
+        .from('user_purchases')
+        .select('*, products(id, title, category)')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false })
+      setPurchases(data ?? [])
+      setLoading(false)
+    }
+    fetchPurchases()
+  }, [userId])
+
+  const handleDownload = async (productId: string) => {
+    setDownloading(productId)
+    try {
+      const res = await fetch(`/api/download?productId=${productId}`)
+      if (res.redirected) {
+        window.location.href = res.url
+      } else if (!res.ok) {
+        const err = await res.json()
+        alert(err.error || 'Download failed')
+      }
+    } catch {
+      alert('Download failed')
+    } finally {
+      setDownloading(null)
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+        <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Downloads</h3>
+        <div className="space-y-4">
+          {[1, 2].map((i) => (
+            <div key={i} className="h-20 bg-secondary/20 rounded-2xl animate-pulse" />
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
+      <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Downloads</h3>
+      {purchases.length === 0 ? (
+        <div className="text-center py-16 opacity-50 border border-dashed border-border/60 rounded-3xl">
+          <Download className="size-12 mx-auto mb-4 opacity-20" />
+          <p className="text-lg font-black uppercase tracking-tighter mb-1">No Downloads Yet</p>
+          <p className="text-sm">Purchased digital items will appear here.</p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {purchases.map((purchase) => {
+            const exhausted = purchase.download_count >= purchase.max_downloads
+            return (
+              <div
+                key={purchase.id}
+                className="flex items-center justify-between p-5 rounded-2xl border border-border/40 bg-secondary/5"
+              >
+                <div>
+                  <p className="font-bold">{purchase.products?.title}</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-widest mt-1">
+                    {purchase.products?.category}
+                  </p>
+                  <p className="text-[10px] text-muted-foreground mt-1">
+                    Downloads: {purchase.download_count} / {purchase.max_downloads}
+                  </p>
+                </div>
+                <Button
+                  onClick={() => handleDownload(purchase.products.id)}
+                  disabled={exhausted || downloading === purchase.products.id}
+                  variant={exhausted ? 'outline' : 'default'}
+                  className="rounded-xl font-bold uppercase tracking-tighter text-[10px] px-4 h-10"
+                >
+                  {exhausted
+                    ? 'Limit Reached'
+                    : downloading === purchase.products.id
+                    ? 'Downloading...'
+                    : 'Download'}
+                </Button>
+              </div>
+            )
+          })}
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function ProfilePage() {
   const { user, profile, role, signOut, isLoading, updateProfile } = useAuth();
   const [activeTab, setActiveTab] = useState("overview");
@@ -439,14 +536,7 @@ export default function ProfilePage() {
             )}
 
             {activeTab === "downloads" && (
-              <div className="bg-card border border-border/40 rounded-[2.5rem] p-8 md:p-10 shadow-xl">
-                <h3 className="text-xl font-black uppercase tracking-tighter mb-8">Your Downloads</h3>
-                <div className="text-center py-16 opacity-50 border border-dashed border-border/60 rounded-3xl">
-                  <Download className="size-12 mx-auto mb-4 opacity-20" />
-                  <p className="text-lg font-black uppercase tracking-tighter mb-1">No Downloads Available</p>
-                  <p className="text-sm">Purchased digital items will appear here.</p>
-                </div>
-              </div>
+              <DownloadsTab userId={user.id} />
             )}
 
             {activeTab === "wishlist" && (
@@ -487,21 +577,28 @@ export default function ProfilePage() {
                   <div className="p-6 rounded-2xl bg-secondary/10 border border-border/20 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <div className="size-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <Lock className="size-6 text-primary" />
+                        <Shield className="size-6 text-primary" />
                       </div>
                       <div>
-                        <p className="font-bold">Password Management</p>
-                        <p className="text-xs text-muted-foreground">Request a password reset link to your email.</p>
+                        <p className="font-bold">Authentication</p>
+                        <p className="text-xs text-muted-foreground">
+                          Your account is secured via Google OAuth.
+                        </p>
                       </div>
                     </div>
-                    <Link href="/login?message=Check your email to reset your password">
-                      <Button 
-                        variant="outline" 
+                    
+                    <a
+                      href="https://myaccount.google.com/security"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button
+                        variant="outline"
                         className="rounded-xl font-black uppercase tracking-widest text-[10px] px-6"
                       >
-                        Change Password
+                        Manage Google Account
                       </Button>
-                    </Link>
+                    </a>
                   </div>
                 </div>
 
